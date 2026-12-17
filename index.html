@@ -43,8 +43,15 @@ header{height:82px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom
 @media(max-width:900px){.hero-library-grid{grid-template-columns:1fr;padding:42px 34px;gap:18px}.hero-gallery{min-height:300px;max-width:600px;width:100%;justify-self:center}.hero-library{padding:28px 0}.hero-stats{margin-top:22px}}
 @media(max-width:520px){.hero-library-grid{padding:30px 20px;border-radius:13px;min-height:auto}.hero-copy h1{font-size:39px}.hero-copy .lead{font-size:14px}.hero-search{height:56px;padding-left:12px}.hero-search button{padding:0 12px;height:42px}.hero-stats{gap:13px;flex-wrap:wrap}.hero-stats div{gap:4px;flex-direction:column}.hero-stats strong{font-size:17px}.hero-stats span{font-size:10px}.hero-gallery{min-height:260px;gap:7px;padding:4px}.gallery-card{min-height:78px}.gallery-card span{font-size:7px}.mini-road-sign{width:50px;height:50px}.mini-road-sign b{font-size:10px}.mini-guardrail{transform:scale(.8)}}
 
-</style>
-</head>
+
+/* Interactive 3D family preview */
+.model-preview{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;box-shadow:0 12px 32px #173d5c0a}
+.model-viewer-wrap{min-height:390px;background:radial-gradient(circle at 50% 42%,#fff 0,#edf3f8 68%,#e5edf4 100%);position:relative}
+.model-viewer-wrap model-viewer{width:100%;height:390px;--poster-color:transparent}
+.model-info{padding:36px;align-self:center}.model-info h3{font-size:25px;letter-spacing:-.035em;margin:8px 0}.model-info p{font-size:14px;color:var(--muted);line-height:1.8}.model-tip{font-size:12px;color:#7a8998;margin-top:18px}
+@media(max-width:700px){.model-preview{grid-template-columns:1fr}.model-viewer-wrap,.model-viewer-wrap model-viewer{min-height:300px;height:300px}.model-info{padding:24px}}
+\n</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><a class="btn" href="#library">Explore library</a></div></header>
 <main>
@@ -57,7 +64,9 @@ header{height:82px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom
 <nav class="pagination" id="familyPagination" aria-label="Catalogue pages"></nav>
 <p class="catalogue-footnote" id="catalogueStatus">Showing 89 Revit Family files. Secure download access will be enabled in a later phase.</p>
 <div class="features"><article class="feature"><div class="symbol">⌕</div><h3>Easy discovery</h3><p>Find resources through a clear catalogue with search and category filters.</p></article><article class="feature"><div class="symbol">▧</div><h3>Useful file details</h3><p>Review family information and see whether RFA or RVT files are available.</p></article><article class="feature"><div class="symbol">↓</div><h3>Convenient access</h3><p>Access approved BIM resources through a consistent download experience.</p></article></div></div></section>
-<section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
+
+<section class="section" id="featured-model"><div class="wrap"><div class="kicker">Interactive BIM preview</div><h2>Explore a Revit family in 3D.</h2><p class="desc">Rotate, zoom and inspect this engineering object directly in your browser.</p><div class="model-preview"><div class="model-viewer-wrap"><model-viewer src="Untitled.glb" alt="Interactive 3D preview of the Keep Left road sign" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" environment-image="neutral" exposure="1" ar></model-viewer></div><div class="model-info"><div class="eyebrow">FEATURED MODEL · ROAD FURNITURE</div><h3>Keep Left Sign</h3><p>Interactive 3D preview generated from the exported GLB model. Use your mouse to rotate the object and the scroll wheel to zoom in or out.</p><div class="model-tip">Tip: On mobile, use one finger to rotate and two fingers to zoom.</div></div></div></div></section>
+\n<section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
 </main>
 <footer><div class="wrap foot"><div class="foot-brand"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."><span>A BIM resource platform by IKRAM WORKS SDN. BHD.</span></div><div>© <span id="year"></span> IKRAM WORKS SDN. BHD. All rights reserved.</div></div></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
