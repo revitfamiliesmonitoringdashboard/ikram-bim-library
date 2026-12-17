@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b2a49"/><stop offset="1" stop-color="#07516c"/></linearGradient>
+ <linearGradient id="glass" x2="1"><stop stop-color="#d7edf5" stop-opacity=".95"/><stop offset=".5" stop-color="#4f91b5"/><stop offset="1" stop-color="#d9eef4"/></linearGradient>
+ <linearGradient id="slope" x2="0" y2="1"><stop stop-color="#a8d47c"/><stop offset="1" stop-color="#397f53"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#647989"/><stop offset="1" stop-color="#1d3448"/></linearGradient>
+ <pattern id="windows" width="48" height="42" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="34" height="30" fill="#d8eff8" opacity=".72"/><path d="M21 4v30" stroke="#477b99" stroke-width="2"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1200" height="700" fill="url(#sky)"/>
+<path d="M0 430Q180 340 360 420T720 400T1200 350V700H0Z" fill="#173d4c"/>
+<path d="M0 510Q180 420 360 485T720 465T1200 410V700H0Z" fill="#245747"/>
+<ellipse cx="830" cy="610" rx="500" ry="55" fill="#061b2b" opacity=".45" filter="url(#shadow)"/>
+<!-- retaining slope and reinforced embankment -->
+<path d="M0 565L520 330L845 360L1200 505V700H0Z" fill="url(#slope)"/>
+<path d="M0 565L520 330L845 360L1200 505" fill="none" stroke="#d2e4c1" stroke-width="9"/>
+<path d="M60 570L520 370L830 395L1120 520" fill="none" stroke="#e3eee0" stroke-width="5" opacity=".8"/>
+<g stroke="#dcebd6" stroke-width="3" opacity=".8"><path d="M130 535L170 640M220 495L260 620M310 455L350 600M400 415L440 575M490 380L530 560M580 375L620 560M670 380L710 575M760 390L800 590"/></g>
+<g fill="#e1e8e8" stroke="#83999a" stroke-width="3"><path d="M760 405L1030 450L1030 560L760 510Z"/><path d="M760 440L1030 485M760 475L1030 520" fill="none"/></g>
+<!-- building -->
+<g transform="translate(675 115)">
+ <path d="M0 160L360 95L510 140V405L0 455Z" fill="#dbe7eb" stroke="#a9c3d1" stroke-width="5"/>
+ <path d="M0 160L360 95V365L0 425Z" fill="url(#glass)" stroke="#f0f8fb" stroke-width="5"/>
+ <path d="M360 95L510 140V405L360 365Z" fill="#6f9eb6" stroke="#e5f1f5" stroke-width="5"/>
+ <path d="M18 185L342 128V350L18 405Z" fill="url(#windows)" opacity=".95"/>
+ <path d="M380 128L490 160V380L380 350Z" fill="url(#windows)"/>
+ <path d="M-18 160L360 88L530 135" fill="none" stroke="#f8fbfc" stroke-width="17"/>
+ <path d="M0 265L360 205M0 340L360 280M360 205L510 250M360 280L510 325" stroke="#eff7fa" stroke-width="12"/>
+ <path d="M0 425L510 375V415L0 470Z" fill="#d4e0e4"/>
+</g>
+<!-- access road -->
+<path d="M-40 650Q220 510 440 550T850 625T1240 580V760H-40Z" fill="url(#road)" stroke="#a8bbc6" stroke-width="7"/>
+<path d="M-20 681Q220 548 440 588T850 660T1220 615" fill="none" stroke="#f7d66d" stroke-width="8" stroke-dasharray="44 30"/>
+<path d="M-20 633Q220 492 440 530T850 600T1220 555" fill="none" stroke="#edf4f6" stroke-width="6"/>
+<!-- streetlights -->
+<g stroke="#d8e7ec" stroke-width="5" fill="none"><path d="M230 500V390q0-20 20-20h32M470 520V405q0-20 20-20h32"/><path d="M230 390h45M470 405h45" stroke-width="8"/></g>
+<!-- BIM grid accents -->
+<g stroke="#b6d4df" stroke-width="2" opacity=".22"><path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M150 0V700M300 0V700M450 0V700M600 0V700M750 0V700M900 0V700M1050 0V700"/></g>
+</svg>
