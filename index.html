@@ -252,6 +252,34 @@ body.auth-open{overflow:hidden!important}
 #authModal .auth-form-panel{padding:58px 26px 30px!important}
 }
 
+
+/* AUTH MODAL V4 — prevent left-panel copy from colliding with the BIM illustration */
+#authModal .auth-brand-panel{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  min-height:0!important;position:relative!important;isolation:isolate!important;
+  background-color:#08284a!important;
+  background-image:linear-gradient(180deg,rgba(5,31,57,.04) 0%,rgba(5,31,57,.10) 48%,rgba(5,31,57,.42) 100%),url('auth-bim-scene.svg')!important;
+  background-repeat:no-repeat!important;background-size:100% 100%,100% auto!important;
+  background-position:center,center bottom!important;
+}
+#authModal .auth-brand{position:relative!important;z-index:2!important;flex:0 0 auto!important}
+#authModal .auth-brand-logo{filter:none!important;background:#fff!important;padding:8px 12px!important;width:235px!important;height:58px!important;object-fit:contain!important}
+#authModal .auth-panel-copy{
+  position:relative!important;z-index:2!important;
+  margin:48px 0 auto!important;padding:0 0 165px!important;
+  max-width:365px!important;
+}
+#authModal .auth-panel-copy .auth-kicker{color:#b6df75!important}
+#authModal .auth-panel-copy h2{font-size:clamp(32px,3vw,42px)!important;line-height:1.08!important;max-width:365px!important;margin:12px 0 14px!important;text-shadow:0 2px 12px rgba(0,20,40,.24)!important}
+#authModal .auth-panel-copy p{max-width:340px!important;font-size:14px!important;line-height:1.7!important;color:#edf5fa!important}
+#authModal .auth-quote{position:relative!important;z-index:3!important;flex:0 0 auto!important;margin-top:-145px!important;margin-bottom:0!important;max-width:390px!important;background:linear-gradient(90deg,rgba(4,34,58,.88),rgba(4,34,58,.2))!important;padding:8px 12px 8px 16px!important;border-left:3px solid #a8d65d!important}
+@media(max-width:760px){
+ #authModal .auth-brand-panel{background-size:100% 100%,100% auto!important;background-position:center,center bottom!important}
+ #authModal .auth-panel-copy{margin:32px 0 auto!important;padding-bottom:125px!important}
+ #authModal .auth-panel-copy h2{font-size:30px!important}
+ #authModal .auth-quote{margin-top:-112px!important}
+}
+
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
