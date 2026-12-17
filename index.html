@@ -183,7 +183,7 @@ body.auth-open{overflow:hidden!important}
 /* Final visual refinement based on the supplied premium auth reference */
 #authModal.auth-modal{padding:20px!important;background:rgba(3,14,29,.76)!important;backdrop-filter:blur(10px)!important}
 #authModal .auth-dialog{width:min(1030px,calc(100vw - 40px))!important;min-height:740px!important;max-height:min(90vh,850px)!important;grid-template-columns:47% 53%!important;overflow:hidden!important;border:1px solid #d7e5ef!important;border-radius:24px!important;box-shadow:0 32px 100px #00132688!important;animation:authRise .32s cubic-bezier(.2,.75,.25,1)!important}
-#authModal .auth-brand-panel{min-height:740px!important;padding:32px 34px 30px!important;justify-content:flex-start!important;background:linear-gradient(180deg,#08264be8 0%,#07395bd9 48%,#062844e8 100%),url('auth-bim-scene.svg') center center/cover no-repeat!important}
+#authModal .auth-brand-panel{min-height:740px!important;padding:32px 34px 30px!important;justify-content:flex-start!important;background:linear-gradient(180deg,#08264be8 0%,#07395bd9 48%,#062844e8 100%),url('auth-bim-scene.svg?v=20261217b') center center/cover no-repeat!important}
 #authModal .auth-brand-panel:after{display:none!important}
 #authModal .auth-brand{gap:18px!important}
 #authModal .auth-brand-logo{width:255px!important;height:58px!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;padding:0!important;border-radius:0!important;filter:brightness(0) invert(1)!important}
@@ -221,7 +221,7 @@ body.auth-open{overflow:hidden!important}
 #authModal.auth-modal{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important;padding:24px!important;background:rgba(4,17,34,.82)!important;backdrop-filter:blur(12px)!important;z-index:2147483647!important}
 #authModal.auth-modal.open{display:flex!important}
 #authModal .auth-dialog{display:grid!important;grid-template-columns:minmax(0,47%) minmax(0,53%)!important;width:min(1030px,calc(100vw - 48px))!important;min-height:760px!important;max-height:calc(100dvh - 48px)!important;overflow:hidden!important;margin:auto!important;border-radius:24px!important;border:1px solid #dbe6ee!important;box-shadow:0 36px 110px rgba(0,16,35,.48)!important;background:#fff!important}
-#authModal .auth-brand-panel{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-width:0!important;min-height:0!important;padding:32px 34px!important;overflow:hidden!important;background:#08284a url('auth-bim-scene.svg') center center/cover no-repeat!important}
+#authModal .auth-brand-panel{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-width:0!important;min-height:0!important;padding:32px 34px!important;overflow:hidden!important;background:#08284a url('auth-bim-scene.svg?v=20261217b') center center/cover no-repeat!important}
 #authModal .auth-brand-panel:before,#authModal .auth-brand-panel:after{display:none!important}
 #authModal .auth-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important}
 #authModal .auth-brand-logo{display:block!important;width:255px!important;height:auto!important;max-height:62px!important;object-fit:contain!important;object-position:left center!important;background:#fff!important;padding:8px 12px!important;border-radius:9px!important;filter:none!important}
@@ -258,7 +258,7 @@ body.auth-open{overflow:hidden!important}
   display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
   min-height:0!important;position:relative!important;isolation:isolate!important;
   background-color:#08284a!important;
-  background-image:linear-gradient(180deg,rgba(5,31,57,.04) 0%,rgba(5,31,57,.10) 48%,rgba(5,31,57,.42) 100%),url('auth-bim-scene.svg')!important;
+  background-image:linear-gradient(180deg,rgba(5,31,57,.04) 0%,rgba(5,31,57,.10) 48%,rgba(5,31,57,.42) 100%),url('auth-bim-scene.svg?v=20261217b')!important;
   background-repeat:no-repeat!important;background-size:100% 100%,100% auto!important;
   background-position:center,center bottom!important;
 }
@@ -299,7 +299,7 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 #authModal .auth-brand-panel{
  min-height:0!important;height:100%!important;padding:26px 30px!important;
  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
- overflow:hidden!important;background:#08284a url('auth-bim-scene.svg') center bottom/cover no-repeat!important;
+ overflow:hidden!important;background:#08284a url('auth-bim-scene.svg?v=20261217b') center bottom/cover no-repeat!important;
 }
 #authModal .auth-brand{gap:12px!important;flex:0 0 auto!important}
 #authModal .auth-brand-logo{width:220px!important;height:54px!important;max-height:54px!important}
@@ -339,6 +339,16 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  #authModal .auth-form-panel>h2{font-size:26px!important}
 }
 
+
+/* FINAL AUTH BACKGROUND OVERRIDE — cache-busted engineering scene */
+#authModal .auth-brand-panel{
+ background-color:#08284a!important;
+ background-image:linear-gradient(180deg,rgba(5,31,57,.04),rgba(5,31,57,.18) 58%,rgba(5,31,57,.38)),url('./auth-bim-scene.svg?v=20261217b')!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,center center!important;
+}
+
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
@@ -362,7 +372,7 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
   <button class="auth-close auth-close-global" type="button" data-auth-close aria-label="Close" onclick="window.closeIkramAuthModal && window.closeIkramAuthModal(event)">×</button>
   <div class="auth-brand-panel">
    <div class="auth-brand"><img class="auth-brand-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."><div>IKRAM BIM LIBRARY<small>ENGINEERING RESOURCE PLATFORM</small></div></div>
-   <div class="auth-bim-scene" aria-hidden="true"><img src="auth-bim-scene.svg" alt=""></div><div class="auth-panel-copy"><div class="auth-kicker">WELCOME TO IKRAM WORKS</div><h2>Better projects begin with better resources.</h2><p>Access trusted BIM content, explore Revit Families and keep your engineering workflow moving.</p></div>
+   <div class="auth-bim-scene" aria-hidden="true"><img src="auth-bim-scene.svg?v=20261217b" alt=""></div><div class="auth-panel-copy"><div class="auth-kicker">WELCOME TO IKRAM WORKS</div><h2>Better projects begin with better resources.</h2><p>Access trusted BIM content, explore Revit Families and keep your engineering workflow moving.</p></div>
    <div class="auth-quote">“Design with purpose. Build with confidence. Move engineering forward.”<span>IKRAM WORKS · BIM LIBRARY</span></div>
   </div>
   <div class="auth-form-panel">
