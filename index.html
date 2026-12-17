@@ -446,17 +446,16 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
  function categoryUrl(name){const url=new URL(location.href);url.searchParams.set('category',name);url.searchParams.delete('q');return url.pathname+url.search+url.hash;}
- function showLanding(update=true){
-  active='';page=1;detail.hidden=true;cats.hidden=false;
-  if(update){const url=new URL(location.href);url.searchParams.delete('category');history.pushState({},'',url.pathname+url.search+url.hash);}
-  renderCategories();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+ function showLanding(){
+  const url=new URL(location.href);url.searchParams.delete('category');url.searchParams.delete('q');
+  location.href=url.pathname+url.search+url.hash;
  }
  function openCategory(name,update=true){
   if(!data.categories.includes(name))return;
+  if(update){location.href=categoryUrl(name);return;}
   active=name;page=1;detail.hidden=false;cats.hidden=true;
-  if(update)history.pushState({},'',categoryUrl(name));
+  document.body.classList.add('category-page');
   title.textContent=name;renderSidebar();renderFamilies();
-  document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
  }
  function renderCategories(){
   cats.innerHTML='';
@@ -531,10 +530,6 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();page=1;if(active)renderFamilies();});
  sort.addEventListener('change',()=>{page=1;renderFamilies();});
  back.addEventListener('click',()=>showLanding());
- window.addEventListener('popstate',()=>{
-  const name=new URLSearchParams(location.search).get('category');
-  if(name&&data.categories.includes(name))openCategory(name,false);else{active='';detail.hidden=true;cats.hidden=false;renderCategories();}
- });
  renderCategories();
  const initial=new URLSearchParams(location.search).get('category');
  if(initial&&data.categories.includes(initial))openCategory(initial,false);
@@ -645,7 +640,15 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 </style>
 
 <style id="ikram-category-navigation">
-/* Category landing and dedicated category results layout */
+/* Category landing and dedicated category results page */
+body.category-page .hero-library{display:none!important;}
+body.category-page #library{padding-top:28px;min-height:calc(100vh - 82px);}
+body.category-page #library>.wrap>.kicker,
+body.category-page #library>.wrap>h2,
+body.category-page #library>.wrap>.desc,
+body.category-page .catalogue-summary{display:none!important;}
+body.category-page #categoryGrid{display:none!important;}
+body.category-page .category-detail{margin-top:0;}
 #categoryGrid.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
 #categoryGrid .category-chip{min-height:86px;padding:17px 16px;text-align:left;background:#fff;}
 #categoryGrid .category-chip strong{font-size:12px;line-height:1.4;}
