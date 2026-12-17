@@ -1,57 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff4ff"/><stop offset=".18" stop-color="#5ab7e7"/><stop offset=".52" stop-color="#0877b8"/><stop offset="1" stop-color="#062b59"/></linearGradient>
- <linearGradient id="left" x2="1" y2=".2"><stop stop-color="#05244d" stop-opacity="1"/><stop offset=".48" stop-color="#063b70" stop-opacity=".94"/><stop offset=".76" stop-color="#087bb5" stop-opacity=".3"/><stop offset="1" stop-color="#087bb5" stop-opacity="0"/></linearGradient>
- <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f4fdff"/><stop offset=".22" stop-color="#9bd7ef"/><stop offset=".55" stop-color="#327eaa"/><stop offset="1" stop-color="#123b65"/></linearGradient>
- <linearGradient id="side" x2="1" y2="1"><stop stop-color="#bfeeff"/><stop offset=".5" stop-color="#438bb4"/><stop offset="1" stop-color="#17466f"/></linearGradient>
- <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9d8ed"/></linearGradient>
- <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#5fa8b1"/><stop offset=".42" stop-color="#a9d9c0"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient>
- <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".12" stop-color="#fff" stop-opacity=".16"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#f1f8fd" stop-opacity="1"/></linearGradient>
- <pattern id="windows" width="76" height="72" patternUnits="userSpaceOnUse"><rect x="8" y="7" width="58" height="57" rx="2" fill="#d9f5ff" fill-opacity=".72" stroke="#eafaff" stroke-width="3"/><path d="M37 7V64M8 35H66" stroke="#548cae" stroke-width="2" opacity=".8"/><path d="M12 11L31 11L31 30Z" fill="#fff" opacity=".4"/></pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
- <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eef8ff"/><stop offset=".16" stop-color="#65b9e8"/><stop offset=".42" stop-color="#087dbd"/><stop offset=".72" stop-color="#063a70"/><stop offset="1" stop-color="#06264e"/></linearGradient>
+ <linearGradient id="left" x2="1" y2=".2"><stop stop-color="#06234c" stop-opacity=".98"/><stop offset=".56" stop-color="#063c70" stop-opacity=".84"/><stop offset="1" stop-color="#0786c8" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#d9f5ff"/><stop offset=".32" stop-color="#5ba7cc"/><stop offset=".68" stop-color="#174d78"/><stop offset="1" stop-color="#092d50"/></linearGradient>
+ <linearGradient id="glass2" x2="0" y2="1"><stop stop-color="#bcecff"/><stop offset=".5" stop-color="#4d8eb8"/><stop offset="1" stop-color="#153f68"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#476e8b"/><stop offset=".4" stop-color="#102c4b"/><stop offset="1" stop-color="#061b35"/></linearGradient>
+ <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".13" stop-color="#fff" stop-opacity=".22"/><stop offset=".73" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#eaf4fb" stop-opacity=".95"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
 </defs>
-<rect width="1600" height="700" fill="url(#sky)"/>
-<rect width="1600" height="700" fill="url(#left)"/>
-<!-- glowing BIM wireframe behind the building -->
-<g fill="none" stroke="#46ddff" stroke-width="3" opacity=".55">
- <path d="M760 390V190l120-70 120 70v200M760 190l120 68 120-68M880 258v160M760 255h240M760 320h240"/>
- <path d="M970 370V120l145-84 145 84v250M970 120l145 82 145-82M1115 202v180M970 205h290M970 285h290"/>
- <path d="M1200 385V80l160-92 160 92v305M1200 80l160 90 160-90M1360 170v220M1200 180h320M1200 275h320"/>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<path d="M0 390 Q190 285 360 365 T710 350 T1280 330 V720 H0Z" fill="#0c5686" opacity=".34"/>
+<path d="M0 455 Q180 370 360 430 T760 390 T1280 405 V720 H0Z" fill="#082f59" opacity=".58"/>
+<rect width="1280" height="720" fill="url(#left)"/>
+<!-- distant BIM wireframe masses -->
+<g fill="none" stroke="#39d9ff" stroke-width="2" opacity=".52">
+ <path d="M520 395V245l92-54 92 48v154M520 245l92 50 92-46M612 295v156M520 320l184-3M520 360l184-3"/>
+ <path d="M700 360V176l105-62 106 54v192M700 176l105 58 106-66M805 234v168M700 230l211-4M700 278l211-4M700 326l211-4"/>
+ <path d="M850 340V118l126-72 124 65v230M850 118l126 68 124-75M976 186v174M850 175l250-4M850 230l250-4M850 285l250-4"/>
 </g>
-<g stroke="#54e3ff" stroke-width="11" fill="none" opacity=".2" filter="url(#glow)"><path d="M970 120V390M1115 36V390M1360 -12V390M1520 80V390"/></g>
-<!-- distant landscaped horizon -->
-<path d="M0 505Q210 455 390 485T760 460T1120 485T1600 445V700H0Z" fill="#0d6884" opacity=".42"/>
-<path d="M0 545Q250 475 470 520T900 490T1300 515T1600 485V700H0Z" fill="url(#ground)"/>
-<!-- building shadow -->
-<ellipse cx="1260" cy="600" rx="390" ry="48" fill="#062b4b" opacity=".35" filter="url(#shadow)"/>
-<!-- modern office building, front glass elevation -->
+<g fill="none" stroke="#36d9ff" stroke-width="7" opacity=".23" filter="url(#glow)">
+ <path d="M700 176V360M805 114V402M976 46V360M1100 111V340"/>
+</g>
+<!-- office building -->
 <g>
- <path d="M915 255L1240 112L1540 222V555L915 560Z" fill="#082d51" opacity=".45"/>
- <path d="M915 255L1240 112L1240 495L915 560Z" fill="url(#glass)" stroke="#effbff" stroke-width="7"/>
- <path d="M1240 112L1540 222V555L1240 495Z" fill="url(#side)" stroke="#d9f5ff" stroke-width="7"/>
- <path d="M930 270L1227 143V475L930 535Z" fill="url(#windows)" opacity=".9"/>
- <path d="M1254 145L1525 239V525L1254 480Z" fill="url(#windows)" opacity=".72"/>
- <path d="M915 255L1240 112L1560 228L1537 245L1240 137L915 278Z" fill="url(#roof)" stroke="#fff" stroke-width="5"/>
- <path d="M915 350L1240 220L1540 322M915 445L1240 335L1540 418" fill="none" stroke="#e9faff" stroke-width="11" opacity=".92"/>
- <path d="M1020 210V540M1120 165V520M1240 112V495M1350 153V518M1450 191V535" stroke="#e5f8ff" stroke-width="9" opacity=".9"/>
- <path d="M915 560L1240 495L1540 555" fill="none" stroke="#f2fcff" stroke-width="13"/>
- <!-- warm interior lighting -->
- <g fill="#ffe6a8" opacity=".88"><path d="M975 305l48-20v40l-48 20Z"/><path d="M1080 258l50-22v40l-50 22Z"/><path d="M1175 218l42-18v39l-42 18Z"/><path d="M1290 230l43 15v39l-43-15Z"/><path d="M1390 265l48 17v39l-48-17Z"/><path d="M975 402l48-18v38l-48 18Z"/><path d="M1080 360l50-18v38l-50 18Z"/><path d="M1290 335l43 14v38l-43-14Z"/><path d="M1390 370l48 15v38l-48-15Z"/></g>
+ <path d="M775 252L1044 137l206 81v324l-475-2Z" fill="#092c4d" opacity=".5"/>
+ <path d="M775 252L1044 137l206 81-270 126Z" fill="#d7f4ff"/>
+ <path d="M775 252L1044 137v335l-269 68Z" fill="url(#glass)"/>
+ <path d="M1044 137l206 81v326l-206-72Z" fill="url(#glass2)"/>
+ <path d="M775 252l269-115v335l-269 68" fill="none" stroke="#f0fbff" stroke-width="9"/>
+ <path d="M1044 137v335l206 72" fill="none" stroke="#e6faff" stroke-width="8"/>
+ <path d="M775 330l269-104 206 72M775 409l269-83 206 73M775 488l269-61 206 69" fill="none" stroke="#b9eaff" stroke-width="7" opacity=".9"/>
+ <path d="M865 213v370M952 175v385M1120 167v360M1185 192v350" stroke="#c5edff" stroke-width="6" opacity=".88"/>
+ <path d="M775 252l269-115 206 81" fill="none" stroke="#fff" stroke-width="13"/>
+ <path d="M760 577l282-77 228 70" fill="none" stroke="#d9f5ff" stroke-width="13"/>
+ <path d="M792 264l252-108 186 73" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
 </g>
-<!-- foreground lawn and curved access road -->
-<path d="M0 555Q250 505 480 548T940 535T1320 555T1600 525V700H0Z" fill="#4e9a76" opacity=".72"/>
-<path d="M0 610Q260 540 520 585T1020 568T1600 585V700H0Z" fill="#a9d7a0"/>
-<path d="M0 700Q270 575 560 625T1080 600T1600 625V700Z" fill="#163e59"/>
-<path d="M0 700Q270 575 560 625T1080 600T1600 625" fill="none" stroke="#f3fbff" stroke-width="10"/>
-<path d="M0 682Q270 557 560 607T1080 582T1600 607" fill="none" stroke="#f7d66d" stroke-width="5" stroke-dasharray="38 30"/>
+<!-- warm interior lights -->
+<g fill="#ffe4a4" opacity=".78">
+ <path d="M886 285l46-18v31l-46 18Z"/><path d="M974 250l48-19v31l-48 19Z"/><path d="M1070 221l40 16v28l-40-16Z"/><path d="M1150 254l43 17v27l-43-17Z"/>
+ <path d="M886 365l46-14v28l-46 14Z"/><path d="M974 335l48-15v28l-48 15Z"/><path d="M1070 312l40 15v27l-40-15Z"/><path d="M1150 344l43 15v27l-43-15Z"/>
+</g>
+<!-- road and landscaped slope -->
+<path d="M0 570Q220 495 395 505T760 468L860 720H0Z" fill="#1b6e75"/>
+<path d="M0 610Q230 510 420 540T780 488L890 720H0Z" fill="#76a96b"/>
+<path d="M0 656Q220 555 420 583T790 532L920 720H0Z" fill="#9ac98b"/>
+<path d="M0 720Q230 594 435 628T820 578L960 720Z" fill="url(#road)"/>
+<path d="M0 720Q230 594 435 628T820 578" fill="none" stroke="#d8efff" stroke-width="9"/>
+<path d="M0 684Q220 580 430 612T810 560" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+<!-- road foreground -->
+<path d="M0 720Q210 615 430 653T860 613L1020 720Z" fill="#071d36" opacity=".92"/>
+<path d="M20 705Q225 615 435 650T850 612" fill="none" stroke="#ffe07b" stroke-width="6" stroke-dasharray="36 32"/>
+<!-- guardrail -->
+<path d="M0 645Q230 546 440 582T815 525" fill="none" stroke="#e9f7ff" stroke-width="8"/>
+<path d="M0 658Q230 559 440 595T815 538" fill="none" stroke="#82b8d4" stroke-width="4"/>
 <!-- trees -->
-<g stroke="#a9e58e" stroke-width="4" fill="#155b43">
- <path d="M870 550l-8-75 13-60 17 61-7 74Z"/><path d="M824 482q-22-24 0-53 25 4 35 31 7-45 39-47 25 30-3 63 35-8 40 24-27 27-63 9-23 16-48-27Z"/>
- <path d="M1570 540l-8-90 15-65 18 66-8 89Z"/><path d="M1510 445q-28-22-5-56 30 2 42 34 5-51 42-55 27 35-5 71 38-8 44 28-31 31-70 10-26 18-48-32Z"/>
- <path d="M780 560l-6-57 11-47 14 49-6 55Z"/><path d="M745 503q-20-17-4-43 23 2 31 25 3-38 29-42 21 27-3 52 28-7 32 19-22 23-51 8-19 14-34-19Z"/>
+<g fill="#164e3d" stroke="#9edc86" stroke-width="2">
+ <path d="M690 500l-12-64 12-49 16 48-6 65Z"/><path d="M666 454q-27-13-15-42 20 0 27 20 0-36 25-44 20 24-2 52 24-9 31 13-20 22-48 8Z"/>
+ <path d="M745 493l-9-57 10-46 14 46-5 58Z"/><path d="M719 444q-20-15-7-39 18 2 25 20 1-31 24-36 17 22-1 43 23-7 27 15-17 18-42 7Z"/>
+ <path d="M1225 500l-9-78 12-61 17 60-6 79Z"/><path d="M1190 422q-27-17-9-46 22 2 33 25 0-42 30-49 23 28-1 58 28-9 36 17-22 25-53 10Z"/>
 </g>
-<!-- light cyan construction highlights -->
-<g fill="none" stroke="#69e8ff" stroke-width="3" opacity=".8"><path d="M965 123l150-88 145 83 160-130"/><path d="M940 260l300-135 300 110"/><path d="M1240 112v383"/></g>
-<rect width="1600" height="700" fill="url(#fade)"/>
+<!-- fine cyan construction glints -->
+<g fill="none" stroke="#5ce4ff" stroke-width="2" opacity=".8"><path d="M840 202l205-90 166 66"/><path d="M814 246l230-96 188 74"/><path d="M1044 137l-1 335"/></g>
+<rect width="1280" height="720" fill="url(#fade)"/>
 </svg>
