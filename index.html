@@ -175,9 +175,15 @@ body.modal-open{overflow:hidden}
  const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
  const setActive=id=>navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
  const updateActive=()=>{
-  const marker=150;
-  let current=sections[0]?.id||'home';
-  sections.forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section.id;});
+  if(!sections.length)return;
+  const anchor=window.innerHeight*0.55;
+  let current=sections[0].id,bestDistance=Infinity;
+  sections.forEach(section=>{
+   const rect=section.getBoundingClientRect();
+   const distance=anchor<rect.top?rect.top-anchor:(anchor>rect.bottom?anchor-rect.bottom:0);
+   if(distance<bestDistance){bestDistance=distance;current=section.id;}
+  });
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)current=sections[sections.length-1].id;
   setActive(current);
  };
  navLinks.forEach(link=>link.addEventListener('click',()=>setActive(link.getAttribute('href').slice(1))));
