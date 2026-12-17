@@ -445,11 +445,8 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  let active='',page=1,term='';const pageSize=12;
  const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
- function categoryUrl(name){const url=new URL(location.href);url.searchParams.set('category',name);url.searchParams.delete('q');return url.pathname+url.search+url.hash;}
- function showLanding(){
-  const url=new URL(location.href);url.searchParams.delete('category');url.searchParams.delete('q');
-  location.href=url.pathname+url.search+url.hash;
- }
+ function categoryUrl(name){return '/ikram-bim-library/library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
+ function showLanding(){location.href='/ikram-bim-library/#library';}
  function openCategory(name,update=true){
   if(!data.categories.includes(name))return;
   if(update){location.href=categoryUrl(name);return;}
@@ -531,7 +528,7 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  sort.addEventListener('change',()=>{page=1;renderFamilies();});
  back.addEventListener('click',()=>showLanding());
  renderCategories();
- const initial=new URLSearchParams(location.search).get('category');
+ const initial=document.body.dataset.category||new URLSearchParams(location.search).get('category');
  if(initial&&data.categories.includes(initial))openCategory(initial,false);
 })();
 </script>
@@ -686,7 +683,14 @@ body.category-page .category-detail{margin-top:0;}
  .sort-control select{flex:1;}
 }
 </style>
-</body></html></html>
+<style id="ikram-standalone-category-page">
+body.category-page .hero-library,body.category-page .about{display:none!important;}
+body.category-page #library{padding-top:28px;min-height:calc(100vh - 82px);}
+body.category-page #library>.wrap>.kicker,body.category-page #library>.wrap>h2,body.category-page #library>.wrap>.desc,body.category-page .catalogue-summary,body.category-page #categoryGrid{display:none!important;}
+body.category-page .category-detail{margin-top:0;}
+body.category-page header .links a[href="#home"],body.category-page header .links a[href="#about"]{display:none;}
+body.category-page header .brand{cursor:pointer;}
+</style></body></html></html>
 
 /* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
 #authModal .auth-dialog{
