@@ -415,14 +415,14 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  const notice=document.getElementById('authNotice'),title=document.getElementById('authTitle'),submit=document.querySelector('.auth-submit'),switchBtn=document.getElementById('authSwitch'),switchText=document.getElementById('authSwitchText');
  let mode='signin';
  // Start closed on every page load. Close also sets display:none as a hard fallback.
- modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');document.documentElement.classList.remove('auth-modal-active');
  document.body.appendChild(modal);
  window.closeIkramAuthModal=function(event){
    if(event){event.preventDefault();event.stopPropagation();}
-   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');
+   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');document.documentElement.classList.remove('auth-modal-active');
    if(notice)notice.classList.remove('show');
  };
- function open(event){if(event){event.preventDefault();event.stopPropagation();}modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');}
+ function open(event){if(event){event.preventDefault();event.stopPropagation();}modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');document.documentElement.classList.add('auth-modal-active');}
  document.querySelectorAll('[data-auth-open]').forEach(b=>{b.addEventListener('click',open);});
  const closeButton=modal.querySelector('[data-auth-close]');
  if(closeButton){closeButton.onclick=function(event){window.closeIkramAuthModal(event);};}
@@ -778,7 +778,7 @@ body.category-page .library-feature-row{display:none!important;}
    rgba(231,242,251,.82) 91%,
    rgba(237,245,251,1) 100%
   ),
-  url("./library-hero-background.svg?v=20261217a");
+  url("./library-hero-background.svg?v=20261217c");
  background-repeat:no-repeat,no-repeat!important;
  background-size:100% 100%,cover!important;
  background-position:center,center 44%!important;
@@ -794,65 +794,38 @@ body.category-page .library-feature-row{display:none!important;}
  #library:before{height:650px!important;background-position:center,center 42%!important;}
 }
 </style>
-</body></html></html>
-
-/* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
-#authModal .auth-dialog{
-  width:min(1120px,calc(100vw - 40px))!important;
-  height:min(690px,calc(100dvh - 36px))!important;
-  min-height:0!important;
-  max-height:calc(100dvh - 36px)!important;
-  grid-template-columns:56% 44%!important;
-  overflow:hidden!important;
+<style id="ikram-smooth-auth-and-motion">
+/* Lightweight, consistent motion and login modal rendering */
+#authModal.auth-modal{
+ background:rgba(4,17,34,.78)!important;
+ backdrop-filter:blur(5px)!important;
+ -webkit-backdrop-filter:blur(5px)!important;
+ overscroll-behavior:none!important;
 }
-#authModal .auth-brand-panel{
-  position:relative!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  padding:0!important;
-  display:block!important;
-  overflow:hidden!important;
-  background-color:#06264a!important;
-  background-image:url('ikram_bim_library_infographic.png')!important;
-  background-repeat:no-repeat!important;
-  background-size:cover!important;
-  background-position:center center!important;
+#authModal.auth-modal.open .auth-dialog{
+ animation:ikramAuthSmoothIn .24s cubic-bezier(.2,.72,.25,1) both!important;
+ transform:translate3d(0,0,0);
+ backface-visibility:hidden;
+ will-change:transform,opacity;
+ contain:layout paint;
 }
-#authModal .auth-brand,
-#authModal .auth-panel-copy,
-#authModal .auth-quote,
-#authModal .auth-bim-scene{
-  display:none!important;
+@keyframes ikramAuthSmoothIn{
+ from{opacity:0;transform:translate3d(0,10px,0) scale(.992)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
-#authModal .auth-form-panel{
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  overflow:hidden!important;
-  padding:58px 42px 32px!important;
+#authModal .auth-provider,#authModal .auth-close-global,
+#authModal .auth-submit,.btn,.category-chip{
+ transition:transform .16s ease,border-color .16s ease,
+ box-shadow .16s ease,background-color .16s ease!important;
 }
-#authModal .auth-form-panel>h2{font-size:32px!important}
-#authModal .auth-subtitle{margin-bottom:20px!important}
-#authModal .auth-provider{min-height:48px!important}
-#authModal .auth-close-global{z-index:2147483647!important}
-@media(max-width:760px){
-  #authModal .auth-dialog{
-    width:min(540px,calc(100vw - 20px))!important;
-    height:calc(100dvh - 20px)!important;
-    max-height:calc(100dvh - 20px)!important;
-    grid-template-columns:1fr!important;
-    grid-template-rows:minmax(0,38%) minmax(0,62%)!important;
-  }
-  #authModal .auth-brand-panel{
-    width:100%!important;
-    height:100%!important;
-    background-size:cover!important;
-    background-position:center center!important;
-  }
-  #authModal .auth-form-panel{
-    height:100%!important;
-    overflow:auto!important;
-    padding:46px 24px 22px!important;
-  }
+#authModal .auth-provider:hover{transform:translate3d(0,-1px,0)!important}
+#authModal .auth-close-global:hover{transform:translate3d(0,-1px,0)!important}
+body.auth-open,html.auth-modal-active{overflow:hidden!important;overscroll-behavior:none!important}
+@media(prefers-reduced-motion:reduce){
+ #authModal.auth-modal.open .auth-dialog{animation:none!important;will-change:auto!important}
+ #authModal .auth-provider,#authModal .auth-close-global,
+ #authModal .auth-submit,.btn,.category-chip{transition:none!important}
 }
+</style>
+</body>
+</html>
