@@ -897,3 +897,21 @@ body.auth-open,html.auth-modal-active{overflow:hidden!important;overscroll-behav
 }
 @media(prefers-reduced-motion:reduce){#library .category-chip{transition:none!important;}}
 </style>
+
+<style id="ikram-category-thumbnail-symbols">
+#library .category-chip strong{position:static!important;}
+#library .category-chip strong:before{
+ position:absolute;z-index:1;left:13px;top:12px;width:76px;height:70px;
+ display:grid;place-items:center;color:#2d719b;font-size:31px;font-weight:600;
+ text-shadow:0 3px 7px rgba(22,75,112,.18);pointer-events:none;
+}
+#library .category-chip:nth-child(1) strong:before{content:"▤";}
+#library .category-chip:nth-child(2) strong:before{content:"▥";}
+#library .category-chip:nth-child(3) strong:before{content:"⚒";}
+#library .category-chip:nth-child(4) strong:before{content:"◎";}
+#library .category-chip:nth-child(5) strong:before{content:"▦";}
+#library .category-chip:nth-child(6) strong:before{content:"⇆";}
+#library .category-chip:nth-child(7) strong:before{content:"⌁";}
+#library .category-chip:nth-child(8) strong:before{content:"▧";}
+@media(max-width:760px){#library .category-chip strong:before{left:11px;top:11px;width:62px;height:60px;font-size:27px;}}
+</style>
