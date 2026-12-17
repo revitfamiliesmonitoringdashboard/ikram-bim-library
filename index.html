@@ -759,47 +759,39 @@ body.category-page header .brand{cursor:pointer;}
 body.category-page .library-feature-row{display:none!important;}
 </style>
 <style id="ikram-library-gradient-correction">
-/* Correct the library hero: one full-width scene with a soft white-to-blue fade */
+/* Use the new photographic BIM scene as one continuous full-width library hero */
 #library{
- position:relative!important;
- isolation:isolate!important;
- overflow:hidden!important;
- padding-top:52px!important;
- background:linear-gradient(180deg,#f5f9fc 0%,#eaf3fa 100%)!important;
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:64px 0 76px!important;
+ background:linear-gradient(180deg,#edf5fb 0%,#f4f8fc 100%)!important;
 }
 #library:before{
- content:""!important;
- position:absolute!important;
- z-index:-1!important;
- inset:0 0 auto 0!important;
- width:100%!important;
- height:530px!important;
+ content:""!important;position:absolute!important;z-index:-1!important;
+ inset:0 0 auto 0!important;width:100%!important;height:590px!important;
  pointer-events:none!important;
  background-image:
   linear-gradient(180deg,
-   rgba(255,255,255,.99) 0%,
-   rgba(246,251,255,.96) 7%,
-   rgba(222,239,251,.78) 16%,
-   rgba(35,117,170,.28) 30%,
-   rgba(5,48,86,.22) 46%,
-   rgba(5,48,86,.18) 72%,
-   rgba(225,240,251,.30) 88%,
-   rgba(234,243,250,.98) 100%
+   rgba(255,255,255,.90) 0%,
+   rgba(255,255,255,.48) 8%,
+   rgba(255,255,255,.06) 20%,
+   rgba(4,36,68,.12) 68%,
+   rgba(231,242,251,.82) 91%,
+   rgba(237,245,251,1) 100%
   ),
-  url("./auth-bim-scene.svg?v=20261217b");
+  url("./library-hero-background.svg?v=20261217a");
  background-repeat:no-repeat,no-repeat!important;
  background-size:100% 100%,cover!important;
- background-position:center,center 43%!important;
+ background-position:center,center 44%!important;
 }
 #library>.wrap{position:relative!important;z-index:1!important;}
-#library>.wrap>.kicker{color:#62dcff!important;text-shadow:0 1px 8px rgba(0,25,55,.18);}
-#library>.wrap>h2{color:#fff!important;text-shadow:0 2px 14px rgba(0,24,48,.22);}
-#library>.wrap>.desc{color:#eaf5ff!important;text-shadow:0 1px 8px rgba(0,24,48,.2);}
+#library>.wrap>.kicker{color:#4fdcff!important;text-shadow:0 1px 8px rgba(0,25,55,.35);}
+#library>.wrap>h2{color:#fff!important;text-shadow:0 2px 16px rgba(0,20,45,.35);}
+#library>.wrap>.desc{color:#f1f8ff!important;text-shadow:0 1px 8px rgba(0,20,45,.32);}
 #library .library-feature-row{color:#fff!important;}
 #library .catalogue-summary{margin-top:34px!important;}
 @media(max-width:760px){
- #library{padding-top:38px!important;}
- #library:before{height:610px!important;background-position:center,center 38%!important;}
+ #library{padding:44px 0 54px!important;}
+ #library:before{height:650px!important;background-position:center,center 42%!important;}
 }
 </style>
 </body></html></html>
