@@ -174,15 +174,19 @@ body.modal-open{overflow:hidden}
  const navLinks=[...document.querySelectorAll('.links a')];
  const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
  const setActive=id=>navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(visible)setActive(visible.target.id);
-  },{rootMargin:'-22% 0px -58% 0px',threshold:[0,.15,.35,.6]});
-  sections.forEach(section=>observer.observe(section));
- }
+ const updateActive=()=>{
+  const marker=150;
+  let current=sections[0]?.id||'home';
+  sections.forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section.id;});
+  setActive(current);
+ };
  navLinks.forEach(link=>link.addEventListener('click',()=>setActive(link.getAttribute('href').slice(1))));
- setActive('home');
+ window.addEventListener('scroll',updateActive,{passive:true});
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(sections.some(section=>section.id===id))setActive(id);});
+ const initial=location.hash.slice(1);
+ setActive(sections.some(section=>section.id===initial)?initial:'home');
+ window.addEventListener('load',updateActive,{once:true});
+ updateActive();
 })();
 </script>
 
