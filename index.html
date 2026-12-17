@@ -280,6 +280,65 @@ body.auth-open{overflow:hidden!important}
  #authModal .auth-quote{margin-top:-112px!important}
 }
 
+
+/* AUTH MODAL V5 — compact viewport-fit dialog; never scroll the page or modal */
+html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
+#authModal.auth-modal{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ display:none;align-items:center!important;justify-content:center!important;
+ padding:16px!important;overflow:hidden!important;overscroll-behavior:none!important;
+}
+#authModal.auth-modal.open{display:flex!important}
+#authModal .auth-dialog{
+ width:min(1000px,calc(100vw - 32px))!important;
+ height:min(680px,calc(100dvh - 32px))!important;
+ min-height:0!important;max-height:calc(100dvh - 32px)!important;
+ grid-template-columns:47% 53%!important;overflow:hidden!important;
+ margin:0!important;align-self:center!important;
+}
+#authModal .auth-brand-panel{
+ min-height:0!important;height:100%!important;padding:26px 30px!important;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ overflow:hidden!important;background:#08284a url('auth-bim-scene.svg') center bottom/cover no-repeat!important;
+}
+#authModal .auth-brand{gap:12px!important;flex:0 0 auto!important}
+#authModal .auth-brand-logo{width:220px!important;height:54px!important;max-height:54px!important}
+#authModal .auth-panel-copy{margin:16px 0!important;padding:0!important;max-width:360px!important}
+#authModal .auth-panel-copy h2{font-size:clamp(30px,3vw,40px)!important;line-height:1.06!important;margin:10px 0 12px!important}
+#authModal .auth-panel-copy p{font-size:13px!important;line-height:1.6!important}
+#authModal .auth-quote{margin:0!important;padding:5px 0 5px 13px!important;font-size:12px!important;line-height:1.5!important}
+#authModal .auth-form-panel{
+ min-height:0!important;height:100%!important;overflow:hidden!important;
+ padding:54px 46px 30px!important;justify-content:center!important;
+}
+#authModal .auth-form-panel>h2{font-size:32px!important;margin:10px 0 8px!important}
+#authModal .auth-subtitle{margin-bottom:18px!important}
+#authModal .auth-provider{min-height:48px!important;margin-bottom:10px!important}
+#authModal .auth-submit{min-height:50px!important;margin-top:8px!important}
+#authModal .auth-close-global{top:12px!important;right:12px!important}
+@media(max-height:740px) and (min-width:681px){
+ #authModal .auth-dialog{height:calc(100dvh - 24px)!important}
+ #authModal .auth-brand-panel{padding:20px 24px!important}
+ #authModal .auth-panel-copy h2{font-size:30px!important}
+ #authModal .auth-panel-copy p{font-size:12px!important}
+ #authModal .auth-form-panel{padding:48px 34px 20px!important}
+ #authModal .auth-form-panel>h2{font-size:28px!important}
+ #authModal .auth-subtitle{margin-bottom:12px!important}
+ #authModal .auth-provider{min-height:44px!important}
+}
+@media(max-width:680px){
+ #authModal.auth-modal{padding:10px!important;overflow:hidden!important}
+ #authModal .auth-dialog{width:min(520px,calc(100vw - 20px))!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;grid-template-columns:1fr!important;grid-template-rows:minmax(210px,38%) minmax(0,1fr)!important;overflow:hidden!important}
+ #authModal .auth-brand-panel{height:auto!important;min-height:0!important;padding:18px 22px!important;background-position:center 62%!important}
+ #authModal .auth-brand-logo{width:180px!important;height:42px!important}
+ #authModal .auth-panel-copy{margin:8px 0!important}
+ #authModal .auth-panel-copy h2{font-size:26px!important}
+ #authModal .auth-panel-copy p{font-size:11px!important;line-height:1.4!important}
+ #authModal .auth-quote{display:none!important}
+ #authModal .auth-form-panel{height:auto!important;padding:42px 22px 18px!important;overflow:auto!important}
+ #authModal .auth-form-panel>h2{font-size:26px!important}
+}
+
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
