@@ -419,10 +419,15 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  document.body.appendChild(modal);
  window.closeIkramAuthModal=function(event){
    if(event){event.preventDefault();event.stopPropagation();}
-   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');document.documentElement.classList.remove('auth-modal-active');
+   if(!modal.classList.contains('open'))return;
+   modal.classList.remove('open');modal.classList.add('is-closing');modal.style.display='flex';modal.setAttribute('aria-hidden','true');
+   document.body.classList.remove('auth-open');document.documentElement.classList.remove('auth-modal-active');
    if(notice)notice.classList.remove('show');
+   const finish=()=>{if(modal.classList.contains('is-closing')){modal.style.display='none';modal.classList.remove('is-closing');}};
+   modal.addEventListener('animationend',function done(e){if(e.target===modal){modal.removeEventListener('animationend',done);finish();}});
+   setTimeout(finish,240);
  };
- function open(event){if(event){event.preventDefault();event.stopPropagation();}modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');document.documentElement.classList.add('auth-modal-active');}
+ function open(event){if(event){event.preventDefault();event.stopPropagation();}modal.classList.remove('is-closing');modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');document.documentElement.classList.add('auth-modal-active');}
  document.querySelectorAll('[data-auth-open]').forEach(b=>{b.addEventListener('click',open);});
  const closeButton=modal.querySelector('[data-auth-close]');
  if(closeButton){closeButton.onclick=function(event){window.closeIkramAuthModal(event);};}
@@ -826,6 +831,11 @@ body.auth-open,html.auth-modal-active{overflow:hidden!important;overscroll-behav
  #authModal .auth-provider,#authModal .auth-close-global,
  #authModal .auth-submit,.btn,.category-chip{transition:none!important}
 }
+
+#authModal.auth-modal.is-closing{display:flex!important;animation:ikramAuthOverlayOut .20s ease both!important;}
+#authModal.auth-modal.is-closing .auth-dialog{animation:ikramAuthSmoothOut .20s cubic-bezier(.4,0,.8,.4) both!important;}
+@keyframes ikramAuthOverlayOut{to{opacity:0}}
+@keyframes ikramAuthSmoothOut{to{opacity:0;transform:translate3d(0,8px,0) scale(.992)}}
 </style>
 </body>
 </html>
