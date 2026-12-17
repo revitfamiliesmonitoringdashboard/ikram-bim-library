@@ -530,3 +530,64 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 })();
 </script>
 </body></html></html>
+
+/* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
+#authModal .auth-dialog{
+  width:min(1120px,calc(100vw - 40px))!important;
+  height:min(690px,calc(100dvh - 36px))!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 36px)!important;
+  grid-template-columns:56% 44%!important;
+  overflow:hidden!important;
+}
+#authModal .auth-brand-panel{
+  position:relative!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  padding:0!important;
+  display:block!important;
+  overflow:hidden!important;
+  background-color:#06264a!important;
+  background-image:url('ikram_bim_library_infographic.png')!important;
+  background-repeat:no-repeat!important;
+  background-size:100% auto!important;
+  background-position:center center!important;
+}
+#authModal .auth-brand,
+#authModal .auth-panel-copy,
+#authModal .auth-quote,
+#authModal .auth-bim-scene{
+  display:none!important;
+}
+#authModal .auth-form-panel{
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  overflow:hidden!important;
+  padding:58px 42px 32px!important;
+}
+#authModal .auth-form-panel>h2{font-size:32px!important}
+#authModal .auth-subtitle{margin-bottom:20px!important}
+#authModal .auth-provider{min-height:48px!important}
+#authModal .auth-close-global{z-index:2147483647!important}
+@media(max-width:760px){
+  #authModal .auth-dialog{
+    width:min(540px,calc(100vw - 20px))!important;
+    height:calc(100dvh - 20px)!important;
+    max-height:calc(100dvh - 20px)!important;
+    grid-template-columns:1fr!important;
+    grid-template-rows:minmax(0,38%) minmax(0,62%)!important;
+  }
+  #authModal .auth-brand-panel{
+    width:100%!important;
+    height:100%!important;
+    background-size:contain!important;
+    background-position:center center!important;
+  }
+  #authModal .auth-form-panel{
+    height:100%!important;
+    overflow:auto!important;
+    padding:46px 24px 22px!important;
+  }
+}
