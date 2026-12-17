@@ -203,7 +203,7 @@ body.auth-open{overflow:hidden!important}
    <div class="auth-quote">“Design with purpose. Build with confidence. Move engineering forward.”<span>IKRAM WORKS · BIM LIBRARY</span></div>
   </div>
   <div class="auth-form-panel">
-   <button class="auth-close" type="button" data-auth-close aria-label="Close">×</button>
+   <button class="auth-close" type="button" data-auth-close aria-label="Close" onclick="window.closeIkramAuthModal && window.closeIkramAuthModal(event)">×</button>
    <div class="auth-kicker">YOUR BIM WORKSPACE</div><h2 id="authTitle">Welcome back.</h2><p class="auth-subtitle">Sign in or create an account to access your BIM resources.</p>
    <div class="auth-providers">
     <button class="auth-provider" type="button" data-auth-provider="Google"><span style="color:#4285f4">G</span> Continue with Google</button>
@@ -228,16 +228,21 @@ body.auth-open{overflow:hidden!important}
 <script>
 (function(){
  const modal=document.getElementById('authModal');if(!modal)return;
+ // Always initialise closed; opening must be an explicit user action.
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');
+ window.closeIkramAuthModal=function(event){if(event){event.preventDefault();event.stopPropagation();}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');const n=document.getElementById('authNotice');if(n)n.classList.remove('show');};
  // Move dialog to body to escape any section stacking/overflow context.
  document.body.appendChild(modal);
  const notice=document.getElementById('authNotice'),title=document.getElementById('authTitle'),submit=document.querySelector('.auth-submit'),switchBtn=document.getElementById('authSwitch'),switchText=document.getElementById('authSwitchText');
  let mode='signin';
  function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');}
- function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');notice.classList.remove('show');}
+ function close(){window.closeIkramAuthModal();}
  document.querySelectorAll('[data-auth-open]').forEach(b=>b.addEventListener('click',open));
- modal.querySelectorAll('[data-auth-close]').forEach(b=>b.addEventListener('click',close));
- modal.addEventListener('click',e=>{const closeControl=e.target.closest('[data-auth-close]');if(closeControl){e.preventDefault();e.stopPropagation();close();}},true);
- document.addEventListener('click',e=>{if(e.target.closest('#authModal [data-auth-close]')){e.preventDefault();close();}},true);
+ modal.querySelectorAll('[data-auth-close]').forEach(b=>{
+   b.addEventListener('click',close);
+   b.addEventListener('pointerup',close);
+   b.addEventListener('touchend',close,{passive:false});
+ });
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
  switchBtn.addEventListener('click',()=>{mode=mode==='signin'?'signup':'signin';title.textContent=mode==='signin'?'Welcome back.':'Create your account.';submit.textContent=mode==='signin'?'SIGN IN':'CREATE ACCOUNT';switchText.textContent=mode==='signin'?'New to IKRAM BIM LIBRARY?':'Already have an account?';switchBtn.textContent=mode==='signin'?'Create account':'Sign in';notice.classList.remove('show');});
