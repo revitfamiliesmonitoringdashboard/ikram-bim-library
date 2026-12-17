@@ -500,13 +500,13 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
    grid.appendChild(empty);
   }
   list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{
-   const card=document.createElement('article');card.className='family-card';
+   const card=document.createElement('article');card.className='family-card';card.dataset.familyName=f.name;
    const thumb=document.createElement('div');thumb.className='family-thumb';
    if(f.name.toLowerCase()==='keep left_sign.rfa'){
     thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
     preview.setAttribute('src','../../Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
    }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
-   const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\\.rfa$/i,'');
+   const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');
    const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
    const pill=document.createElement('span');pill.className='file-pill';pill.textContent=f.format;meta.append(cat,pill);
    card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','View details for '+f.name);
@@ -579,7 +579,7 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  const known3D={'keep left_sign.rfa':'Untitled.glb'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
-  title.textContent=f.name.replace(/\\.rfa$/i,'');
+  title.textContent=f.name.replace(/\.rfa$/i,'');
   view.querySelector('model-viewer')?.remove();
   const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
   const file=known3D[(f.name||'').toLowerCase()];
@@ -593,7 +593,7 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
  }
  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
- document.getElementById('familyGrid').addEventListener('click',e=>{const card=e.target.closest('.family-card');if(!card)return;const name=card.querySelector('.family-name')?.textContent||'';const fullName=name+'.rfa';const data=window.IKRAM_CATALOGUE?.families?.find(x=>x.name.toLowerCase()===fullName.toLowerCase());if(data)openFamily(data);});
+ document.getElementById('familyGrid').addEventListener('click',e=>{const card=e.target.closest('.family-card');if(!card)return;const name=card.dataset.familyName;const data=window.IKRAM_CATALOGUE?.families?.find(x=>x.name===name);if(data)openFamily(data);});
  document.getElementById('familyGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('family-card')){e.preventDefault();e.target.click();}});
  close.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
 })();
@@ -752,3 +752,13 @@ body.category-page header .brand{cursor:pointer;}
     padding:46px 24px 22px!important;
   }
 }
+
+<style id="ikram-final-category-navigation">
+/* Match the primary page navigation on every category route. */
+body.category-page header .links{display:flex!important;align-items:center!important;gap:30px!important;}
+body.category-page header .links a[href="../../#home"],
+body.category-page header .links a[href="../../#about"]{display:inline-flex!important;}
+body.category-page header .links a[href="../../#library"]{color:#1767a3!important;position:relative!important;}
+body.category-page header .links a[href="../../#library"]:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:3px;border-radius:3px;background:#72bf44;}
+body.category-page .library-feature-row{display:none!important;}
+</style>
