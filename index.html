@@ -179,6 +179,43 @@ body.auth-open{overflow:hidden!important}
 #authModal .auth-quote{background:linear-gradient(90deg,#0b3554a8,transparent);padding-top:7px!important;padding-bottom:7px!important}
 body.auth-open{overflow:hidden!important}
 @media(max-width:680px){#authModal .auth-dialog{width:100%!important;max-height:calc(100dvh - 18px)!important;overflow-y:auto!important}#authModal .auth-close-global{top:10px!important;right:10px!important}#authModal .auth-brand-panel{min-height:360px!important}}
+
+/* Final visual refinement based on the supplied premium auth reference */
+#authModal.auth-modal{padding:20px!important;background:rgba(3,14,29,.76)!important;backdrop-filter:blur(10px)!important}
+#authModal .auth-dialog{width:min(1030px,calc(100vw - 40px))!important;min-height:740px!important;max-height:min(90vh,850px)!important;grid-template-columns:47% 53%!important;overflow:hidden!important;border:1px solid #d7e5ef!important;border-radius:24px!important;box-shadow:0 32px 100px #00132688!important;animation:authRise .32s cubic-bezier(.2,.75,.25,1)!important}
+#authModal .auth-brand-panel{min-height:740px!important;padding:32px 34px 30px!important;justify-content:flex-start!important;background:linear-gradient(180deg,#08264be8 0%,#07395bd9 48%,#062844e8 100%),url('auth-bim-scene.svg') center center/cover no-repeat!important}
+#authModal .auth-brand-panel:after{display:none!important}
+#authModal .auth-brand{gap:18px!important}
+#authModal .auth-brand-logo{width:255px!important;height:58px!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;padding:0!important;border-radius:0!important;filter:brightness(0) invert(1)!important}
+#authModal .auth-brand>div{font-size:17px!important;letter-spacing:.12em!important}
+#authModal .auth-brand small{font-size:9px!important;letter-spacing:.2em!important}
+#authModal .auth-bim-scene{display:none!important}
+#authModal .auth-panel-copy{margin:auto 0 26px!important;padding-top:90px!important;max-width:390px!important}
+#authModal .auth-kicker{color:#a9dc67!important}
+#authModal .auth-panel-copy h2{font-size:clamp(34px,3.4vw,46px)!important;line-height:1.08!important;letter-spacing:-.045em!important;max-width:390px!important}
+#authModal .auth-panel-copy h2 strong,#authModal .auth-panel-copy h2 .accent{color:#a9dc67!important}
+#authModal .auth-panel-copy p{color:#e1edf5!important;font-size:14px!important;line-height:1.75!important}
+#authModal .auth-quote{margin-top:0!important;max-width:390px!important;border-left:3px solid #9bd34e!important;padding:4px 0 4px 16px!important;color:#fff!important;background:linear-gradient(90deg,#082b49a8,transparent)!important}
+#authModal .auth-quote span{color:#b6dc7a!important}
+#authModal .auth-form-panel{padding:70px 58px 48px!important;justify-content:center!important;background:#fff!important}
+#authModal .auth-form-panel>.auth-kicker{color:#0b5d91!important;letter-spacing:.2em!important}
+#authModal .auth-form-panel>h2{font-size:36px!important;letter-spacing:-.04em!important;margin:14px 0 10px!important;color:#17334d!important}
+#authModal .auth-subtitle{font-size:14px!important;color:#748494!important;margin-bottom:28px!important}
+#authModal .auth-provider{min-height:54px!important;border-radius:12px!important;font-weight:700!important;border:1px solid #dce5ed!important;box-shadow:0 3px 10px #183b5510!important}
+#authModal .auth-provider:hover{border-color:#7da9c5!important;background:#f7fbfe!important;transform:translateY(-1px)!important}
+#authModal .auth-submit{min-height:54px!important;border-radius:12px!important;background:linear-gradient(100deg,#07558a,#087eb0)!important;box-shadow:0 9px 22px #07558a2b!important}
+#authModal .auth-close-global{top:18px!important;right:18px!important;width:42px!important;height:42px!important}
+@media(max-width:760px){
+ #authModal .auth-dialog{width:min(540px,calc(100vw - 24px))!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;grid-template-columns:1fr!important;overflow:auto!important}
+ #authModal .auth-brand-panel{min-height:330px!important;padding:24px!important;background-position:center 58%!important}
+ #authModal .auth-brand-logo{width:205px!important;height:45px!important}
+ #authModal .auth-panel-copy{padding-top:38px!important;margin:28px 0 16px!important}
+ #authModal .auth-panel-copy h2{font-size:32px!important}
+ #authModal .auth-quote{font-size:12px!important}
+ #authModal .auth-form-panel{padding:54px 26px 30px!important}
+ #authModal .auth-form-panel>h2{font-size:30px!important}
+}
+
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
