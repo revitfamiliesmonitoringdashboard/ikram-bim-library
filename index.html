@@ -76,6 +76,37 @@ footer{background:#102b49;color:#c4d1dd}
 footer .foot strong{color:#fff}
 footer .foot-brand span{color:#c4d1dd}
 @media(max-width:520px){.links a.active:after{bottom:0}}
+
+/* Family details modal: large 3D viewer + Revit-style properties */
+.family-card{cursor:pointer}
+.family-card:focus-visible{outline:3px solid #1767c5;outline-offset:3px}
+.family-open{margin-top:13px;width:100%;border:1px solid #cbd9e5;background:#edf4f9;color:#145b8f;border-radius:8px;padding:10px;font-size:12px;font-weight:800;cursor:pointer;transition:.18s}
+.family-open:hover{background:#dcebf5;border-color:#8eb4d0}
+.family-modal{position:fixed;inset:0;z-index:1000;background:rgba(8,24,41,.72);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:22px}
+.family-modal.open{display:flex}
+.family-dialog{width:min(1180px,100%);max-height:min(850px,94vh);background:#f4f7fa;border:1px solid #d3dee8;border-radius:17px;box-shadow:0 28px 90px #06182b66;overflow:hidden;display:flex;flex-direction:column}
+.family-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;background:#fff;border-bottom:1px solid #dce5ed}
+.family-dialog-title{min-width:0}.family-dialog-title small{display:block;color:#1767a3;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.family-dialog-title h2{font-size:21px;line-height:1.25;margin:3px 0 0;overflow-wrap:anywhere}
+.family-close{width:38px;height:38px;border:1px solid #dce5ed;background:#f5f8fa;border-radius:9px;font-size:22px;color:#344b60;cursor:pointer;flex:none}
+.family-dialog-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);min-height:0;overflow:hidden}
+.family-modal-view{min-height:510px;background:radial-gradient(circle at 50% 40%,#fff 0,#e7eef4 72%,#dce6ee 100%);position:relative;display:grid;place-items:center;border-right:1px solid #dce5ed}
+.family-modal-view model-viewer{width:100%;height:100%;min-height:510px;--poster-color:transparent}
+.family-model-placeholder{padding:35px;text-align:center;color:#66798b;max-width:360px}
+.family-model-placeholder .placeholder-icon{font-size:58px;color:#8da6ba;line-height:1.2}
+.family-model-placeholder h3{color:#243e55;margin:12px 0 6px}
+.family-model-placeholder p{font-size:13px;line-height:1.65;margin:0}
+.family-view-hint{position:absolute;bottom:15px;left:16px;padding:7px 11px;border:1px solid #d7e2eb;border-radius:8px;background:#ffffffd9;color:#53697d;font-size:11px}
+.family-properties{overflow:auto;max-height:calc(min(850px,94vh) - 74px);padding:17px;background:#edf2f6}
+.property-group{background:#fff;border:1px solid #dce5ed;border-radius:10px;margin-bottom:12px;overflow:hidden;box-shadow:0 3px 12px #183c5a09}
+.property-group h3{margin:0;padding:11px 13px;background:#e7eef4;color:#24435d;font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid #dce5ed}
+.property-row{display:grid;grid-template-columns:1fr 1.05fr;gap:10px;padding:9px 13px;border-bottom:1px solid #edf1f4;font-size:12px}
+.property-row:last-child{border-bottom:0}.property-row span{color:#718296}.property-row strong{color:#263e54;font-weight:650;overflow-wrap:anywhere;text-align:right}
+.property-note{font-size:11px;color:#718296;line-height:1.55;padding:0 2px 8px}
+.family-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:#fff;border-top:1px solid #dce5ed}
+.family-dialog-foot p{font-size:11px;color:#718296;margin:0}
+.family-download{border:0;border-radius:8px;background:#1767a3;color:#fff;padding:11px 18px;font-size:12px;font-weight:800;cursor:not-allowed;opacity:.65}
+body.modal-open{overflow:hidden}
+@media(max-width:760px){.family-modal{padding:8px}.family-dialog{max-height:96vh}.family-dialog-body{grid-template-columns:1fr;overflow:auto}.family-modal-view{min-height:330px;border-right:0;border-bottom:1px solid #dce5ed}.family-modal-view model-viewer{min-height:330px}.family-properties{max-height:none}.family-dialog-foot{align-items:flex-start;flex-direction:column}.family-download{width:100%}}
 \n</style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
@@ -90,7 +121,7 @@ footer .foot-brand span{color:#c4d1dd}
 <p class="catalogue-footnote" id="catalogueStatus">Showing 89 Revit Family files. Secure download access will be enabled in a later phase.</p>
 </div></section>
 
-<section class="section" id="featured-model"><div class="wrap"><div class="kicker">Interactive BIM preview</div><h2>Explore a Revit family in 3D.</h2><p class="desc">Rotate, zoom and inspect this engineering object directly in your browser.</p><div class="model-preview"><div class="model-viewer-wrap"><model-viewer src="Untitled.glb" alt="Interactive 3D preview of the Keep Left road sign" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" environment-image="neutral" exposure="1" ar></model-viewer></div><div class="model-info"><div class="eyebrow">FEATURED MODEL · ROAD FURNITURE</div><h3>Keep Left Sign</h3><p>Interactive 3D preview generated from the exported GLB model. Use your mouse to rotate the object and the scroll wheel to zoom in or out.</p><div class="model-tip">Tip: On mobile, use one finger to rotate and two fingers to zoom.</div></div></div></div></section>
+
 \n<section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
 </main>
 <footer><div class="wrap foot"><div class="foot-brand"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."><span>A BIM resource platform by IKRAM WORKS SDN. BHD.</span></div><div>© <span id="year"></span> IKRAM WORKS SDN. BHD. All rights reserved.</div></div></footer>
@@ -124,7 +155,7 @@ footer .foot-brand span{color:#c4d1dd}
   const totalPages=Math.max(1,Math.ceil(list.length/pageSize));if(page>totalPages)page=totalPages;
   grid.innerHTML='';count.textContent=list.length;
   if(!list.length){const empty=document.createElement('div');empty.className='empty-results';empty.textContent='No Revit Families found. Try another search or category.';grid.appendChild(empty);}
-  list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{const card=document.createElement('article');card.className='family-card';const thumb=document.createElement('div');thumb.className='family-thumb';if(f.name.toLowerCase()==='keep left_sign.rfa'){thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');preview.setAttribute('src','Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);}else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;const pill=document.createElement('span');pill.className='file-pill';pill.textContent=f.format;meta.append(cat,pill);const button=document.createElement('button');button.className='family-disabled';button.type='button';button.disabled=true;button.textContent='Download access coming soon';card.append(thumb,name,meta,button);grid.appendChild(card);});
+  list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{const card=document.createElement('article');card.className='family-card';const thumb=document.createElement('div');thumb.className='family-thumb';if(f.name.toLowerCase()==='keep left_sign.rfa'){thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');preview.setAttribute('src','Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);}else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;const pill=document.createElement('span');pill.className='file-pill';pill.textContent=f.format;meta.append(cat,pill);const button=document.createElement('button');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','View details for '+f.name);const button=document.createElement('button');button.className='family-open';button.type='button';button.textContent='View family details';card.append(thumb,name,meta,button);grid.appendChild(card);});
   renderPagination(totalPages);
   const first=list.length?((page-1)*pageSize)+1:0,last=Math.min(page*pageSize,list.length);
   status.textContent=list.length?'Showing '+first+'–'+last+' of '+list.length+' matching Revit Families · Page '+page+' of '+totalPages+'.':'No matching Revit Families.';
@@ -153,4 +184,42 @@ footer .foot-brand span{color:#c4d1dd}
  setActive('home');
 })();
 </script>
-</body></html>
+
+<div class="family-modal" id="familyModal" aria-hidden="true">
+ <section class="family-dialog" role="dialog" aria-modal="true" aria-labelledby="familyModalTitle">
+  <header class="family-dialog-head"><div class="family-dialog-title"><small>IKRAM BIM LIBRARY · FAMILY DETAILS</small><h2 id="familyModalTitle">Revit Family</h2></div><button class="family-close" id="familyModalClose" type="button" aria-label="Close">×</button></header>
+  <div class="family-dialog-body">
+   <div class="family-modal-view" id="familyModalView"><div class="family-model-placeholder"><div class="placeholder-icon">▧</div><h3>3D preview not available yet</h3><p>A 3D preview will appear here once a GLB model has been prepared for this family.</p></div><div class="family-view-hint">3D model · Rotate and zoom when available</div></div>
+   <aside class="family-properties" id="familyProperties"></aside>
+  </div>
+  <footer class="family-dialog-foot"><p>Properties shown here are based on catalogue data. Detailed Revit parameters will be added after family metadata extraction.</p><button class="family-download" type="button" disabled>Download access coming soon</button></footer>
+ </section>
+</div>
+
+<script>
+(()=>{
+ const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
+ if(!modal)return;
+ const known3D={'keep left_sign.rfa':'Untitled.glb'};
+ function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
+ function openFamily(f){
+  title.textContent=f.name.replace(/\\.rfa$/i,'');
+  view.querySelector('model-viewer')?.remove();
+  const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
+  const file=known3D[(f.name||'').toLowerCase()];
+  if(file){const mv=document.createElement('model-viewer');mv.setAttribute('src',file);mv.setAttribute('alt','3D preview of '+f.name);mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');view.prepend(mv);}
+  else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
+  props.innerHTML='';
+  props.append(group('Identity Data',[['Family Name',f.name||'Not specified'],['Category',f.category||'Not specified'],['File Format',f.format||'Not specified']]));
+  props.append(group('Dimensions',[['Width','Not extracted'],['Height','Not extracted'],['Depth','Not extracted']]));
+  props.append(group('Materials & Technical Data',[['Material','Not extracted'],['Manufacturer','Not specified'],['Description','Not specified']]));
+  props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file||'Not available'],['Revit Version','Not specified']]));
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
+ }
+ function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+ document.getElementById('familyGrid').addEventListener('click',e=>{const card=e.target.closest('.family-card');if(!card)return;const name=card.querySelector('.family-name')?.textContent||'';const fullName=name+'.rfa';const data=window.IKRAM_CATALOGUE?.families?.find(x=>x.name.toLowerCase()===fullName.toLowerCase());if(data)openFamily(data);});
+ document.getElementById('familyGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('family-card')){e.preventDefault();e.target.click();}});
+ close.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+})();
+</script>
+</body></html></html>
