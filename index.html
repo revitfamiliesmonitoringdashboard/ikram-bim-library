@@ -156,32 +156,29 @@ body.auth-open{overflow:hidden}
 body.auth-open{overflow:hidden!important}
 @media(max-width:680px){#authModal .auth-dialog{max-height:calc(100dvh - 18px);overflow-y:auto}}
 
-/* Account modal interaction + branded engineering scene */
+/* Refined IKRAM auth modal: reliable close, official logo colours, real engineering illustration */
 #authModal{z-index:2147483000!important;isolation:isolate}
-#authModal .auth-dialog{position:relative;z-index:1;overflow-y:auto;overscroll-behavior:contain}
-#authModal .auth-close{z-index:50;pointer-events:auto;touch-action:manipulation;cursor:pointer}
-#authModal .auth-form-panel{min-width:0}
-#authModal .auth-brand{align-items:flex-start;flex-direction:column;gap:14px}
-#authModal .auth-brand-logo{display:block;width:220px;max-width:100%;height:48px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
-#authModal .auth-brand-mark{display:none}
-#authModal .auth-brand-panel{background:linear-gradient(145deg,#0d2a49 0%,#104d78 58%,#087b88 100%)}
-#authModal .auth-brand-panel:before,#authModal .auth-brand-panel:after{display:none}
-#authModal .auth-bim-scene{position:absolute;left:0;right:0;bottom:0;height:48%;overflow:hidden;opacity:.9;pointer-events:none;background:linear-gradient(180deg,transparent,#0a4164aa)}
-#authModal .scene-building{position:absolute;right:8%;bottom:22%;width:36%;height:58%;border:1px solid #9bd0e5;background:linear-gradient(90deg,#1c6088aa,#b9e2f022);transform:skewY(-7deg);box-shadow:inset 0 0 0 5px #ffffff0c,0 0 35px #38a3d455}
-#authModal .scene-building:before{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(0deg,transparent 0 22px,#9bd0e588 23px 25px),repeating-linear-gradient(90deg,transparent 0 25px,#9bd0e588 26px 28px)}
-#authModal .scene-building i{display:none}
-#authModal .scene-slope{position:absolute;left:-4%;bottom:17%;width:78%;height:29%;background:linear-gradient(145deg,#72bf44aa,#1d806e);clip-path:polygon(0 100%,100% 0,100% 100%);border-top:2px solid #b5e18c}
-#authModal .scene-slope:after{content:"";position:absolute;inset:12% 0 0;background:repeating-linear-gradient(125deg,transparent 0 13px,#d4f0c088 14px 16px)}
-#authModal .scene-road{position:absolute;left:-8%;right:-8%;bottom:0;height:19%;background:linear-gradient(180deg,#8098a7,#263e50);transform:perspective(150px) rotateX(12deg);border-top:3px solid #c6d3db}
-#authModal .scene-road-line{position:absolute;left:0;right:0;bottom:8%;height:2px;background:repeating-linear-gradient(90deg,#f4d66b 0 32px,transparent 32px 58px);transform:rotate(-3deg)}
-#authModal .scene-contour{position:absolute;left:7%;bottom:20%;width:55%;height:28%;border:1px solid #b8e4a080;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 0 13px #b8e4a022,0 0 0 26px #b8e4a018}
-@media(max-width:680px){#authModal .auth-brand-logo{width:190px}#authModal .auth-bim-scene{height:42%}}
-
-
-/* Reliable modal close control: outside the scrollable dialog layer */
-#authModal .auth-close-global{position:fixed!important;top:max(14px,calc(50% - 300px))!important;left:calc(50% + 410px)!important;right:auto!important;z-index:2147483647!important;width:44px!important;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #d7e2ec!important;border-radius:12px!important;background:#fff!important;color:#173b58!important;font-size:27px!important;line-height:1!important;box-shadow:0 8px 24px #071c3026!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
-#authModal .auth-close-global:hover{background:#eaf2f8!important;transform:translateY(-1px)}
-@media(max-width:680px){#authModal .auth-close-global{top:12px!important;left:auto!important;right:12px!important}}
+#authModal.auth-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:auto!important;overscroll-behavior:contain!important;align-items:center!important;justify-content:center!important}
+#authModal.auth-modal.open{display:flex!important}
+#authModal .auth-dialog{position:relative!important;z-index:1!important;overflow:auto!important;overscroll-behavior:contain!important;margin:auto!important;flex:none!important}
+#authModal .auth-close-global{position:absolute!important;top:16px!important;right:16px!important;left:auto!important;z-index:2147483647!important;width:44px!important;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #d7e2ec!important;border-radius:12px!important;background:#fff!important;color:#173b58!important;font-size:27px!important;line-height:1!important;box-shadow:0 6px 18px #071c3022!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+#authModal .auth-close-global:hover{background:#eaf2f8!important}
+#authModal .auth-form-panel{min-width:0!important;padding-top:62px!important}
+#authModal .auth-brand{align-items:flex-start!important;flex-direction:column!important;gap:14px!important;position:relative!important;z-index:3!important}
+#authModal .auth-brand-logo{display:block!important;width:220px!important;max-width:100%!important;height:58px!important;object-fit:contain!important;object-position:left center!important;filter:none!important;background:#fff!important;padding:7px 10px!important;border-radius:8px!important;box-sizing:border-box!important}
+#authModal .auth-brand-mark{display:none!important}
+#authModal .auth-brand-panel{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(150deg,#0b2948 0%,#104c73 62%,#075b68 100%)!important}
+#authModal .auth-brand-panel:before,#authModal .auth-brand-panel:after{display:none!important}
+#authModal .auth-bim-scene{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:68%!important;overflow:hidden!important;opacity:.88!important;pointer-events:none!important;background:linear-gradient(180deg,#0c355500 0%,#0c355522 55%,#082c48aa 100%)!important}
+#authModal .auth-bim-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c3555 0%,transparent 42%,#082c4822 100%);pointer-events:none}
+#authModal .auth-bim-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+#authModal .scene-building,#authModal .scene-slope,#authModal .scene-road,#authModal .scene-road-line,#authModal .scene-contour{display:none!important}
+#authModal .auth-panel-copy,#authModal .auth-quote{position:relative!important;z-index:2!important}
+#authModal .auth-panel-copy{margin:34px 0 22px!important}
+#authModal .auth-panel-copy h2{max-width:350px!important}
+#authModal .auth-quote{background:linear-gradient(90deg,#0b3554a8,transparent);padding-top:7px!important;padding-bottom:7px!important}
+body.auth-open{overflow:hidden!important}
+@media(max-width:680px){#authModal .auth-dialog{width:100%!important;max-height:calc(100dvh - 18px)!important;overflow-y:auto!important}#authModal .auth-close-global{top:10px!important;right:10px!important}#authModal .auth-brand-panel{min-height:360px!important}}
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
@@ -201,11 +198,11 @@ body.auth-open{overflow:hidden!important}
 <section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
 
 <div class="auth-modal" id="authModal" aria-hidden="true">
- <button class="auth-close auth-close-global" type="button" data-auth-close aria-label="Close">×</button>
  <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <button class="auth-close auth-close-global" type="button" data-auth-close aria-label="Close" onclick="window.closeIkramAuthModal && window.closeIkramAuthModal(event)">×</button>
   <div class="auth-brand-panel">
    <div class="auth-brand"><img class="auth-brand-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."><div>IKRAM BIM LIBRARY<small>ENGINEERING RESOURCE PLATFORM</small></div></div>
-   <div class="auth-bim-scene" aria-hidden="true"><div class="scene-building"><i></i><i></i><i></i></div><div class="scene-slope"></div><div class="scene-road"></div><div class="scene-road-line"></div><div class="scene-contour"></div></div><div class="auth-panel-copy"><div class="auth-kicker">WELCOME TO IKRAM WORKS</div><h2>Better projects begin with better resources.</h2><p>Access trusted BIM content, explore Revit Families and keep your engineering workflow moving.</p></div>
+   <div class="auth-bim-scene" aria-hidden="true"><img src="auth-bim-scene.svg" alt=""></div><div class="auth-panel-copy"><div class="auth-kicker">WELCOME TO IKRAM WORKS</div><h2>Better projects begin with better resources.</h2><p>Access trusted BIM content, explore Revit Families and keep your engineering workflow moving.</p></div>
    <div class="auth-quote">“Design with purpose. Build with confidence. Move engineering forward.”<span>IKRAM WORKS · BIM LIBRARY</span></div>
   </div>
   <div class="auth-form-panel">
@@ -234,30 +231,27 @@ body.auth-open{overflow:hidden!important}
 <script>
 (function(){
  const modal=document.getElementById('authModal');if(!modal)return;
- // Delegate close handling at document capture level so no inner panel can block it.
- document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#authModal [data-auth-close]')){e.preventDefault();e.stopPropagation();window.closeIkramAuthModal();}},true);
- document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#authModal [data-auth-close]')){e.preventDefault();e.stopPropagation();window.closeIkramAuthModal();}},true);
- // Always initialise closed; opening must be an explicit user action.
- modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');
- window.closeIkramAuthModal=function(event){if(event){event.preventDefault();event.stopPropagation();}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');const n=document.getElementById('authNotice');if(n)n.classList.remove('show');};
- // Move dialog to body to escape any section stacking/overflow context.
- document.body.appendChild(modal);
  const notice=document.getElementById('authNotice'),title=document.getElementById('authTitle'),submit=document.querySelector('.auth-submit'),switchBtn=document.getElementById('authSwitch'),switchText=document.getElementById('authSwitchText');
  let mode='signin';
- function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');}
- function close(){window.closeIkramAuthModal();}
- document.querySelectorAll('[data-auth-open]').forEach(b=>b.addEventListener('click',open));
- modal.querySelectorAll('[data-auth-close]').forEach(b=>{
-   b.addEventListener('click',close);
-   b.addEventListener('pointerup',close);
-   b.addEventListener('touchend',close,{passive:false});
- });
- modal.addEventListener('click',e=>{if(e.target===modal)close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
- switchBtn.addEventListener('click',()=>{mode=mode==='signin'?'signup':'signin';title.textContent=mode==='signin'?'Welcome back.':'Create your account.';submit.textContent=mode==='signin'?'SIGN IN':'CREATE ACCOUNT';switchText.textContent=mode==='signin'?'New to IKRAM BIM LIBRARY?':'Already have an account?';switchBtn.textContent=mode==='signin'?'Create account':'Sign in';notice.classList.remove('show');});
+ // Start closed on every page load. Close also sets display:none as a hard fallback.
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');
+ document.body.appendChild(modal);
+ window.closeIkramAuthModal=function(event){
+   if(event){event.preventDefault();event.stopPropagation();}
+   modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modal.style.display='none';document.body.classList.remove('auth-open');
+   if(notice)notice.classList.remove('show');
+ };
+ function open(event){if(event){event.preventDefault();event.stopPropagation();}modal.style.display='flex';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');}
+ document.querySelectorAll('[data-auth-open]').forEach(b=>{b.addEventListener('click',open);});
+ const closeButton=modal.querySelector('[data-auth-close]');
+ if(closeButton){closeButton.onclick=function(event){window.closeIkramAuthModal(event);};}
+ modal.addEventListener('click',function(e){if(e.target===modal)window.closeIkramAuthModal(e);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))window.closeIkramAuthModal(e);});
+ if(switchBtn)switchBtn.addEventListener('click',()=>{mode=mode==='signin'?'signup':'signin';title.textContent=mode==='signin'?'Welcome back.':'Create your account.';submit.textContent=mode==='signin'?'SIGN IN':'CREATE ACCOUNT';switchText.textContent=mode==='signin'?'New to IKRAM BIM LIBRARY?':'Already have an account?';switchBtn.textContent=mode==='signin'?'Create account':'Sign in';notice.classList.remove('show');});
  modal.querySelectorAll('[data-auth-provider]').forEach(b=>b.addEventListener('click',()=>{notice.textContent=b.dataset.authProvider+' sign-in will be connected when the secure authentication service is configured.';notice.classList.add('show');}));
- document.getElementById('authEmailForm').addEventListener('submit',e=>{e.preventDefault();notice.textContent='The account service is not connected yet. This is the sign-in interface preview; no credentials have been sent or stored.';notice.classList.add('show');});
-})();
+ const form=document.getElementById('authEmailForm');
+ if(form)form.addEventListener('submit',e=>{e.preventDefault();notice.textContent='The account service is not connected yet. This is the sign-in interface preview; no credentials have been sent or stored.';notice.classList.add('show');});
+})();;
 </script>
 
 <script src="catalogue-data.js"></script>
