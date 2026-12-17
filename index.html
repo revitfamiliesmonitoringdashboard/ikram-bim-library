@@ -149,6 +149,12 @@ body.modal-open{overflow:hidden}
 body.auth-open{overflow:hidden}
 @media(max-width:680px){.auth-modal{padding:9px}.auth-dialog{grid-template-columns:1fr;max-height:96vh}.auth-brand-panel{padding:24px 25px;min-height:220px}.auth-panel-copy{margin:28px 0 16px}.auth-panel-copy h2{font-size:31px}.auth-quote{display:none}.auth-form-panel{padding:34px 25px}.auth-form-panel h2{font-size:25px}}
 
+
+#authModal.auth-modal{position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;z-index:99999;overflow-y:auto;overscroll-behavior:contain}
+#authModal.auth-modal.open{display:flex!important}
+#authModal .auth-dialog{margin:auto;flex:none}
+body.auth-open{overflow:hidden!important}
+@media(max-width:680px){#authModal .auth-dialog{max-height:calc(100dvh - 18px);overflow-y:auto}}
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
@@ -200,6 +206,8 @@ body.auth-open{overflow:hidden}
 <script>
 (function(){
  const modal=document.getElementById('authModal');if(!modal)return;
+ // Move dialog to body to escape any section stacking/overflow context.
+ document.body.appendChild(modal);
  const notice=document.getElementById('authNotice'),title=document.getElementById('authTitle'),submit=document.querySelector('.auth-submit'),switchBtn=document.getElementById('authSwitch'),switchText=document.getElementById('authSwitchText');
  let mode='signin';
  function open(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('auth-open');}
