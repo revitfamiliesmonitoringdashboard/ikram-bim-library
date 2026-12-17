@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#e8f2fa"/></linearGradient>
+ <linearGradient id="concrete" x2="1" y2="1"><stop stop-color="#f7fafc"/><stop offset="1" stop-color="#aebdca"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#7894a8"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#55b9e9"/><stop offset="1" stop-color="#126a9f"/></linearGradient>
+ <linearGradient id="green" x2="1" y2="1"><stop stop-color="#a9d88b"/><stop offset="1" stop-color="#27804e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<!-- cell backgrounds -->
+<g fill="url(#bg)"><rect width="300" height="200" rx="18"/><rect x="300" width="300" height="200" rx="18"/><rect x="600" width="300" height="200" rx="18"/><rect x="900" width="300" height="200" rx="18"/><rect y="200" width="300" height="200" rx="18"/><rect x="300" y="200" width="300" height="200" rx="18"/><rect x="600" y="200" width="300" height="200" rx="18"/><rect x="900" y="200" width="300" height="200" rx="18"/></g>
+<!-- drainage -->
+<g transform="translate(28 22)" stroke="#70899b" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="120" cy="150" rx="100" ry="12" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M28 46 L52 30 L220 30 L194 48 L194 144 Q194 160 178 160 L47 160 Q28 160 28 143Z" fill="url(#concrete)"/>
+<path d="M28 46 L52 30 L220 30 L194 48Z" fill="#f8fbfd"/>
+<path d="M28 46 L74 66 L74 135 Q74 145 86 145 L159 145 Q171 145 171 133 L171 65 L194 48" fill="#dbe7ef"/>
+<path d="M74 66 L171 65" fill="none"/>
+<path d="M46 33 L46 22 M207 33 L207 22" stroke="#8b9eab"/>
+</g>
+<!-- foundation -->
+<g transform="translate(328 16)" stroke="#61798b" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="120" cy="165" rx="102" ry="10" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M24 111 L119 72 L222 111 L126 153Z" fill="#dce5eb"/>
+<path d="M24 111 L126 153 L126 176 L24 133Z" fill="#b5c4cf"/>
+<path d="M126 153 L222 111 L222 133 L126 176Z" fill="#91a5b5"/>
+<g fill="none" stroke="#806f60" stroke-width="6"><path d="M86 88 V22 M111 78 V12 M139 82 V14 M165 92 V28"/><path d="M78 40 L174 65 M78 59 L174 84 M78 78 L174 103 M78 97 L174 122"/></g>
+</g>
+<!-- ground improvement rig -->
+<g transform="translate(620 12)" stroke="#536d7e" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="130" cy="169" rx="112" ry="10" fill="#9eb3c2" opacity=".2" filter="url(#shadow)"/>
+<path d="M47 133 L183 133 L214 153 L55 153Z" fill="#596f7d"/>
+<path d="M72 125 L179 125 L197 143 L66 143Z" fill="#263f51"/>
+<circle cx="83" cy="145" r="12" fill="#263f51"/><circle cx="177" cy="145" r="12" fill="#263f51"/>
+<path d="M105 126 L105 20 L129 10 L141 126Z" fill="#f3bd27"/>
+<path d="M110 26 L121 24 L132 122" fill="none" stroke="#9b6d12"/>
+<path d="M125 24 L144 127" fill="none" stroke="#f6d65c" stroke-width="8"/>
+<path d="M138 128 L138 155" stroke="#3c4e5a" stroke-width="8"/>
+<path d="M134 153 L143 153 L137 184 L131 184Z" fill="#687c89"/>
+<path d="M141 38 L194 58 L194 125" fill="none" stroke="#465d6e" stroke-width="6"/>
+<rect x="153" y="91" width="34" height="31" rx="3" fill="#e4a91b"/><rect x="158" y="96" width="20" height="17" fill="#365a6d"/>
+</g>
+<!-- total station -->
+<g transform="translate(923 15)" stroke="#627c8d" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="130" cy="167" rx="88" ry="9" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M131 91 L76 180 M131 91 L184 180 M131 91 L131 184" stroke="#e5a915" stroke-width="8"/>
+<path d="M131 91 L76 180 M131 91 L184 180 M131 91 L131 184" stroke="#f4c94a" stroke-width="4"/>
+<rect x="94" y="34" width="74" height="64" rx="10" fill="#efb925"/>
+<path d="M105 47 Q131 29 157 47 L157 68 L105 68Z" fill="#f8d35d"/>
+<circle cx="132" cy="57" r="15" fill="#203d53"/><circle cx="132" cy="57" r="8" fill="#67b9d8"/>
+<rect x="112" y="75" width="39" height="14" rx="3" fill="#d48f10"/>
+<path d="M115 89 L147 89" stroke="#526c7c"/>
+</g>
+<!-- retaining wall -->
+<g transform="translate(20 215)" stroke="#657d8d" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="126" cy="163" rx="104" ry="10" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M18 48 L132 12 L247 49 L133 86Z" fill="#dce6ec"/>
+<path d="M18 48 L133 86 L133 155 L18 116Z" fill="#b6c5cf"/>
+<path d="M133 86 L247 49 L247 117 L133 155Z" fill="#8ea4b4"/>
+<g fill="#e2e8ed"><path d="M25 56 L76 73 L76 94 L25 77Z"/><path d="M82 75 L128 90 L128 111 L82 96Z"/><path d="M25 84 L76 101 L76 122 L25 105Z"/><path d="M82 103 L128 118 L128 139 L82 124Z"/></g>
+<g fill="#9baebb"><path d="M140 91 L190 75 L190 96 L140 112Z"/><path d="M197 72 L239 58 L239 79 L197 93Z"/><path d="M140 120 L190 104 L190 125 L140 141Z"/><path d="M197 101 L239 87 L239 108 L197 122Z"/></g>
+<path d="M10 120 L126 159 L250 119" fill="none" stroke="#8298a8" stroke-width="7"/>
+</g>
+<!-- road furniture -->
+<g transform="translate(320 214)" stroke="#61798b" stroke-width="4" stroke-linejoin="round">
+<ellipse cx="130" cy="164" rx="106" ry="10" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M44 67 L224 39 L245 55 L65 84Z" fill="url(#steel)"/>
+<path d="M65 84 L245 55 L245 75 L65 105Z" fill="#8da4b4"/>
+<path d="M44 67 L65 84 L65 105 L44 88Z" fill="#c5d3dc"/>
+<path d="M91 80 L91 155 M205 62 L205 133" stroke="#6d8799" stroke-width="10"/>
+<path d="M73 154 L110 154 L110 164 L73 164Z M187 132 L224 132 L224 142 L187 142Z" fill="#91a7b6"/>
+<circle cx="87" cy="77" r="4" fill="#526a7a"/><circle cx="218" cy="58" r="4" fill="#526a7a"/>
+</g>
+<!-- slope stabilizer -->
+<g transform="translate(618 215)" stroke="#527b70" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="135" cy="164" rx="105" ry="10" fill="#9eb3c2" opacity=".2" filter="url(#shadow)"/>
+<path d="M24 128 L127 63 L247 100 L139 166Z" fill="#a47e55"/>
+<path d="M24 128 L139 166 L139 178 L24 140Z" fill="#886743"/>
+<path d="M139 166 L247 100 L247 112 L139 178Z" fill="#76583e"/>
+<path d="M24 128 L127 63 L247 100 L139 166Z" fill="url(#green)" opacity=".88"/>
+<path d="M43 130 L139 82 L224 104 L139 153Z M66 143 L139 105 L202 122 M89 155 L139 130 L180 141" fill="none" stroke="#e4f2d8" stroke-width="3"/>
+<g fill="#e6edf1" stroke="#627d6b"><circle cx="62" cy="120" r="5"/><circle cx="120" cy="88" r="5"/><circle cx="190" cy="108" r="5"/><circle cx="139" cy="151" r="5"/></g>
+<g stroke="#6da24f" stroke-width="4"><path d="M37 126 l-7 -11 M52 135 l-2 -13 M210 109 l9 -12 M227 102 l8 -11"/></g>
+</g>
+<!-- slope surface protection -->
+<g transform="translate(918 214)" stroke="#718999" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="130" cy="164" rx="106" ry="10" fill="#9eb3c2" opacity=".22" filter="url(#shadow)"/>
+<path d="M20 126 L130 62 L248 103 L138 169Z" fill="#9b805f"/>
+<path d="M20 126 L138 169 L138 180 L20 137Z" fill="#816b50"/>
+<path d="M138 169 L248 103 L248 114 L138 180Z" fill="#6e5944"/>
+<path d="M20 126 L130 62 L248 103 L138 169Z" fill="#dbe4e9"/>
+<g fill="#f6fafb" stroke="#8298a7" stroke-width="3">
+<path d="M35 126 L59 112 L83 121 L59 135Z"/><path d="M62 141 L86 127 L110 136 L86 150Z"/><path d="M89 156 L113 142 L137 151 L113 165Z"/>
+<path d="M84 97 L108 83 L132 92 L108 106Z"/><path d="M111 112 L135 98 L159 107 L135 121Z"/><path d="M138 127 L162 113 L186 122 L162 136Z"/>
+<path d="M133 80 L157 66 L181 75 L157 89Z"/><path d="M160 95 L184 81 L208 90 L184 104Z"/><path d="M187 110 L211 96 L235 105 L211 119Z"/>
+</g>
+<g stroke="#62a34d" stroke-width="3"><path d="M50 118 l-3 -10 M72 135 l3 -10 M101 149 l3 -9 M124 90 l-2 -9 M152 105 l3 -9 M180 120 l3 -9 M204 103 l3 -9"/></g>
+</g>
+</svg>
