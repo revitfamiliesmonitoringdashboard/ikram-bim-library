@@ -50,20 +50,45 @@ header{height:82px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom
 .model-viewer-wrap model-viewer{width:100%;height:390px;--poster-color:transparent}
 .model-info{padding:36px;align-self:center}.model-info h3{font-size:25px;letter-spacing:-.035em;margin:8px 0}.model-info p{font-size:14px;color:var(--muted);line-height:1.8}.model-tip{font-size:12px;color:#7a8998;margin-top:18px}
 @media(max-width:700px){.model-preview{grid-template-columns:1fr}.model-viewer-wrap,.model-viewer-wrap model-viewer{min-height:300px;height:300px}.model-info{padding:24px}}
+
+/* Premium IKRAM corporate refinement */
+:root{--bg:#eef2f6;--line:#d8e1ea;--soft:#e7eff5}
+body{background:linear-gradient(180deg,#f1f4f7 0%,#eaf0f5 100%)}
+header{background:rgba(255,255,255,.96);box-shadow:0 5px 22px rgba(18,45,72,.08);border-bottom:1px solid #dce4ec}
+.links a{position:relative;padding:10px 2px;color:#53657a;transition:color .18s ease}
+.links a:hover,.links a.active{color:var(--blue)}
+.links a.active{font-weight:800}
+.links a.active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:3px;background:var(--green)}
+.btn{box-shadow:0 5px 14px rgba(18,45,72,.07)}
+.hero-library{background:linear-gradient(135deg,#e8eef4 0%,#f4f7fa 52%,#e7eef4 100%)}
+.hero-library-grid{box-shadow:0 24px 60px rgba(16,36,59,.22),0 4px 12px rgba(16,36,59,.10)}
+.section{background:transparent}
+.catalogue-summary,.family-card,.category-chip,.model-preview,.about-box{box-shadow:0 8px 24px rgba(20,48,75,.07),0 1px 3px rgba(20,48,75,.05)}
+.catalogue-summary{background:linear-gradient(135deg,#fff 0%,#f8fbfd 100%)}
+.family-card{background:linear-gradient(155deg,#fff 0%,#fbfcfe 100%)}
+.category-chip{background:linear-gradient(145deg,#fff,#f8fafc)}
+.category-chip:hover,.category-chip.active{background:linear-gradient(145deg,#f0f6fb,#e8f1f7);box-shadow:0 7px 18px rgba(8,102,168,.10)}
+.family-thumb{background:linear-gradient(145deg,#e9f0f5,#dce7ef);box-shadow:inset 0 1px 3px rgba(30,58,82,.08)}
+.model-preview{box-shadow:0 16px 38px rgba(20,48,75,.11)}
+.about{background:linear-gradient(135deg,#e7edf3,#f2f5f8);border-block:1px solid #d7e0e8}
+.about-box{background:linear-gradient(135deg,#fff,#eaf1f6);border-color:#d5e0e9}
+footer{background:#102b49;color:#c4d1dd}
+footer .foot strong{color:#fff}
+footer .foot-brand span{color:#c4d1dd}
+@media(max-width:520px){.links a.active:after{bottom:0}}
 \n</style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><a class="btn" href="#library">Explore library</a></div></header>
 <main>
 <section class="hero hero-library" id="home"><div class="wrap hero-library-grid"><div class="hero-copy"><div class="eyebrow">IKRAM WORKS · BIM RESOURCE PLATFORM</div><h1>Revit Families &amp;<br><span>BIM Objects Library.</span></h1><p class="lead">Discover engineering-ready Revit Families, organised by category. Search by name and explore the resources available in IKRAM BIM LIBRARY.</p><form class="hero-search" id="heroSearchForm"><span class="search-symbol">⌕</span><input id="familySearch" type="search" placeholder="Search Revit Families..." aria-label="Search Revit Families"><button type="submit">Search&nbsp;⌕</button></form><div class="popular-row"><span>Explore</span><button type="button" data-category="ROAD FURNITURE">Road Furniture</button><button type="button" data-category="DRAINAGE">Drainage</button><button type="button" data-category="FOUNDATION">Foundation</button></div><div class="hero-stats"><div><strong id="heroFamilyTotal">89</strong><span>Families available</span></div><div><strong>8</strong><span>Categories</span></div><div><strong>RFA</strong><span>Revit format</span></div></div></div><div class="hero-gallery" aria-label="Engineering and BIM family visual showcase"><div class="gallery-glow"></div><div class="gallery-card gallery-a"><div class="mini-road-sign"><i></i><b>STOP</b></div><span>ROAD SIGNAGE</span></div><div class="gallery-card gallery-b"><div class="mini-guardrail"><i></i><i></i><i></i><i></i></div><span>ROAD FURNITURE</span></div><div class="gallery-card gallery-c"><div class="mini-drain"><i></i><i></i><i></i></div><span>DRAINAGE SYSTEM</span></div><div class="gallery-card gallery-d"><div class="mini-slope"><i></i><i></i><i></i></div><span>SLOPE PROTECTION</span></div><div class="gallery-card gallery-e"><div class="mini-instrument"><i></i><b></b></div><span>INSTRUMENTATION</span></div><div class="gallery-card gallery-f"><div class="mini-foundation"><i></i><i></i><i></i></div><span>FOUNDATION</span></div><div class="gallery-orbit"></div><div class="gallery-label"><span></span> ENGINEERING BIM LIBRARY</div></div></div></section>
-<div class="strip"><div class="wrap strip-inner"><span>Search and discover resources</span><span>Organised BIM catalogue</span><span>RFA and RVT formats</span><span>Managed by IKRAM WORKS</span></div></div>
 <section class="section" id="library"><div class="wrap"><div class="kicker">Explore resources</div><h2>Your BIM library, in one place.</h2><p class="desc">The catalogue experience is being prepared. Family listings, search, filters and download access will be connected in the next development phase.</p><div class="catalogue-summary"><div><div class="catalogue-count"><strong id="familyCount">89</strong><span>published family files</span></div><p>Currently showing the ROAD FURNITURE collection. More categories will appear as their families are added.</p></div><div class="catalogue-icon">▤</div></div>
 <div class="catalogue-tools"><select id="categoryFilter" aria-label="Filter by category"><option value="ALL">All categories</option></select><select id="sortFamilies" aria-label="Sort families"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div>
 <div class="category-grid" id="categoryGrid" aria-label="Family categories"></div>
 <div class="catalogue-grid" id="familyGrid" aria-live="polite"></div>
 <nav class="pagination" id="familyPagination" aria-label="Catalogue pages"></nav>
 <p class="catalogue-footnote" id="catalogueStatus">Showing 89 Revit Family files. Secure download access will be enabled in a later phase.</p>
-<div class="features"><article class="feature"><div class="symbol">⌕</div><h3>Easy discovery</h3><p>Find resources through a clear catalogue with search and category filters.</p></article><article class="feature"><div class="symbol">▧</div><h3>Useful file details</h3><p>Review family information and see whether RFA or RVT files are available.</p></article><article class="feature"><div class="symbol">↓</div><h3>Convenient access</h3><p>Access approved BIM resources through a consistent download experience.</p></article></div></div></section>
+</div></section>
 
 <section class="section" id="featured-model"><div class="wrap"><div class="kicker">Interactive BIM preview</div><h2>Explore a Revit family in 3D.</h2><p class="desc">Rotate, zoom and inspect this engineering object directly in your browser.</p><div class="model-preview"><div class="model-viewer-wrap"><model-viewer src="Untitled.glb" alt="Interactive 3D preview of the Keep Left road sign" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" environment-image="neutral" exposure="1" ar></model-viewer></div><div class="model-info"><div class="eyebrow">FEATURED MODEL · ROAD FURNITURE</div><h3>Keep Left Sign</h3><p>Interactive 3D preview generated from the exported GLB model. Use your mouse to rotate the object and the scroll wheel to zoom in or out.</p><div class="model-tip">Tip: On mobile, use one finger to rotate and two fingers to zoom.</div></div></div></div></section>
 \n<section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
@@ -111,4 +136,21 @@ header{height:82px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom
 })();
 </script>
 
+
+<script>
+(()=> {
+ const navLinks=[...document.querySelectorAll('.links a')];
+ const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+ const setActive=id=>navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id));
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(visible)setActive(visible.target.id);
+  },{rootMargin:'-22% 0px -58% 0px',threshold:[0,.15,.35,.6]});
+  sections.forEach(section=>observer.observe(section));
+ }
+ navLinks.forEach(link=>link.addEventListener('click',()=>setActive(link.getAttribute('href').slice(1))));
+ setActive('home');
+})();
+</script>
 </body></html>
