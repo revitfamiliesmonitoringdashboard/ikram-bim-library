@@ -356,11 +356,22 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 <main>
 <section class="hero hero-library" id="home"><div class="wrap hero-library-grid"><div class="hero-copy"><div class="eyebrow">IKRAM WORKS · BIM RESOURCE PLATFORM</div><h1>Revit Families &amp;<br><span>BIM Objects Library.</span></h1><p class="lead">Discover engineering-ready Revit Families, organised by category. Search by name and explore the resources available in IKRAM BIM LIBRARY.</p><form class="hero-search" id="heroSearchForm"><span class="search-symbol">⌕</span><input id="familySearch" type="search" placeholder="Search Revit Families..." aria-label="Search Revit Families"><button type="submit">Search&nbsp;⌕</button></form><div class="popular-row"><span>Explore</span><button type="button" data-category="ROAD FURNITURE">Road Furniture</button><button type="button" data-category="DRAINAGE">Drainage</button><button type="button" data-category="FOUNDATION">Foundation</button></div><div class="hero-stats"><div><strong id="heroFamilyTotal">89</strong><span>Families available</span></div><div><strong>8</strong><span>Categories</span></div><div><strong>RFA</strong><span>Revit format</span></div></div></div><div class="hero-gallery" aria-label="Engineering and BIM family visual showcase"><div class="gallery-glow"></div><div class="gallery-card gallery-a"><div class="mini-road-sign"><i></i><b>STOP</b></div><span>ROAD SIGNAGE</span></div><div class="gallery-card gallery-b"><div class="mini-guardrail"><i></i><i></i><i></i><i></i></div><span>ROAD FURNITURE</span></div><div class="gallery-card gallery-c"><div class="mini-drain"><i></i><i></i><i></i></div><span>DRAINAGE SYSTEM</span></div><div class="gallery-card gallery-d"><div class="mini-slope"><i></i><i></i><i></i></div><span>SLOPE PROTECTION</span></div><div class="gallery-card gallery-e"><div class="mini-instrument"><i></i><b></b></div><span>INSTRUMENTATION</span></div><div class="gallery-card gallery-f"><div class="mini-foundation"><i></i><i></i><i></i></div><span>FOUNDATION</span></div><div class="gallery-orbit"></div><div class="gallery-label"><span></span> ENGINEERING BIM LIBRARY</div></div></div></section>
 <section class="section" id="library"><div class="wrap"><div class="kicker">Explore resources</div><h2>Your BIM library, in one place.</h2><p class="desc">The catalogue experience is being prepared. Family listings, search, filters and download access will be connected in the next development phase.</p><div class="catalogue-summary"><div><div class="catalogue-count"><strong id="familyCount">89</strong><span>published family files</span></div><p>Currently showing the ROAD FURNITURE collection. More categories will appear as their families are added.</p></div><div class="catalogue-icon">▤</div></div>
-<div class="catalogue-tools"><select id="categoryFilter" aria-label="Filter by category"><option value="ALL">All categories</option></select><select id="sortFamilies" aria-label="Sort families"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div>
-<div class="category-grid" id="categoryGrid" aria-label="Family categories"></div>
-<div class="catalogue-grid" id="familyGrid" aria-live="polite"></div>
-<nav class="pagination" id="familyPagination" aria-label="Catalogue pages"></nav>
-<p class="catalogue-footnote" id="catalogueStatus">Showing 89 Revit Family files. Secure download access will be enabled in a later phase.</p>
+<div class="category-grid" id="categoryGrid" aria-label="Choose a family category"></div>
+<div class="category-detail" id="categoryDetail" hidden>
+ <aside class="category-sidebar">
+  <h3>Categories</h3>
+  <nav id="categorySidebarList" aria-label="Family categories"></nav>
+ </aside>
+ <div class="category-results">
+  <div class="category-results-head">
+   <div><button class="category-back" id="categoryBack" type="button">← All categories</button><h2 id="activeCategoryTitle">Category</h2><p id="activeCategoryCount"></p></div>
+   <label class="sort-control">Sort by <select id="sortFamilies" aria-label="Sort families"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
+  </div>
+  <div class="catalogue-grid" id="familyGrid" aria-live="polite"></div>
+  <nav class="pagination" id="familyPagination" aria-label="Catalogue pages"></nav>
+  <p class="catalogue-footnote" id="catalogueStatus">Choose a category to view Revit Families.</p>
+ </div>
+</div>
 </div></section>
 
 
@@ -428,39 +439,105 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 <script>
 (function(){
  const data=window.IKRAM_CATALOGUE||{categories:[],families:[]};
- const search=document.getElementById('familySearch'),filter=document.getElementById('categoryFilter'),sort=document.getElementById('sortFamilies'),grid=document.getElementById('familyGrid'),cats=document.getElementById('categoryGrid'),count=document.getElementById('familyCount'),status=document.getElementById('catalogueStatus'),pagination=document.getElementById('familyPagination'),heroTotal=document.getElementById('heroFamilyTotal');
- if(!grid)return;
- let active='ALL',page=1;const pageSize=12;
+ const search=document.getElementById('familySearch'),sort=document.getElementById('sortFamilies'),grid=document.getElementById('familyGrid'),cats=document.getElementById('categoryGrid'),count=document.getElementById('familyCount'),status=document.getElementById('catalogueStatus'),pagination=document.getElementById('familyPagination'),heroTotal=document.getElementById('heroFamilyTotal');
+ const detail=document.getElementById('categoryDetail'),sidebar=document.getElementById('categorySidebarList'),title=document.getElementById('activeCategoryTitle'),categoryCount=document.getElementById('activeCategoryCount'),back=document.getElementById('categoryBack');
+ if(!grid||!detail||!cats)return;
+ let active='',page=1,term='';const pageSize=12;
+ const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
- data.categories.forEach(category=>{const option=document.createElement('option');option.value=category;option.textContent=category;filter.appendChild(option);});
+ function categoryUrl(name){const url=new URL(location.href);url.searchParams.set('category',name);url.searchParams.delete('q');return url.pathname+url.search+url.hash;}
+ function showLanding(update=true){
+  active='';page=1;detail.hidden=true;cats.hidden=false;
+  if(update){const url=new URL(location.href);url.searchParams.delete('category');history.pushState({},'',url.pathname+url.search+url.hash);}
+  renderCategories();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function openCategory(name,update=true){
+  if(!data.categories.includes(name))return;
+  active=name;page=1;detail.hidden=false;cats.hidden=true;
+  if(update)history.pushState({},'',categoryUrl(name));
+  title.textContent=name;renderSidebar();renderFamilies();
+  document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+ }
  function renderCategories(){
   cats.innerHTML='';
-  const all=[{name:'ALL',label:'ALL CATEGORIES',amount:data.families.length},...data.categories.map(name=>({name,label:name,amount:data.families.filter(f=>f.category===name).length}))];
-  all.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='category-chip'+(active===item.name?' active':'');const strong=document.createElement('strong');strong.textContent=item.label;const small=document.createElement('span');small.textContent=item.amount?item.amount+' families available':'Coming soon';if(item.amount)small.className='available';b.append(strong,small);b.addEventListener('click',()=>{active=item.name;filter.value=active;page=1;renderCategories();renderFamilies();});cats.appendChild(b);});
+  data.categories.forEach(name=>{
+   const amountForCategory=amount(name),b=document.createElement('button');
+   b.type='button';b.className='category-chip';b.setAttribute('aria-label','Open '+name+' category');
+   const strong=document.createElement('strong');strong.textContent=name;
+   const small=document.createElement('span');small.textContent=amountForCategory?amountForCategory+' families available':'Coming soon';
+   if(amountForCategory)small.className='available';
+   b.append(strong,small);b.addEventListener('click',()=>openCategory(name));cats.appendChild(b);
+  });
+ }
+ function renderSidebar(){
+  sidebar.innerHTML='';
+  data.categories.forEach(name=>{
+   const b=document.createElement('button');b.type='button';b.className='sidebar-category'+(name===active?' active':'');
+   const label=document.createElement('span');label.textContent=name;
+   const badge=document.createElement('small');badge.textContent=amount(name);
+   b.append(label,badge);b.addEventListener('click',()=>openCategory(name));sidebar.appendChild(b);
+  });
  }
  function renderPagination(totalPages){
   pagination.innerHTML='';if(totalPages<=1)return;
-  function add(label,target,disabled=false,isActive=false){const b=document.createElement('button');b.type='button';b.className='page-btn'+(isActive?' active':'');b.textContent=label;b.disabled=disabled;b.setAttribute('aria-label',label==='‹'?'Previous page':label==='›'?'Next page':'Page '+label);if(isActive)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{page=target;renderFamilies();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});});pagination.appendChild(b);}
+  function add(label,target,disabled=false,isActive=false){
+   const b=document.createElement('button');b.type='button';b.className='page-btn'+(isActive?' active':'');b.textContent=label;b.disabled=disabled;
+   b.setAttribute('aria-label',label==='‹'?'Previous page':label==='›'?'Next page':'Page '+label);
+   if(isActive)b.setAttribute('aria-current','page');
+   b.addEventListener('click',()=>{page=target;renderFamilies();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});});
+   pagination.appendChild(b);
+  }
   add('‹',Math.max(1,page-1),page===1);
   let pages=[];for(let n=1;n<=totalPages;n++){if(n===1||n===totalPages||Math.abs(n-page)<=1)pages.push(n);}
   let prev=0;pages.forEach(n=>{if(prev&&n-prev>1){const e=document.createElement('span');e.className='page-ellipsis';e.textContent='…';pagination.appendChild(e);}add(String(n),n,false,n===page);prev=n;});
   add('›',Math.min(totalPages,page+1),page===totalPages);
  }
  function renderFamilies(){
-  const term=search.value.trim().toLowerCase();let list=data.families.filter(f=>(active==='ALL'||f.category===active)&&f.name.toLowerCase().includes(term));
+  let list=data.families.filter(f=>f.category===active&&f.name.toLowerCase().includes(term));
   list.sort((a,b)=>sort.value==='za'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
   const totalPages=Math.max(1,Math.ceil(list.length/pageSize));if(page>totalPages)page=totalPages;
   grid.innerHTML='';count.textContent=list.length;
-  if(!list.length){const empty=document.createElement('div');empty.className='empty-results';empty.textContent='No Revit Families found. Try another search or category.';grid.appendChild(empty);}
-  list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{const card=document.createElement('article');card.className='family-card';const thumb=document.createElement('div');thumb.className='family-thumb';if(f.name.toLowerCase()==='keep left_sign.rfa'){thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');preview.setAttribute('src','Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);}else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;const pill=document.createElement('span');pill.className='file-pill';pill.textContent=f.format;meta.append(cat,pill);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','View details for '+f.name);const button=document.createElement('button');button.className='family-open';button.type='button';button.textContent='View family details';card.append(thumb,name,meta,button);grid.appendChild(card);});
+  categoryCount.textContent=list.length+' Revit Families available';
+  if(!list.length){
+   const empty=document.createElement('div');empty.className='empty-results';
+   empty.textContent=term?'No Revit Families match your search in this category.':'No Revit Families have been published in this category yet.';
+   grid.appendChild(empty);
+  }
+  list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{
+   const card=document.createElement('article');card.className='family-card';
+   const thumb=document.createElement('div');thumb.className='family-thumb';
+   if(f.name.toLowerCase()==='keep left_sign.rfa'){
+    thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
+    preview.setAttribute('src','Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
+   }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
+   const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\\.rfa$/i,'');
+   const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
+   const pill=document.createElement('span');pill.className='file-pill';pill.textContent=f.format;meta.append(cat,pill);
+   card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','View details for '+f.name);
+   const button=document.createElement('button');button.className='family-open';button.type='button';button.textContent='View family details';
+   card.append(thumb,name,meta,button);grid.appendChild(card);
+  });
   renderPagination(totalPages);
   const first=list.length?((page-1)*pageSize)+1:0,last=Math.min(page*pageSize,list.length);
-  status.textContent=list.length?'Showing '+first+'–'+last+' of '+list.length+' matching Revit Families · Page '+page+' of '+totalPages+'.':'No matching Revit Families.';
+  status.textContent=list.length?'Showing '+first+'–'+last+' of '+list.length+' Revit Families in '+active+'.':'No matching Revit Families.';
  }
- document.getElementById('heroSearchForm').addEventListener('submit',e=>{e.preventDefault();page=1;renderFamilies();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});});
- document.querySelectorAll('.popular-row button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.category;filter.value=active;page=1;renderCategories();renderFamilies();document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});}));
- search.addEventListener('input',()=>{page=1;renderFamilies();});filter.addEventListener('change',()=>{active=filter.value;page=1;renderCategories();renderFamilies();});sort.addEventListener('change',()=>{page=1;renderFamilies();});
- renderCategories();renderFamilies();
+ document.getElementById('heroSearchForm').addEventListener('submit',e=>{
+  e.preventDefault();term=search.value.trim().toLowerCase();
+  if(!active){const first=data.categories.find(c=>amount(c)>0);if(first)openCategory(first);}
+  else renderFamilies();
+  document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ document.querySelectorAll('.popular-row button').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.category)));
+ search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();page=1;if(active)renderFamilies();});
+ sort.addEventListener('change',()=>{page=1;renderFamilies();});
+ back.addEventListener('click',()=>showLanding());
+ window.addEventListener('popstate',()=>{
+  const name=new URLSearchParams(location.search).get('category');
+  if(name&&data.categories.includes(name))openCategory(name,false);else{active='';detail.hidden=true;cats.hidden=false;renderCategories();}
+ });
+ renderCategories();
+ const initial=new URLSearchParams(location.search).get('category');
+ if(initial&&data.categories.includes(initial))openCategory(initial,false);
 })();
 </script>
 
@@ -567,6 +644,45 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 }
 </style>
 
+<style id="ikram-category-navigation">
+/* Category landing and dedicated category results layout */
+#categoryGrid.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+#categoryGrid .category-chip{min-height:86px;padding:17px 16px;text-align:left;background:#fff;}
+#categoryGrid .category-chip strong{font-size:12px;line-height:1.4;}
+#categoryGrid .category-chip span{font-size:12px;}
+.category-detail{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;margin-top:24px;align-items:start;}
+.category-detail[hidden]{display:none!important;}
+.category-sidebar{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;position:sticky;top:100px;}
+.category-sidebar h3{font-size:16px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+#categorySidebarList{display:grid;gap:4px;}
+.sidebar-category{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:transparent;border-radius:8px;padding:10px 9px;text-align:left;color:#40546a;font:600 12px/1.4 inherit;cursor:pointer;}
+.sidebar-category:hover,.sidebar-category.active{background:#edf4fa;color:var(--navy);}
+.sidebar-category.active{box-shadow:inset 3px 0 #1767c5;}
+.sidebar-category small{flex:none;min-width:26px;text-align:center;padding:3px 6px;border-radius:20px;background:#f0f3f6;color:#6b7b8c;font-size:10px;}
+.sidebar-category.active small{background:#dceaf5;color:#1767c5;}
+.category-results{min-width:0;}
+.category-results-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 18px;padding:0 0 17px;border-bottom:1px solid var(--line);}
+.category-back{border:0;background:none;color:#1767c5;font:700 12px inherit;padding:0;margin:0 0 9px;cursor:pointer;}
+.category-results-head h2{font-size:28px;line-height:1.2;margin:0 0 5px;letter-spacing:-.035em;}
+.category-results-head p{margin:0;color:var(--muted);font-size:12px;}
+.sort-control{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;white-space:nowrap;}
+.sort-control select{height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:0 12px;font:inherit;}
+.category-results .catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;}
+@media(max-width:900px){
+ .category-detail{grid-template-columns:210px minmax(0,1fr);gap:16px;}
+ .category-results .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #categoryGrid.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:620px){
+ .category-detail{grid-template-columns:1fr;}
+ .category-sidebar{position:static;}
+ #categorySidebarList{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .category-results-head{align-items:flex-start;flex-direction:column;}
+ .category-results .catalogue-grid{grid-template-columns:1fr;}
+ .sort-control{width:100%;justify-content:space-between;}
+ .sort-control select{flex:1;}
+}
+</style>
 </body></html></html>
 
 /* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
