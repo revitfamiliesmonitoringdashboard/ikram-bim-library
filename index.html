@@ -529,6 +529,41 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
  close.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
 })();
 </script>
+
+<style id="ikram-auth-infographic-fix">
+/* Correctly load the uploaded infographic inside the sign-in panel */
+#authModal .auth-dialog{
+  width:min(1120px,calc(100vw - 40px))!important;
+  height:min(700px,calc(100dvh - 36px))!important;
+  min-height:0!important;max-height:calc(100dvh - 36px)!important;
+  grid-template-columns:56% 44%!important;overflow:hidden!important;
+}
+#authModal .auth-brand-panel{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:0!important;overflow:hidden!important;
+  background:#08284a url("./ikram_bim_library_infographic.png?v=20261217c") center center/contain no-repeat!important;
+}
+#authModal .auth-brand,
+#authModal .auth-panel-copy,
+#authModal .auth-quote,
+#authModal .auth-bim-scene{display:none!important}
+#authModal .auth-form-panel{
+  min-width:0!important;height:100%!important;min-height:0!important;
+  overflow:auto!important;padding:58px 42px 32px!important;
+}
+#authModal .auth-close-global{z-index:2147483647!important}
+@media(max-width:760px){
+ #authModal .auth-dialog{
+  width:min(540px,calc(100vw - 20px))!important;height:calc(100dvh - 20px)!important;
+  max-height:calc(100dvh - 20px)!important;grid-template-columns:1fr!important;
+  grid-template-rows:minmax(0,38%) minmax(0,62%)!important;
+ }
+ #authModal .auth-brand-panel{background-size:contain!important;background-position:center center!important}
+ #authModal .auth-form-panel{height:100%!important;overflow:auto!important;padding:46px 24px 22px!important}
+}
+</style>
+
 </body></html></html>
 
 /* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
