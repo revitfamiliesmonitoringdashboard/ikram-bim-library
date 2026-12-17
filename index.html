@@ -177,6 +177,11 @@ body.auth-open{overflow:hidden!important}
 #authModal .scene-contour{position:absolute;left:7%;bottom:20%;width:55%;height:28%;border:1px solid #b8e4a080;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 0 13px #b8e4a022,0 0 0 26px #b8e4a018}
 @media(max-width:680px){#authModal .auth-brand-logo{width:190px}#authModal .auth-bim-scene{height:42%}}
 
+
+/* Reliable modal close control: outside the scrollable dialog layer */
+#authModal .auth-close-global{position:fixed!important;top:max(14px,calc(50% - 300px))!important;left:calc(50% + 410px)!important;right:auto!important;z-index:2147483647!important;width:44px!important;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #d7e2ec!important;border-radius:12px!important;background:#fff!important;color:#173b58!important;font-size:27px!important;line-height:1!important;box-shadow:0 8px 24px #071c3026!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+#authModal .auth-close-global:hover{background:#eaf2f8!important;transform:translateY(-1px)}
+@media(max-width:680px){#authModal .auth-close-global{top:12px!important;left:auto!important;right:12px!important}}
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
@@ -196,6 +201,7 @@ body.auth-open{overflow:hidden!important}
 <section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
 
 <div class="auth-modal" id="authModal" aria-hidden="true">
+ <button class="auth-close auth-close-global" type="button" data-auth-close aria-label="Close">×</button>
  <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-brand-panel">
    <div class="auth-brand"><img class="auth-brand-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."><div>IKRAM BIM LIBRARY<small>ENGINEERING RESOURCE PLATFORM</small></div></div>
@@ -203,7 +209,7 @@ body.auth-open{overflow:hidden!important}
    <div class="auth-quote">“Design with purpose. Build with confidence. Move engineering forward.”<span>IKRAM WORKS · BIM LIBRARY</span></div>
   </div>
   <div class="auth-form-panel">
-   <button class="auth-close" type="button" data-auth-close aria-label="Close" onclick="window.closeIkramAuthModal && window.closeIkramAuthModal(event)">×</button>
+  
    <div class="auth-kicker">YOUR BIM WORKSPACE</div><h2 id="authTitle">Welcome back.</h2><p class="auth-subtitle">Sign in or create an account to access your BIM resources.</p>
    <div class="auth-providers">
     <button class="auth-provider" type="button" data-auth-provider="Google"><span style="color:#4285f4">G</span> Continue with Google</button>
@@ -228,6 +234,9 @@ body.auth-open{overflow:hidden!important}
 <script>
 (function(){
  const modal=document.getElementById('authModal');if(!modal)return;
+ // Delegate close handling at document capture level so no inner panel can block it.
+ document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#authModal [data-auth-close]')){e.preventDefault();e.stopPropagation();window.closeIkramAuthModal();}},true);
+ document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#authModal [data-auth-close]')){e.preventDefault();e.stopPropagation();window.closeIkramAuthModal();}},true);
  // Always initialise closed; opening must be an explicit user action.
  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');
  window.closeIkramAuthModal=function(event){if(event){event.preventDefault();event.stopPropagation();}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('auth-open');const n=document.getElementById('authNotice');if(n)n.classList.remove('show');};
