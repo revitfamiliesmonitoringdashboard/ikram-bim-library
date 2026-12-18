@@ -75,7 +75,7 @@ public class ExportFamiliesCommand : IExternalCommand
     private static int ExportObj(Document doc, string objPath)
     {
         var options = new Options { DetailLevel = ViewDetailLevel.Fine, IncludeNonVisibleObjects = false, ComputeReferences = false };
-        var materials = new Dictionary<string, string>();
+        var materials = new Dictionary<string, (string Name, Autodesk.Revit.DB.Color Color)>();
         var obj = new StringBuilder("# IKRAM BIM Library - Revit 2027 OBJ export\n");
         obj.AppendLine("mtllib " + Path.GetFileNameWithoutExtension(objPath) + ".mtl");
         int vertexOffset = 1, triangleCount = 0;
@@ -83,25 +83,32 @@ public class ExportFamiliesCommand : IExternalCommand
         {
             GeometryElement? geometry = element.get_Geometry(options);
             if (geometry == null) continue;
-            ExportGeometry(geometry, Transform.Identity, obj, materials, ref vertexOffset, ref triangleCount);
+            ExportGeometry(doc, geometry, Transform.Identity, obj, materials, ref vertexOffset, ref triangleCount);
         }
         if (triangleCount == 0) return 0;
         File.WriteAllText(objPath, obj.ToString(), new UTF8Encoding(false));
-        var mtl = new StringBuilder("# Basic material definitions; verify appearance after conversion\n");
-        foreach (var pair in materials)
-            mtl.AppendLine($"newmtl {pair.Value}\nKa 0.2 0.2 0.2\nKd 0.72 0.75 0.78\nKs 0.15 0.15 0.15\nNs 24");
+        var mtl = new StringBuilder("# Revit material diffuse colors exported from Material.Color\n");
+        foreach (var pair in materials.Values)
+        {
+            double r = pair.Color.Red / 255.0;
+            double g = pair.Color.Green / 255.0;
+            double b = pair.Color.Blue / 255.0;
+            mtl.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                "newmtl {0}\nKa {1:F4} {2:F4} {3:F4}\nKd {1:F4} {2:F4} {3:F4}\nKs 0.05 0.05 0.05\nNs 24",
+                pair.Name, r, g, b));
+        }
         File.WriteAllText(Path.ChangeExtension(objPath, ".mtl"), mtl.ToString(), new UTF8Encoding(false));
         return triangleCount;
     }
 
-    private static void ExportGeometry(GeometryElement geometry, Transform transform, StringBuilder obj,
-        Dictionary<string, string> materials, ref int vertexOffset, ref int triangleCount)
+    private static void ExportGeometry(Document doc, GeometryElement geometry, Transform transform, StringBuilder obj,
+        Dictionary<string, (string Name, Autodesk.Revit.DB.Color Color)> materials, ref int vertexOffset, ref int triangleCount)
     {
         foreach (GeometryObject item in geometry)
         {
             if (item is GeometryInstance instance)
             {
-                ExportGeometry(instance.GetInstanceGeometry(), transform, obj, materials, ref vertexOffset, ref triangleCount);
+                ExportGeometry(doc, instance.GetInstanceGeometry(), transform.Multiply(instance.Transform), obj, materials, ref vertexOffset, ref triangleCount);
             }
             else if (item is Solid solid && solid.Faces.Size > 0)
             {
@@ -111,7 +118,9 @@ public class ExportFamiliesCommand : IExternalCommand
                     if (mesh == null || mesh.NumTriangles == 0) continue;
                     string materialKey = face.MaterialElementId.Value.ToString(CultureInfo.InvariantCulture);
                     string materialName = "mat_" + SafeName(materialKey);
-                    materials[materialKey] = materialName;
+                    var revitMaterial = doc.GetElement(face.MaterialElementId) as Material;
+                    Autodesk.Revit.DB.Color color = revitMaterial?.Color ?? new Autodesk.Revit.DB.Color(192, 192, 192);
+                    materials[materialKey] = (materialName, color);
                     obj.AppendLine("g element_face");
                     obj.AppendLine("usemtl " + materialName);
                     for (int i = 0; i < mesh.Vertices.Count; i++)
