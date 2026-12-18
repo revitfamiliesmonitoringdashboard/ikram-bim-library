@@ -19,7 +19,7 @@ public class ExportFamiliesCommand : IExternalCommand
         if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
 
         var files = Directory.GetFiles(input.SelectedPath, "*.rfa", SearchOption.TopDirectoryOnly);
-        if (files.Length == 0) { TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail .RFA ditemui dalam folder."); return Result.Cancelled; }
+        if (files.Length == 0) { Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail .RFA ditemui dalam folder."); return Result.Cancelled; }
 
         Directory.CreateDirectory(output.SelectedPath);
         var log = new List<string> { "File,Status,TriangleCount,Message" };
@@ -44,7 +44,7 @@ public class ExportFamiliesCommand : IExternalCommand
         }
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
-        TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
+        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
     }
 
