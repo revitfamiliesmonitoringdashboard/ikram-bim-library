@@ -28,11 +28,29 @@ public class ExportFamiliesCommand : IExternalCommand
         foreach (var file in files)
         {
             Document? doc = null;
+            bool openedByExporter = false;
             string name = Path.GetFileNameWithoutExtension(file);
             try
             {
-                var modelPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(file);
-                doc = commandData.Application.Application.OpenDocumentFile(modelPath, new OpenOptions());
+                // Reuse the active family document when the selected source folder
+                // contains the family that is currently open in Revit. Revit API
+                // does not allow an external command to close the active document.
+                Document activeDoc = commandData.Application.ActiveUIDocument?.Document;
+                bool isActiveSource = activeDoc != null
+                    && !string.IsNullOrWhiteSpace(activeDoc.PathName)
+                    && string.Equals(Path.GetFullPath(activeDoc.PathName), Path.GetFullPath(file),
+                        StringComparison.OrdinalIgnoreCase);
+
+                if (isActiveSource)
+                {
+                    doc = activeDoc;
+                }
+                else
+                {
+                    var modelPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(file);
+                    doc = commandData.Application.Application.OpenDocumentFile(modelPath, new OpenOptions());
+                    openedByExporter = true;
+                }
                 if (!doc.IsFamilyDocument) throw new InvalidOperationException("Dokumen bukan family document.");
                 var objPath = Path.Combine(output.SelectedPath, SafeName(name) + ".obj");
                 int triangles = ExportObj(doc, objPath);
@@ -40,7 +58,13 @@ public class ExportFamiliesCommand : IExternalCommand
                 else { ok++; log.Add(Csv(name, "EXPORTED", triangles, "")); }
             }
             catch (Exception ex) { failed++; log.Add(Csv(name, "FAILED", 0, ex.Message)); }
-            finally { if (doc != null && doc.IsValidObject) doc.Close(false); }
+            finally
+            {
+                // Close only documents opened by this exporter. Never close Revit's
+                // active document, including the source family reused above.
+                if (openedByExporter && doc != null && doc.IsValidObject)
+                    doc.Close(false);
+            }
         }
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
