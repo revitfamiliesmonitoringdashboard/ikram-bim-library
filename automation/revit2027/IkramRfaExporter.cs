@@ -107,7 +107,7 @@ public class ExportFamiliesCommand : IExternalCommand
         }
     }
 
-    private static string SafeName(string value) => Regex.Replace(value, @"[^A-Za-z0-9._-]+", "_").Trim('_');
+    private static string SafeName(string value) => Regex.Replace(value.ToLowerInvariant(), @"[^a-z0-9]+", "-").Trim('-');
     private static string Csv(string file, string status, int count, string message) =>
         $"\"{file.Replace("\"", "\"\"")}\",{status},{count},\"{message.Replace("\"", "\"\"").Replace("\r", " ").Replace("\n", " ")}\"";
 }
