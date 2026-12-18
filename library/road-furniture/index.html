@@ -455,6 +455,24 @@ body.category-page .library-feature-row{display:none!important;}
 })();;
 </script>
 
+<script id="ikram-3d-manifest-loader">
+window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
+(async()=>{
+ try{
+  const response=await fetch('/ikram-bim-library/models/road-furniture/manifest.json?v=20261218a',{cache:'no-store'});
+  if(!response.ok)throw new Error('Manifest not found');
+  const manifest=await response.json();
+  for(const item of (manifest.families||[])){
+   if(item.status!=='available'||!item.modelFile)continue;
+   const url=item.modelFile==='Untitled.glb'
+    ?'/ikram-bim-library/Untitled.glb?v=20261218b'
+    :'/ikram-bim-library/models/road-furniture/'+encodeURIComponent(item.modelFile);
+   window.IKRAM_3D_MODELS[(item.familyName||'').toLowerCase()]=url;
+  }
+  window.dispatchEvent(new Event('ikram-3d-models-ready'));
+ }catch(error){console.info('IKRAM 3D manifest is not published yet; using existing preview mapping.',error);}
+})();
+</script>
 <script src="../../catalogue-data.js"></script>
 <script>
 (function(){
@@ -522,9 +540,10 @@ body.category-page .library-feature-row{display:none!important;}
   list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{
    const card=document.createElement('article');card.className='family-card';card.dataset.familyName=f.name;
    const thumb=document.createElement('div');thumb.className='family-thumb';
-   if(f.name.toLowerCase()==='keep left_sign.rfa'){
+   const modelPath=window.IKRAM_3D_MODELS?.[(f.name||'').toLowerCase()];
+   if(modelPath){
     thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
-    preview.setAttribute('src','/ikram-bim-library/Untitled.glb?v=20261218b');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
+    preview.setAttribute('src',modelPath);preview.setAttribute('alt','3D preview of '+f.name);preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
    }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
    const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');
    const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
@@ -547,6 +566,7 @@ body.category-page .library-feature-row{display:none!important;}
  search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();page=1;if(active)renderFamilies();});
  sort.addEventListener('change',()=>{page=1;renderFamilies();});
  back.addEventListener('click',()=>showLanding());
+ window.addEventListener('ikram-3d-models-ready',()=>{if(active)renderFamilies();});
  renderCategories();
  const initial=document.body.dataset.category||new URLSearchParams(location.search).get('category');
  if(initial&&data.categories.includes(initial))openCategory(initial,false);
@@ -596,7 +616,7 @@ body.category-page .library-feature-row{display:none!important;}
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
  if(!modal)return;
- const known3D={'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218b'};
+ const known3D=window.IKRAM_3D_MODELS||{'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218b'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
