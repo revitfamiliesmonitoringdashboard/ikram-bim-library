@@ -1,0 +1,113 @@
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Autodesk.Revit.Attributes;
+using Autodesk.Revit.DB;
+using Autodesk.Revit.UI;
+using WinForms = System.Windows.Forms;
+
+namespace IkramRfaExporter;
+
+[Transaction(TransactionMode.Manual)]
+public class ExportFamiliesCommand : IExternalCommand
+{
+    public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+    {
+        using var input = new WinForms.FolderBrowserDialog { Description = "Pilih folder yang mengandungi 89 fail RFA" };
+        if (input.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
+        using var output = new WinForms.FolderBrowserDialog { Description = "Pilih folder output OBJ" };
+        if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
+
+        var files = Directory.GetFiles(input.SelectedPath, "*.rfa", SearchOption.TopDirectoryOnly);
+        if (files.Length == 0) { TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail .RFA ditemui dalam folder."); return Result.Cancelled; }
+
+        Directory.CreateDirectory(output.SelectedPath);
+        var log = new List<string> { "File,Status,TriangleCount,Message" };
+        int ok = 0, failed = 0, noGeometry = 0;
+
+        foreach (var file in files)
+        {
+            Document? doc = null;
+            string name = Path.GetFileNameWithoutExtension(file);
+            try
+            {
+                var modelPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(file);
+                doc = commandData.Application.Application.OpenDocumentFile(modelPath, new OpenOptions());
+                if (!doc.IsFamilyDocument) throw new InvalidOperationException("Dokumen bukan family document.");
+                var objPath = Path.Combine(output.SelectedPath, SafeName(name) + ".obj");
+                int triangles = ExportObj(doc, objPath);
+                if (triangles == 0) { noGeometry++; log.Add(Csv(name, "NO_3D_GEOMETRY", 0, "Tiada solid/mesh 3D yang boleh dieksport.")); }
+                else { ok++; log.Add(Csv(name, "EXPORTED", triangles, "")); }
+            }
+            catch (Exception ex) { failed++; log.Add(Csv(name, "FAILED", 0, ex.Message)); }
+            finally { if (doc != null && doc.IsValidObject) doc.Close(false); }
+        }
+
+        File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
+        TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
+        return Result.Succeeded;
+    }
+
+    private static int ExportObj(Document doc, string objPath)
+    {
+        var options = new Options { DetailLevel = ViewDetailLevel.Fine, IncludeNonVisibleObjects = false, ComputeReferences = false };
+        var materials = new Dictionary<string, string>();
+        var obj = new StringBuilder("# IKRAM BIM Library - Revit 2027 OBJ export\n");
+        obj.AppendLine("mtllib " + Path.GetFileNameWithoutExtension(objPath) + ".mtl");
+        int vertexOffset = 1, triangleCount = 0;
+        foreach (Element element in new FilteredElementCollector(doc).WhereElementIsNotElementType())
+        {
+            GeometryElement? geometry = element.get_Geometry(options);
+            if (geometry == null) continue;
+            ExportGeometry(geometry, Transform.Identity, obj, materials, ref vertexOffset, ref triangleCount);
+        }
+        if (triangleCount == 0) return 0;
+        File.WriteAllText(objPath, obj.ToString(), new UTF8Encoding(false));
+        var mtl = new StringBuilder("# Basic material definitions; verify appearance after conversion\n");
+        foreach (var pair in materials)
+            mtl.AppendLine($"newmtl {pair.Value}\nKa 0.2 0.2 0.2\nKd 0.72 0.75 0.78\nKs 0.15 0.15 0.15\nNs 24");
+        File.WriteAllText(Path.ChangeExtension(objPath, ".mtl"), mtl.ToString(), new UTF8Encoding(false));
+        return triangleCount;
+    }
+
+    private static void ExportGeometry(GeometryElement geometry, Transform transform, StringBuilder obj,
+        Dictionary<string, string> materials, ref int vertexOffset, ref int triangleCount)
+    {
+        foreach (GeometryObject item in geometry)
+        {
+            if (item is GeometryInstance instance)
+            {
+                ExportGeometry(instance.GetInstanceGeometry(), transform, obj, materials, ref vertexOffset, ref triangleCount);
+            }
+            else if (item is Solid solid && solid.Faces.Size > 0)
+            {
+                foreach (Face face in solid.Faces)
+                {
+                    Mesh mesh = face.Triangulate();
+                    if (mesh == null || mesh.NumTriangles == 0) continue;
+                    string materialKey = face.MaterialElementId.Value.ToString(CultureInfo.InvariantCulture);
+                    string materialName = "mat_" + SafeName(materialKey);
+                    materials[materialKey] = materialName;
+                    obj.AppendLine("g element_face");
+                    obj.AppendLine("usemtl " + materialName);
+                    for (int i = 0; i < mesh.Vertices.Count; i++)
+                    {
+                        XYZ p = transform.OfPoint(mesh.Vertices[i]);
+                        obj.AppendLine(string.Format(CultureInfo.InvariantCulture, "v {0:F6} {1:F6} {2:F6}", p.X * 0.3048, p.Z * 0.3048, -p.Y * 0.3048));
+                    }
+                    for (int i = 0; i < mesh.NumTriangles; i++)
+                    {
+                        MeshTriangle tri = mesh.get_Triangle(i);
+                        obj.AppendLine($"f {vertexOffset + tri.get_Index(0)} {vertexOffset + tri.get_Index(2)} {vertexOffset + tri.get_Index(1)}");
+                        triangleCount++;
+                    }
+                    vertexOffset += mesh.Vertices.Count;
+                }
+            }
+        }
+    }
+
+    private static string SafeName(string value) => Regex.Replace(value, @"[^A-Za-z0-9._-]+", "_").Trim('_');
+    private static string Csv(string file, string status, int count, string message) =>
+        $"\"{file.Replace("\"", "\"\"")}\",{status},{count},\"{message.Replace("\"", "\"\"").Replace("\r", " ").Replace("\n", " ")}\"";
+}
