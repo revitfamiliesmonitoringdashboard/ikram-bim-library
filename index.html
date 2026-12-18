@@ -514,6 +514,34 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 @media(max-width:760px){#library .category-chip{min-height:88px!important;padding:10px 42px 10px 10px!important;gap:10px!important;}#library .category-art{flex-basis:66px!important;width:66px!important;height:64px!important;}}
 @media(prefers-reduced-motion:reduce){#library .category-chip{transition:none!important;}}
 </style>
+<style id="ikram-home-library-background-match">
+/* Match the Library section to the exact neutral blue-grey gradient used by Home. */
+#library{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background:linear-gradient(135deg,#e8eef4 0%,#f4f7fa 52%,#e7eef4 100%)!important;
+}
+#library:before{
+ display:none!important;
+ content:none!important;
+ background:none!important;
+}
+#library>.wrap>.kicker{
+ color:#1684bd!important;
+ text-shadow:none!important;
+}
+#library>.wrap>h2{
+ color:#123653!important;
+ text-shadow:none!important;
+}
+#library>.wrap>.desc{
+ color:#536b80!important;
+ text-shadow:none!important;
+}
+#library .library-feature-row{color:#284b67!important;}
+#library .library-feature-row>div{border-color:#dce8f0!important;}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
