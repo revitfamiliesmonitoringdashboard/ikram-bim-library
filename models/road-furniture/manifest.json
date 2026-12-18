@@ -1,0 +1,453 @@
+{
+  "category": "ROAD FURNITURE",
+  "revitVersion": "2027",
+  "totalFamilies": 89,
+  "modelsDirectory": "/ikram-bim-library/models/road-furniture/",
+  "families": [
+    {
+      "familyName": "Go Straight_Sign.rfa",
+      "modelFile": "go-straight-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Keep Left_Sign.rfa",
+      "modelFile": "Untitled.glb",
+      "status": "available"
+    },
+    {
+      "familyName": "Keep Right_Sign.rfa",
+      "modelFile": "keep-right-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.1 Stop At Intersection.rfa",
+      "modelFile": "rp-1-stop-at-intersection.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.10 Parking Totally Prohibited.rfa",
+      "modelFile": "rp-10-parking-totally-prohibited.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.11 Stopping Prohibited.rfa",
+      "modelFile": "rp-11-stopping-prohibited.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.13 Give Way.rfa",
+      "modelFile": "rp-13-give-way.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.14 No Entry For Vehicles Having Overall Width Exceeding The Specified Width.rfa",
+      "modelFile": "rp-14-no-entry-for-vehicles-having-overall-width-exceeding-the-specified-width.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.2a Turning To Left.rfa",
+      "modelFile": "rp-2a-turning-to-left.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.2b Turning To Right.rfa",
+      "modelFile": "rp-2b-turning-to-right.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.3 No U-Turn.rfa",
+      "modelFile": "rp-3-no-u-turn.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.4 No Enterty For Any Vehicle.rfa",
+      "modelFile": "rp-4-no-enterty-for-any-vehicle.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.5 No Entry For Vehicles Having Total Weight Exceeding The Specified Weight.rfa",
+      "modelFile": "rp-5-no-entry-for-vehicles-having-total-weight-exceeding-the-specified-weight.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.6 No Entry For Vehicles Having Overall Width Exceeding The Specified Width.rfa",
+      "modelFile": "rp-6-no-entry-for-vehicles-having-overall-width-exceeding-the-specified-width.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "RP.9 End Of Speed Limit.rfa",
+      "modelFile": "rp-9-end-of-speed-limit.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 1.rfa",
+      "modelFile": "sg-1.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 10.rfa",
+      "modelFile": "sg-10.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 11.rfa",
+      "modelFile": "sg-11.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 12.rfa",
+      "modelFile": "sg-12.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 13.rfa",
+      "modelFile": "sg-13.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 14.rfa",
+      "modelFile": "sg-14.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 15.rfa",
+      "modelFile": "sg-15.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 16.rfa",
+      "modelFile": "sg-16.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 17.rfa",
+      "modelFile": "sg-17.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 18.rfa",
+      "modelFile": "sg-18.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 19.rfa",
+      "modelFile": "sg-19.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 2.rfa",
+      "modelFile": "sg-2.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 20.rfa",
+      "modelFile": "sg-20.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 21.rfa",
+      "modelFile": "sg-21.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 22.rfa",
+      "modelFile": "sg-22.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 23.rfa",
+      "modelFile": "sg-23.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 24.rfa",
+      "modelFile": "sg-24.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 25.rfa",
+      "modelFile": "sg-25.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 26.rfa",
+      "modelFile": "sg-26.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 27.rfa",
+      "modelFile": "sg-27.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 28.rfa",
+      "modelFile": "sg-28.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 29.rfa",
+      "modelFile": "sg-29.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 3.rfa",
+      "modelFile": "sg-3.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 30.rfa",
+      "modelFile": "sg-30.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 31.rfa",
+      "modelFile": "sg-31.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 32.rfa",
+      "modelFile": "sg-32.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 33.rfa",
+      "modelFile": "sg-33.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 34.rfa",
+      "modelFile": "sg-34.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 35.rfa",
+      "modelFile": "sg-35.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 36.rfa",
+      "modelFile": "sg-36.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 37.rfa",
+      "modelFile": "sg-37.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 38.rfa",
+      "modelFile": "sg-38.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 39.rfa",
+      "modelFile": "sg-39.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 4.rfa",
+      "modelFile": "sg-4.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 5.rfa",
+      "modelFile": "sg-5.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 6.rfa",
+      "modelFile": "sg-6.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 7.rfa",
+      "modelFile": "sg-7.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 8.rfa",
+      "modelFile": "sg-8.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "SG 9.rfa",
+      "modelFile": "sg-9.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11a.rfa",
+      "modelFile": "t-11a.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11b.rfa",
+      "modelFile": "t-11b.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11c.rfa",
+      "modelFile": "t-11c.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11d.rfa",
+      "modelFile": "t-11d.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11e.rfa",
+      "modelFile": "t-11e.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11f.rfa",
+      "modelFile": "t-11f.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11g.rfa",
+      "modelFile": "t-11g.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11h.rfa",
+      "modelFile": "t-11h.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11i.rfa",
+      "modelFile": "t-11i.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11j.rfa",
+      "modelFile": "t-11j.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11k.rfa",
+      "modelFile": "t-11k.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 11m.rfa",
+      "modelFile": "t-11m.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 12.rfa",
+      "modelFile": "t-12.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 13a.rfa",
+      "modelFile": "t-13a.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 13b.rfa",
+      "modelFile": "t-13b.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 14.rfa",
+      "modelFile": "t-14.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 1a.rfa",
+      "modelFile": "t-1a.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 1b.rfa",
+      "modelFile": "t-1b.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 2.rfa",
+      "modelFile": "t-2.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 21a.rfa",
+      "modelFile": "t-21a.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 21b.rfa",
+      "modelFile": "t-21b.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 21c.rfa",
+      "modelFile": "t-21c.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 21d.rfa",
+      "modelFile": "t-21d.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 21e.rfa",
+      "modelFile": "t-21e.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 3.rfa",
+      "modelFile": "t-3.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 5a.rfa",
+      "modelFile": "t-5a.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 5b.rfa",
+      "modelFile": "t-5b.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "T. 5c.rfa",
+      "modelFile": "t-5c.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Left Ahead_Sign.rfa",
+      "modelFile": "turn-left-ahead-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Left or Go Staraight_Sign.rfa",
+      "modelFile": "turn-left-or-go-staraight-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Left_Sign.rfa",
+      "modelFile": "turn-left-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Right Ahead_Sign.rfa",
+      "modelFile": "turn-right-ahead-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Right or Go Staraight_Sign.rfa",
+      "modelFile": "turn-right-or-go-staraight-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Turn Right_Sign.rfa",
+      "modelFile": "turn-right-sign.glb",
+      "status": "pending"
+    },
+    {
+      "familyName": "Vehicle May Pass Either Side_Sign.rfa",
+      "modelFile": "vehicle-may-pass-either-side-sign.glb",
+      "status": "pending"
+    }
+  ]
+}
