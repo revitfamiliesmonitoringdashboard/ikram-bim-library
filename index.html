@@ -589,6 +589,29 @@ body{
 }
 </style>
 </style>
+
+<style id="ikram-final-seamless-page-canvas">
+/* Final override after all component styles: one continuous canvas across sections. */
+html,body,main{
+ background:#f1f4f7!important;
+}
+#home.hero-library,
+#library.section,
+#about.section{
+ background:#f1f4f7!important;
+ background-image:none!important;
+ border-top:0!important;
+ border-bottom:0!important;
+}
+#home.hero-library::before,
+#library.section::before,
+#about.section::before{
+ display:none!important;
+ content:none!important;
+ background:none!important;
+ box-shadow:none!important;
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
