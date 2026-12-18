@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $addinDir = Join-Path $env:APPDATA "Autodesk\Revit\Addins\2027"
-$buildDir = Join-Path $PSScriptRoot "bin\Release\net8.0-windows"
+$buildDir = Join-Path $PSScriptRoot "bin\Release\net10.0-windows"
 New-Item -ItemType Directory -Force -Path $addinDir | Out-Null
 $assembly = Join-Path $buildDir "IkramRfaExporter.dll"
 if (!(Test-Path $assembly)) { throw "DLL belum dibina. Jalankan Build-Exporter.ps1 dahulu." }
