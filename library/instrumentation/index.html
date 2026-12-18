@@ -358,6 +358,14 @@ body.category-page header .links a[href="../../#library"]{display:inline-flex!im
 body.category-page header .links a[href="../../#library"]:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:3px;border-radius:3px;background:#72bf44;}
 body.category-page .library-feature-row{display:none!important;}
 </style>
+
+<style id="ikram-category-nav-final">
+body.category-page header .links{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:30px!important;}
+body.category-page header .links a{display:inline-flex!important;visibility:visible!important;opacity:1!important;}
+body.category-page header .links a[href="../../#library"]{color:#1767a3!important;position:relative!important;}
+body.category-page header .links a[href="../../#library"]:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:3px;border-radius:3px;background:#72bf44;}
+body.category-page .library-feature-row{display:none!important;}
+</style>
 </head>
 <body class="category-page" data-category="INSTRUMENTATION">
 <header><div class="wrap nav"><a class="brand" href="../../#home" aria-label="IKRAM BIM Library home"><img src="../../ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="../../#home">Home</a><a href="../../#library">Library</a><a href="../../#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
@@ -699,65 +707,3 @@ body.category-page .category-detail{margin-top:0;}
 body.category-page header .links a[href="../../#home"],body.category-page header .links a[href="../../#about"]{display:none;}
 body.category-page header .brand{cursor:pointer;}
 </style></body></html></html>
-
-/* AUTH MODAL V6 — use the exact user-supplied IKRAM BIM Library infographic */
-#authModal .auth-dialog{
-  width:min(1120px,calc(100vw - 40px))!important;
-  height:min(690px,calc(100dvh - 36px))!important;
-  min-height:0!important;
-  max-height:calc(100dvh - 36px)!important;
-  grid-template-columns:56% 44%!important;
-  overflow:hidden!important;
-}
-#authModal .auth-brand-panel{
-  position:relative!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  padding:0!important;
-  display:block!important;
-  overflow:hidden!important;
-  background-color:#06264a!important;
-  background-image:url('../../ikram_bim_library_infographic.png')!important;
-  background-repeat:no-repeat!important;
-  background-size:cover!important;
-  background-position:center center!important;
-}
-#authModal .auth-brand,
-#authModal .auth-panel-copy,
-#authModal .auth-quote,
-#authModal .auth-bim-scene{
-  display:none!important;
-}
-#authModal .auth-form-panel{
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  overflow:hidden!important;
-  padding:58px 42px 32px!important;
-}
-#authModal .auth-form-panel>h2{font-size:32px!important}
-#authModal .auth-subtitle{margin-bottom:20px!important}
-#authModal .auth-provider{min-height:48px!important}
-#authModal .auth-close-global{z-index:2147483647!important}
-@media(max-width:760px){
-  #authModal .auth-dialog{
-    width:min(540px,calc(100vw - 20px))!important;
-    height:calc(100dvh - 20px)!important;
-    max-height:calc(100dvh - 20px)!important;
-    grid-template-columns:1fr!important;
-    grid-template-rows:minmax(0,38%) minmax(0,62%)!important;
-  }
-  #authModal .auth-brand-panel{
-    width:100%!important;
-    height:100%!important;
-    background-size:cover!important;
-    background-position:center center!important;
-  }
-  #authModal .auth-form-panel{
-    height:100%!important;
-    overflow:auto!important;
-    padding:46px 24px 22px!important;
-  }
-}
-
