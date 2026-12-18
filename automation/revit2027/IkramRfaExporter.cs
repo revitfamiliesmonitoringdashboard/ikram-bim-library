@@ -108,7 +108,7 @@ public class ExportFamiliesCommand : IExternalCommand
         {
             if (item is GeometryInstance instance)
             {
-                ExportGeometry(doc, instance.GetInstanceGeometry(), transform.Multiply(instance.Transform), obj, materials, ref vertexOffset, ref triangleCount);
+                ExportGeometry(doc, instance.GetInstanceGeometry(), transform, obj, materials, ref vertexOffset, ref triangleCount);
             }
             else if (item is Solid solid && solid.Faces.Size > 0)
             {
