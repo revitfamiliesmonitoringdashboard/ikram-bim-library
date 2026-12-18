@@ -6,7 +6,7 @@ if(!(Test-Path (Join-Path $RepoFolder '.git'))){git clone $repo $RepoFolder; if(
 $dest=Join-Path $RepoFolder 'models\road-furniture'; New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Get-ChildItem $GlbFolder -Filter '*.glb' | Copy-Item -Destination $dest -Force
 $manifestPath=Join-Path $dest 'manifest.json'; $manifest=Get-Content $manifestPath -Raw | ConvertFrom-Json
-foreach($item in $manifest.families){if(Test-Path (Join-Path $dest $item.modelFile)){$item.status='available'}else{$item.status='pending'}}
+foreach($item in $manifest.families){$modelPath=Join-Path $dest $item.modelFile;if($item.modelFile -eq 'Untitled.glb'){$modelPath=Join-Path $RepoFolder 'Untitled.glb'};if(Test-Path $modelPath){$item.status='available'}else{$item.status='pending'}}
 $manifest | ConvertTo-Json -Depth 8 | Set-Content $manifestPath -Encoding UTF8
 Push-Location $RepoFolder
 try {git add 'models/road-furniture/*.glb' 'models/road-furniture/manifest.json'; git commit -m 'Publish generated Road Furniture GLB previews'; if($LASTEXITCODE -ne 0){throw 'No changes or commit failed.'}; git push origin main; if($LASTEXITCODE -ne 0){throw 'Push failed. Sign in through Git Credential Manager.'}} finally {Pop-Location}
