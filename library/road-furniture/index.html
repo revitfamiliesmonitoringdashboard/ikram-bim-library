@@ -524,7 +524,7 @@ body.category-page .library-feature-row{display:none!important;}
    const thumb=document.createElement('div');thumb.className='family-thumb';
    if(f.name.toLowerCase()==='keep left_sign.rfa'){
     thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
-    preview.setAttribute('src','../../Untitled.glb');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
+    preview.setAttribute('src','/ikram-bim-library/Untitled.glb?v=20261218b');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
    }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
    const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');
    const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
@@ -596,7 +596,7 @@ body.category-page .library-feature-row{display:none!important;}
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
  if(!modal)return;
- const known3D={'keep left_sign.rfa':'Untitled.glb'};
+ const known3D={'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218b'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
