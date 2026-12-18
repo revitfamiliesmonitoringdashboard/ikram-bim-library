@@ -87,7 +87,7 @@ public class ExportFamiliesCommand : IExternalCommand
         }
         if (triangleCount == 0) return 0;
         File.WriteAllText(objPath, obj.ToString(), new UTF8Encoding(false));
-        var mtl = new StringBuilder("# Revit material diffuse colors exported from Material.Color\n");
+        var mtl = new StringBuilder("# Revit material diffuse colors exported from Appearance Asset, with Material.Color fallback\n");
         foreach (var pair in materials.Values)
         {
             double r = pair.Color.Red / 255.0;
@@ -119,7 +119,7 @@ public class ExportFamiliesCommand : IExternalCommand
                     string materialKey = face.MaterialElementId.Value.ToString(CultureInfo.InvariantCulture);
                     string materialName = "mat_" + SafeName(materialKey);
                     var revitMaterial = doc.GetElement(face.MaterialElementId) as Material;
-                    Autodesk.Revit.DB.Color color = revitMaterial?.Color ?? new Autodesk.Revit.DB.Color(192, 192, 192);
+                    Autodesk.Revit.DB.Color color = GetMaterialDisplayColor(doc, revitMaterial);
                     materials[materialKey] = (materialName, color);
                     obj.AppendLine("g element_face");
                     obj.AppendLine("usemtl " + materialName);
@@ -138,6 +138,49 @@ public class ExportFamiliesCommand : IExternalCommand
                 }
             }
         }
+    }
+
+    // Prefer the rendered surface colour from Revit's Appearance Asset.
+    // Fall back to Material.Color when the asset/property is unavailable.
+    private static Autodesk.Revit.DB.Color GetMaterialDisplayColor(Document doc, Material? material)
+    {
+        var fallback = material?.Color ?? new Autodesk.Revit.DB.Color(192, 192, 192);
+        if (material == null || material.AppearanceAssetId == ElementId.InvalidElementId)
+            return fallback;
+
+        try
+        {
+            var appearanceElement = doc.GetElement(material.AppearanceAssetId) as AppearanceAssetElement;
+            if (appearanceElement == null) return fallback;
+
+            using (var asset = appearanceElement.GetRenderingAsset())
+            {
+                // Generic Revit materials commonly expose their surface colour
+                // through the "generic_diffuse" appearance property.
+                var diffuse = asset["generic_diffuse"] as AssetPropertyDoubleArray4d;
+                if (diffuse != null)
+                {
+                    Autodesk.Revit.DB.Color appearanceColor = diffuse.GetValueAsColor();
+                    if (appearanceColor.IsValid) return appearanceColor;
+                }
+
+                // Fallback for assets that expose a colour array under another key.
+                foreach (AssetProperty property in asset)
+                {
+                    if (property is AssetPropertyDoubleArray4d colorProperty)
+                    {
+                        Autodesk.Revit.DB.Color candidate = colorProperty.GetValueAsColor();
+                        if (candidate.IsValid) return candidate;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Keep batch export resilient if an appearance asset cannot be read.
+        }
+
+        return fallback;
     }
 
     private static string SafeName(string value) => Regex.Replace(value.ToLowerInvariant(), @"[^a-z0-9]+", "-").Trim('-');
