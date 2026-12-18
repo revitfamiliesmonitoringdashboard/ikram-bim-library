@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.Visual;
 using Autodesk.Revit.UI;
 using WinForms = System.Windows.Forms;
 
@@ -157,22 +158,13 @@ public class ExportFamiliesCommand : IExternalCommand
             {
                 // Generic Revit materials commonly expose their surface colour
                 // through the "generic_diffuse" appearance property.
-                var diffuse = asset["generic_diffuse"] as AssetPropertyDoubleArray4d;
+                var diffuse = asset.FindByName("generic_diffuse") as AssetPropertyDoubleArray4d;
                 if (diffuse != null)
                 {
                     Autodesk.Revit.DB.Color appearanceColor = diffuse.GetValueAsColor();
                     if (appearanceColor.IsValid) return appearanceColor;
                 }
 
-                // Fallback for assets that expose a colour array under another key.
-                foreach (AssetProperty property in asset)
-                {
-                    if (property is AssetPropertyDoubleArray4d colorProperty)
-                    {
-                        Autodesk.Revit.DB.Color candidate = colorProperty.GetValueAsColor();
-                        if (candidate.IsValid) return candidate;
-                    }
-                }
             }
         }
         catch
