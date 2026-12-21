@@ -682,6 +682,40 @@ html,body,main{
 }
 </style>
 
+
+<style id="ikram-category-thumbnail-premium">
+/* Premium category tiles: remove thumbnail tile background and enlarge illustrations */
+#library .category-chip{
+  min-height:124px!important;
+  padding:16px 48px 16px 128px!important;
+}
+#library .category-chip:before{
+  left:10px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:108px!important;
+  height:104px!important;
+  border-radius:0!important;
+  background-image:url("./category-thumbnails-premium.svg?v=20261221a")!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
+  background-size:400% 200%!important;
+  box-shadow:none!important;
+}
+#library .category-chip:nth-child(1):before{background-position:0% 0%!important;}
+#library .category-chip:nth-child(2):before{background-position:33.333% 0%!important;}
+#library .category-chip:nth-child(3):before{background-position:66.667% 0%!important;}
+#library .category-chip:nth-child(4):before{background-position:100% 0%!important;}
+#library .category-chip:nth-child(5):before{background-position:0% 100%!important;}
+#library .category-chip:nth-child(6):before{background-position:33.333% 100%!important;}
+#library .category-chip:nth-child(7):before{background-position:66.667% 100%!important;}
+#library .category-chip:nth-child(8):before{background-position:100% 100%!important;}
+@media(max-width:760px){
+  #library .category-chip{min-height:104px!important;padding:12px 40px 12px 100px!important;}
+  #library .category-chip:before{left:7px!important;width:86px!important;height:84px!important;}
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
