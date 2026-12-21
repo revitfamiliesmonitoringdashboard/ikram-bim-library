@@ -1333,5 +1333,38 @@ main,
   box-shadow:none!important;
 }
 </style>
+
+<style id="ikram-category-art-premium-final">
+/* Actual category artwork is the .category-art span, not the hidden ::before pseudo-element. */
+#library .category-chip{
+  min-height:124px!important;
+  padding:14px 48px 14px 118px!important;
+  gap:10px!important;
+}
+#library .category-chip:before{display:none!important;content:none!important;}
+#library .category-chip .category-art{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 100px!important;
+  width:100px!important;
+  height:104px!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  background-color:transparent!important;
+  background-image:url("./category-thumbnails-premium.svg?v=20261221b")!important;
+  background-repeat:no-repeat!important;
+  background-size:400% 200%!important;
+  box-shadow:none!important;
+}
+#library .category-chip .category-copy{min-width:0!important;}
+@media(max-width:760px){
+  #library .category-chip{min-height:104px!important;padding:10px 40px 10px 96px!important;}
+  #library .category-chip .category-art{
+    flex-basis:82px!important;width:82px!important;height:86px!important;
+  }
+}
+</style>
+
 </body>
 </html>
