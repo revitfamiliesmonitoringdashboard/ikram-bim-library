@@ -22,6 +22,27 @@ def import_obj(path):
     else:
         bpy.ops.import_scene.obj(filepath=path)
 
+def apply_imported_mtl_colors(mesh_objects):
+    """Ensure OBJ/MTL diffuse colours are copied into glTF Principled BSDF nodes."""
+    for obj in mesh_objects:
+        for material in obj.data.materials:
+            if material is None:
+                continue
+            diffuse = tuple(material.diffuse_color)
+            if not material.use_nodes:
+                material.use_nodes = True
+            nodes = material.node_tree.nodes
+            principled = next((node for node in nodes if node.type == "BSDF_PRINCIPLED"), None)
+            if principled is None:
+                principled = nodes.new("ShaderNodeBsdfPrincipled")
+                output = next((node for node in nodes if node.type == "OUTPUT_MATERIAL"), None)
+                if output is None:
+                    output = nodes.new("ShaderNodeOutputMaterial")
+                material.node_tree.links.new(principled.outputs["BSDF"], output.inputs["Surface"])
+            base_color = principled.inputs.get("Base Color")
+            if base_color is not None:
+                base_color.default_value = diffuse
+
 def main():
     args = args_after_separator()
     os.makedirs(args.output, exist_ok=True)
@@ -38,6 +59,7 @@ def main():
             if not meshes:
                 rows.append([filename, "NO_MESH", 0, "OBJ tidak mengandungi mesh"])
                 continue
+            apply_imported_mtl_colors(meshes)
             for obj in meshes:
                 obj.select_set(True)
             bpy.context.view_layer.objects.active = meshes[0]
