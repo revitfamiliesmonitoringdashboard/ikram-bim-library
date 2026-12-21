@@ -1492,5 +1492,22 @@ main,
 }
 </style>
 
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <filter id="ikramCategorySharpen" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+  <feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" preserveAlpha="true"/>
+ </filter>
+</svg>
+<style id="ikram-category-crisp-render">
+#library .category-chip .category-art{
+  filter:url(#ikramCategorySharpen) drop-shadow(0 7px 5px rgba(31,61,86,.17))!important;
+  background-size:400% 200%!important;
+  image-rendering:auto!important;
+  transform:scale(1.06);
+  transform-origin:center center;
+}
+#library .category-chip .category-copy{position:relative;z-index:1;}
+</style>
+
 </body>
 </html>
