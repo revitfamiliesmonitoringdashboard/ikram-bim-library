@@ -53,6 +53,19 @@ public class ExportFamiliesCommand : IExternalCommand
                     openedByExporter = true;
                 }
                 if (!doc.IsFamilyDocument) throw new InvalidOperationException("Dokumen bukan family document.");
+
+                // Make Revit Graphics use each material's Appearance render colour.
+                // Original RFA files are backed up before any permanent save.
+                int syncedMaterials = SyncGraphicsToAppearance(doc);
+                if (syncedMaterials > 0)
+                {
+                    string backupFolder = Path.Combine(output.SelectedPath, "rfa-original-backup");
+                    Directory.CreateDirectory(backupFolder);
+                    string backupPath = Path.Combine(backupFolder, Path.GetFileName(file));
+                    if (!File.Exists(backupPath)) File.Copy(file, backupPath, false);
+                    doc.Save();
+                }
+
                 var objPath = Path.Combine(output.SelectedPath, SafeName(name) + ".obj");
                 int triangles = ExportObj(doc, objPath);
                 if (triangles == 0) { noGeometry++; log.Add(Csv(name, "NO_3D_GEOMETRY", 0, "Tiada solid/mesh 3D yang boleh dieksport.")); }
@@ -71,6 +84,31 @@ public class ExportFamiliesCommand : IExternalCommand
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
         Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
+    }
+
+    private static int SyncGraphicsToAppearance(Document doc)
+    {
+        int changed = 0;
+        var materials = new FilteredElementCollector(doc)
+            .OfClass(typeof(Material))
+            .Cast<Material>()
+            .Where(m => m.AppearanceAssetId != ElementId.InvalidElementId)
+            .ToList();
+
+        using (var transaction = new Transaction(doc, "IKRAM: Match Graphics to Appearance"))
+        {
+            transaction.Start();
+            foreach (Material material in materials)
+            {
+                if (!material.UseRenderAppearanceForShading)
+                {
+                    material.UseRenderAppearanceForShading = true;
+                    changed++;
+                }
+            }
+            transaction.Commit();
+        }
+        return changed;
     }
 
     private static int ExportObj(Document doc, string objPath)
