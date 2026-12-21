@@ -179,29 +179,14 @@ public class ExportFamiliesCommand : IExternalCommand
         }
     }
 
-    // Read the rendered surface colour from common Revit Appearance Asset schemas.
-    // Different material classes use different property names (for example,
-    // Plastic - Matte commonly uses "plastic_color", not "generic_diffuse").
-    // Fall back to Material.Color only when no supported appearance colour is found.
+    // Read colour values from the complete Revit Appearance Asset tree.
+    // Asset schemas differ between material classes and Revit versions, so do not
+    // depend only on a short list of hard-coded property names.
     private static Autodesk.Revit.DB.Color GetMaterialDisplayColor(Document doc, Material? material)
     {
         var fallback = material?.Color ?? new Autodesk.Revit.DB.Color(192, 192, 192);
         if (material == null || material.AppearanceAssetId == ElementId.InvalidElementId)
             return fallback;
-
-        string[] colorPropertyNames =
-        {
-            "generic_diffuse",
-            "plastic_color",
-            "metal_color",
-            "ceramic_color",
-            "concrete_color",
-            "masonry_color",
-            "glazing_color",
-            "wood_finish_color",
-            "wall_paint_color",
-            "color"
-        };
 
         try
         {
@@ -210,14 +195,9 @@ public class ExportFamiliesCommand : IExternalCommand
 
             using (var asset = appearanceElement.GetRenderingAsset())
             {
-                foreach (string propertyName in colorPropertyNames)
-                {
-                    var colorProperty = asset.FindByName(propertyName) as AssetPropertyDoubleArray4d;
-                    if (colorProperty == null) continue;
-
-                    Autodesk.Revit.DB.Color appearanceColor = colorProperty.GetValueAsColor();
-                    if (appearanceColor.IsValid) return appearanceColor;
-                }
+                var appearanceColor = FindAppearanceColor(asset, 0);
+                if (appearanceColor != null && appearanceColor.IsValid)
+                    return appearanceColor;
             }
         }
         catch
@@ -226,6 +206,50 @@ public class ExportFamiliesCommand : IExternalCommand
         }
 
         return fallback;
+    }
+
+    private static Autodesk.Revit.DB.Color? FindAppearanceColor(Asset asset, int depth)
+    {
+        if (depth > 8) return null;
+
+        // Prefer properties conventionally used for the visible diffuse/base colour.
+        string[] preferredNames =
+        {
+            "generic_diffuse", "plastic_color", "metal_color", "ceramic_color",
+            "concrete_color", "masonry_color", "glazing_color", "wood_finish_color",
+            "wall_paint_color", "color"
+        };
+
+        foreach (string name in preferredNames)
+        {
+            var property = asset.FindByName(name) as AssetPropertyDoubleArray4d;
+            if (property == null) continue;
+            var color = property.GetValueAsColor();
+            if (color.IsValid) return color;
+        }
+
+        // Search nested assets and any colour-typed properties. This catches
+        // schema-specific names that are not known in advance.
+        for (int i = 0; i < asset.Size; i++)
+        {
+            AssetProperty property = asset.get_Item(i);
+            if (property == null) continue;
+
+            if (property is Asset nestedAsset)
+            {
+                var nestedColor = FindAppearanceColor(nestedAsset, depth + 1);
+                if (nestedColor != null) return nestedColor;
+            }
+
+            if (property is AssetPropertyDoubleArray4d colorProperty &&
+                property.Name.IndexOf("color", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                var color = colorProperty.GetValueAsColor();
+                if (color.IsValid) return color;
+            }
+        }
+
+        return null;
     }
 
     private static string SafeName(string value) => Regex.Replace(value.ToLowerInvariant(), @"[^a-z0-9]+", "-").Trim('-');
