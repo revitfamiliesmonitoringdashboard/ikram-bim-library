@@ -620,6 +620,68 @@ html,body,main{
  color:#32CD32!important;
 }
 </style>
+
+<style id="ikram-family-card-dark-preview">
+/* Darker family cards and preview stage so 3D Revit objects stand out clearly. */
+.category-results .family-card,
+#familyGrid .family-card,
+.catalogue-grid .family-card{
+  background:linear-gradient(155deg,#e3eaf0 0%,#d7e1e9 100%)!important;
+  border:1px solid #b9c8d5!important;
+  box-shadow:0 7px 18px rgba(18,45,72,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+.category-results .family-card:hover,
+#familyGrid .family-card:hover,
+.catalogue-grid .family-card:hover{
+  background:linear-gradient(155deg,#e8eef3 0%,#dce6ed 100%)!important;
+  border-color:#8fa9bd!important;
+  box-shadow:0 13px 25px rgba(18,45,72,.16)!important;
+}
+.category-results .family-thumb,
+#familyGrid .family-thumb,
+.catalogue-grid .family-thumb{
+  background:radial-gradient(ellipse at 50% 38%,#536b80 0%,#3a5268 52%,#263c50 100%)!important;
+  border:1px solid #263f55!important;
+  box-shadow:inset 0 2px 12px rgba(5,18,31,.30),inset 0 -8px 18px rgba(5,18,31,.20)!important;
+  color:#dce8f1!important;
+}
+.category-results .family-thumb:before,
+.category-results .family-thumb:after,
+#familyGrid .family-thumb:before,
+#familyGrid .family-thumb:after,
+.catalogue-grid .family-thumb:before,
+.catalogue-grid .family-thumb:after{
+  border-color:rgba(190,215,232,.18)!important;
+}
+.category-results .family-thumb.has-3d-preview,
+#familyGrid .family-thumb.has-3d-preview,
+.catalogue-grid .family-thumb.has-3d-preview{
+  background:radial-gradient(ellipse at 50% 42%,#60798e 0%,#3b5369 58%,#263b4f 100%)!important;
+}
+.category-results .family-thumb model-viewer,
+#familyGrid .family-thumb model-viewer,
+.catalogue-grid .family-thumb model-viewer{
+  background:transparent!important;
+  --poster-color:transparent;
+}
+.category-results .family-name,
+#familyGrid .family-name,
+.catalogue-grid .family-name{
+  color:#18334b!important;
+}
+.category-results .family-meta,
+#familyGrid .family-meta,
+.catalogue-grid .family-meta{
+  color:#526a7e!important;
+}
+.category-results .file-pill,
+#familyGrid .file-pill,
+.catalogue-grid .file-pill{
+  background:#c7d8e5!important;
+  color:#174f78!important;
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
