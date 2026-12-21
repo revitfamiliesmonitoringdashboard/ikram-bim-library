@@ -1,200 +1,212 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
 <defs>
- <linearGradient id="concrete" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f9fc"/><stop offset="1" stop-color="#91a9ba"/></linearGradient>
- <linearGradient id="concreteDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9cbd7"/><stop offset="1" stop-color="#718b9e"/></linearGradient>
- <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf4fa"/><stop offset="1" stop-color="#55758c"/></linearGradient>
- <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9bd98"/><stop offset="1" stop-color="#96704f"/></linearGradient>
- <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7db8c"/><stop offset="1" stop-color="#428253"/></linearGradient>
- <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe28c"/><stop offset="1" stop-color="#d38b14"/></linearGradient>
+ <linearGradient id="rc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fafc"/><stop offset=".55" stop-color="#c7d3dc"/><stop offset="1" stop-color="#8298a8"/></linearGradient>
+ <linearGradient id="rcSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebfca"/><stop offset="1" stop-color="#647f92"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7eef3"/><stop offset=".55" stop-color="#91a5b4"/><stop offset="1" stop-color="#526c80"/></linearGradient>
+ <linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b78d"/><stop offset="1" stop-color="#8a6748"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9e2f5"/><stop offset="1" stop-color="#3195c4"/></linearGradient>
+ <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe28b"/><stop offset="1" stop-color="#d28b16"/></linearGradient>
+ <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9d99a"/><stop offset="1" stop-color="#4e8758"/></linearGradient>
  <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 
-<!-- 1 DRAINAGE: open U-drain channel with grated inlet and flowing water -->
-<g transform="translate(0 0)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="176" rx="102" ry="9" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- channel body -->
- <path d="M42 83 L150 42 L258 83 L150 126Z" fill="url(#concrete)"/>
- <path d="M42 83 L150 126 L150 174 L42 131Z" fill="#9bb1c0"/>
- <path d="M150 126 L258 83 L258 131 L150 174Z" fill="#718b9d"/>
- <!-- U-channel interior -->
- <path d="M75 86 L150 57 L225 86 L150 116Z" fill="#29475d"/>
- <path d="M75 86 L150 116 L150 153 L75 123Z" fill="#dce8ef"/>
- <path d="M150 116 L225 86 L225 123 L150 153Z" fill="#a7bdcb"/>
- <path d="M85 96 L150 121 L215 96" fill="none" stroke="#39a9d7" stroke-width="7"/>
- <!-- grate at inlet -->
- <path d="M57 70 L150 34 L243 70 L150 107Z" fill="#dce6ec"/>
- <path d="M57 70 L150 107 L243 70" fill="none" stroke="#526f83" stroke-width="3"/>
- <g stroke="#718b9d" stroke-width="4"><path d="M80 61 L173 98"/><path d="M103 52 L196 89"/><path d="M126 43 L219 80"/></g>
- <path d="M31 109 Q43 120 55 109 M31 109 L40 99 M31 109 L43 112" fill="none" stroke="#32a6d4" stroke-width="4"/>
+<!-- 1 DRAINAGE: precast U-drain with removable slotted grating and flowing channel -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="150" cy="177" rx="105" ry="9" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- concrete outer channel -->
+ <path d="M43 88 L151 44 L258 86 L150 132Z" fill="url(#rc)"/>
+ <path d="M43 88 L150 132 L150 177 L43 132Z" fill="#a9bbc7"/>
+ <path d="M150 132 L258 86 L258 132 L150 177Z" fill="url(#rcSide)"/>
+ <!-- open U channel -->
+ <path d="M73 91 L151 60 L228 90 L150 123Z" fill="#334e61"/>
+ <path d="M83 94 L150 67 L218 93 L150 118Z" fill="#d5e1e8"/>
+ <path d="M83 94 L150 118 L150 153 L83 126Z" fill="#9db3c1"/>
+ <path d="M150 118 L218 93 L218 126 L150 153Z" fill="#728b9d"/>
+ <path d="M92 115 Q121 128 150 138 Q182 125 209 114" fill="none" stroke="url(#water)" stroke-width="7"/>
+ <!-- grating -->
+ <path d="M50 77 L151 36 L251 76 L150 119Z" fill="url(#steel)"/>
+ <path d="M50 77 L151 119 L251 76" fill="none" stroke="#526d80" stroke-width="2.5"/>
+ <g stroke="#536f82" stroke-width="4"><path d="M76 67 L177 108"/><path d="M99 58 L200 99"/><path d="M123 48 L224 89"/><path d="M70 85 L171 44"/><path d="M101 98 L202 57"/></g>
+ <path d="M30 111 L45 117 L45 131" fill="none" stroke="#3198c6" stroke-width="4"/>
 </g>
 
-<!-- 2 FOUNDATION: pile foundation with pile cap, column starter and deep piles -->
-<g transform="translate(300 0)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="105" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- soil profile -->
- <path d="M34 132 L150 88 L266 132 L150 177Z" fill="url(#soil)" opacity=".45" stroke="none"/>
+<!-- 2 FOUNDATION: RC pile cap, four bored piles and projecting reinforcement cage -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="450" cy="179" rx="108" ry="8" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- ground cutaway -->
+ <path d="M329 130 L450 82 L571 130 L450 178Z" fill="url(#soil)" opacity=".68"/>
+ <path d="M329 130 L450 178 L450 193 L329 145Z" fill="#9b7856"/>
+ <path d="M450 178 L571 130 L571 145 L450 193Z" fill="#7f6248"/>
  <!-- bored piles -->
  <g>
-  <path d="M77 125 L77 177 L92 183 L92 131Z" fill="#8099aa"/>
-  <path d="M142 144 L142 193 L157 198 L157 149Z" fill="#91a9b9"/>
-  <path d="M207 125 L207 177 L222 183 L222 131Z" fill="#718b9e"/>
-  <g stroke="#a86d3e" stroke-width="3" fill="none"><path d="M82 130 V174 M88 132 V178 M147 148 V190 M153 150 V195 M212 130 V174 M218 132 V178"/></g>
+  <path d="M365 126 L365 175 L380 181 L380 132Z" fill="url(#rcSide)"/>
+  <path d="M425 150 L425 190 L440 196 L440 156Z" fill="url(#rcSide)"/>
+  <path d="M475 150 L475 190 L490 196 L490 156Z" fill="url(#rcSide)"/>
+  <path d="M535 126 L535 175 L550 181 L550 132Z" fill="url(#rcSide)"/>
+  <g stroke="#a85f36" stroke-width="2.5" fill="none"><path d="M369 130 V173 M376 133 V177 M429 155 V188 M436 157 V192 M479 155 V188 M486 157 V192 M539 130 V173 M546 133 V177"/></g>
  </g>
  <!-- pile cap -->
- <path d="M43 104 L150 62 L257 104 L150 147Z" fill="url(#concrete)"/>
- <path d="M43 104 L150 147 L150 169 L43 126Z" fill="#a8bdcb"/>
- <path d="M150 147 L257 104 L257 126 L150 169Z" fill="#718b9e"/>
- <!-- column starter -->
- <path d="M124 61 L150 50 L176 61 L150 73Z" fill="#f7fafc"/>
- <path d="M124 61 L150 73 L150 112 L124 100Z" fill="#b9cbd6"/>
- <path d="M150 73 L176 61 L176 100 L150 112Z" fill="#8099aa"/>
- <g stroke="#b46e3d" stroke-width="4" fill="none"><path d="M132 57 V29 M142 61 V22 M158 61 V22 M168 57 V29"/></g>
+ <path d="M333 101 L450 55 L567 101 L450 148Z" fill="url(#rc)"/>
+ <path d="M333 101 L450 148 L450 170 L333 123Z" fill="#aebfca"/>
+ <path d="M450 148 L567 101 L567 123 L450 170Z" fill="#748d9f"/>
+ <!-- starter column and bars -->
+ <path d="M423 56 L450 44 L477 56 L450 68Z" fill="#f6fafc"/>
+ <path d="M423 56 L450 68 L450 112 L423 100Z" fill="#bdcbd5"/>
+ <path d="M450 68 L477 56 L477 100 L450 112Z" fill="#8299aa"/>
+ <g fill="none" stroke="#a75e37" stroke-width="4"><path d="M430 52 V20 M440 57 V12 M460 57 V12 M470 52 V20"/></g>
+ <path d="M420 78 L480 78 M420 91 L480 91" stroke="#a75e37" stroke-width="2.5"/>
 </g>
 
-<!-- 3 GROUND IMPROVEMENT: vibro replacement rig installing stone column, visible soil strata -->
-<g transform="translate(600 0)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="108" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- ground block -->
- <path d="M28 127 L148 82 L270 127 L150 174Z" fill="#d6bb98"/>
- <path d="M28 127 L150 174 L150 194 L28 147Z" fill="#aa8965"/>
- <path d="M150 174 L270 127 L270 147 L150 194Z" fill="#8e704f"/>
- <!-- stone column in ground -->
- <path d="M135 105 L161 95 L161 178 L135 188Z" fill="#748d9e"/>
- <g fill="#c8d4dc" stroke="#627d90" stroke-width="1.5">
-  <path d="M137 112 l8 -5 7 5 -7 6Z"/><path d="M137 125 l8 -5 7 5 -7 6Z"/>
-  <path d="M137 138 l8 -5 7 5 -7 6Z"/><path d="M137 151 l8 -5 7 5 -7 6Z"/>
-  <path d="M137 164 l8 -5 7 5 -7 6Z"/>
- </g>
- <!-- vibro rig crawler base -->
- <path d="M47 91 L187 91 L215 107 L73 107Z" fill="#536f82"/>
- <path d="M73 107 L215 107 L215 120 L73 120Z" fill="#304b60"/>
- <circle cx="98" cy="112" r="10" fill="#263f53"/><circle cx="190" cy="112" r="10" fill="#263f53"/>
- <!-- mast and vibrator probe -->
- <path d="M111 92 L111 14 L133 6 L145 92Z" fill="url(#yellow)"/>
- <path d="M121 18 L132 14 L140 90" fill="none" stroke="#a36c17" stroke-width="3"/>
- <path d="M145 25 L174 41 L174 91" fill="none" stroke="#526f83" stroke-width="6"/>
- <path d="M159 90 L159 130" stroke="#344f63" stroke-width="8"/>
- <path d="M151 128 L167 128 L163 143 L155 143Z" fill="#8ba1af"/>
- <path d="M174 42 L197 42 L197 52 L174 52Z" fill="#718b9d"/>
+<!-- 3 GROUND IMPROVEMENT: vibroflot crane rig with probe and stone column in soil -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="750" cy="180" rx="108" ry="8" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- soil block with strata -->
+ <path d="M627 126 L750 79 L873 126 L750 174Z" fill="url(#soil)"/>
+ <path d="M627 126 L750 174 L750 195 L627 147Z" fill="#a27f5d"/>
+ <path d="M750 174 L873 126 L873 147 L750 195Z" fill="#806044"/>
+ <path d="M634 139 L750 184 L866 139" fill="none" stroke="#e1c39c" stroke-width="3"/>
+ <!-- stone column -->
+ <path d="M739 104 L763 95 L763 181 L739 190Z" fill="#657f91"/>
+ <g fill="#d3dce2" stroke="#71899a" stroke-width="1.5"><path d="M740 111l9-5 9 5-9 6Z"/><path d="M740 124l9-5 9 5-9 6Z"/><path d="M740 137l9-5 9 5-9 6Z"/><path d="M740 150l9-5 9 5-9 6Z"/><path d="M740 163l9-5 9 5-9 6Z"/></g>
+ <!-- tracked rig -->
+ <path d="M641 99 L770 99 L797 115 L667 115Z" fill="#607b8e"/>
+ <path d="M667 115 L797 115 L797 130 L667 130Z" fill="#304b60"/>
+ <circle cx="689" cy="125" r="10" fill="#253f53"/><circle cx="775" cy="125" r="10" fill="#253f53"/>
+ <!-- mast -->
+ <path d="M691 99 L691 18 L714 8 L727 99Z" fill="url(#yellow)"/>
+ <path d="M701 20 L712 16 L722 94" fill="none" stroke="#a36c17" stroke-width="3"/>
+ <path d="M716 25 L750 43 L750 98" fill="none" stroke="#526d80" stroke-width="6"/>
+ <path d="M744 45 L768 45 L768 54 L744 54Z" fill="#718a9b"/>
+ <!-- vibro probe cable and vibrator -->
+ <path d="M750 53 L750 94" stroke="#364f63" stroke-width="3" stroke-dasharray="4 4"/>
+ <path d="M744 93 L756 93 L756 169" stroke="#344f63" stroke-width="8"/>
+ <path d="M745 165 L767 165 L760 181 L750 181Z" fill="#9aafbd"/>
 </g>
 
-<!-- 4 INSTRUMENTATION: actual geotechnical monitoring set: inclinometer, piezometer and readout logger -->
-<g transform="translate(900 0)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="180" rx="105" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- soil section -->
- <path d="M27 140 L150 94 L273 140 L150 187Z" fill="url(#soil)" opacity=".8"/>
+<!-- 4 INSTRUMENTATION: field monitoring instruments installed in a geotechnical borehole -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="1050" cy="180" rx="108" ry="8" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <path d="M927 135 L1050 88 L1173 135 L1050 183Z" fill="url(#soil)"/>
+ <path d="M927 135 L1050 183 L1050 197 L927 149Z" fill="#a17e5b"/>
+ <path d="M1050 183 L1173 135 L1173 149 L1050 197Z" fill="#7f6045"/>
  <!-- inclinometer casing -->
- <path d="M75 122 L75 38" stroke="#e8f1f6" stroke-width="12"/>
- <path d="M75 122 L75 38" stroke="#52758c" stroke-width="3" stroke-dasharray="6 5"/>
- <path d="M65 38 L85 38 L85 29 L65 29Z" fill="#39a6d4"/>
+ <path d="M970 136 L970 38" stroke="#eaf2f7" stroke-width="13"/>
+ <path d="M970 136 L970 38" stroke="#52758c" stroke-width="3" stroke-dasharray="6 5"/>
+ <path d="M960 38 L980 38 L980 28 L960 28Z" fill="#329bc8"/>
+ <path d="M966 48 L974 48 M966 61 L974 61 M966 74 L974 74" stroke="#6f8b9e" stroke-width="2"/>
  <!-- piezometer standpipe -->
- <path d="M145 137 L145 61" stroke="#d6e5ee" stroke-width="10"/>
- <path d="M145 137 L145 61" stroke="#557b95" stroke-width="3"/>
- <path d="M135 61 L155 61 L155 51 L135 51Z" fill="#e2b34d"/>
- <path d="M137 137 L153 137" stroke="#39a6d4" stroke-width="5"/>
- <!-- data logger -->
- <rect x="185" y="65" width="54" height="66" rx="7" fill="url(#steel)"/>
- <rect x="193" y="74" width="38" height="25" rx="3" fill="#233f54" stroke="none"/>
- <path d="M198 91 L205 83 L212 88 L222 78" fill="none" stroke="#69d5a0" stroke-width="3"/>
- <circle cx="201" cy="114" r="3" fill="#e8f3f8" stroke="none"/>
- <circle cx="214" cy="114" r="3" fill="#e8f3f8" stroke="none"/>
- <path d="M185 108 L168 119 L168 147" fill="none" stroke="#39a6d4" stroke-width="3"/>
+ <path d="M1030 143 L1030 62" stroke="#e3edf3" stroke-width="11"/>
+ <path d="M1030 143 L1030 62" stroke="#567a91" stroke-width="3"/>
+ <path d="M1019 62 L1041 62 L1041 51 L1019 51Z" fill="#e1b34c"/>
+ <path d="M1024 133 L1036 133" stroke="#319bc8" stroke-width="4"/>
+ <!-- vibrating wire transducer head -->
+ <rect x="1063" y="93" width="28" height="35" rx="5" fill="url(#steel)"/>
+ <path d="M1077 93 L1077 72" stroke="#536f82" stroke-width="4"/>
+ <!-- datalogger enclosure -->
+ <rect x="1100" y="64" width="53" height="66" rx="6" fill="url(#steel)"/>
+ <rect x="1107" y="72" width="39" height="25" rx="3" fill="#233e53" stroke="none"/>
+ <path d="M1111 90 L1119 82 L1126 87 L1141 76" fill="none" stroke="#70d4a0" stroke-width="3"/>
+ <circle cx="1114" cy="114" r="3" fill="#edf5f8" stroke="none"/><circle cx="1126" cy="114" r="3" fill="#edf5f8" stroke="none"/>
+ <path d="M1100 112 L1085 125 L1085 150" fill="none" stroke="#319bc8" stroke-width="3"/>
 </g>
 
-<!-- 5 RETAINING WALL: cantilever wall section, retained soil, heel/toe and drain pipe -->
-<g transform="translate(0 200)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="107" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- retained earth wedge -->
- <path d="M102 50 L257 50 L257 143 L102 143Z" fill="url(#soil)" stroke="none"/>
- <path d="M102 50 L257 50" stroke="#8d6d4f" stroke-width="3" stroke-dasharray="5 5"/>
- <!-- wall stem -->
- <path d="M95 49 L120 49 L120 154 L95 154Z" fill="url(#concrete)"/>
- <path d="M120 49 L132 54 L132 159 L120 154Z" fill="#829bad"/>
- <!-- footing heel and toe -->
- <path d="M39 153 L151 153 L151 177 L39 177Z" fill="#c2d1da"/>
- <path d="M151 153 L238 119 L238 143 L151 177Z" fill="#8ca4b5"/>
- <path d="M39 153 L151 153 L238 119 L126 119Z" fill="#edf3f7"/>
- <!-- backfill drainage gravel -->
- <path d="M133 61 L146 66 L146 143 L133 148Z" fill="#a8c4d2"/>
- <g fill="#d8e5ec" stroke="#8aa2b3" stroke-width="1.5"><circle cx="139" cy="78" r="3"/><circle cx="139" cy="91" r="3"/><circle cx="139" cy="105" r="3"/><circle cx="139" cy="119" r="3"/></g>
- <!-- perforated drain pipe -->
- <path d="M132 147 Q157 135 178 144" fill="none" stroke="#36a6d4" stroke-width="8"/>
- <circle cx="145" cy="143" r="2" fill="#fff" stroke="none"/><circle cx="158" cy="139" r="2" fill="#fff" stroke="none"/>
- <!-- soil hatch -->
- <g stroke="#b88f65" stroke-width="2"><path d="M166 67 l14 10 M188 61 l14 10 M211 57 l14 10 M168 94 l14 10 M193 90 l14 10 M216 86 l14 10"/></g>
+<!-- 5 RETAINING WALL: reinforced concrete cantilever wall section with backfill and drainage -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="150" cy="380" rx="108" ry="7" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- retained soil -->
+ <path d="M106 247 L260 247 L260 338 L106 338Z" fill="url(#soil)"/>
+ <path d="M106 247 L260 247" stroke="#856548" stroke-width="3" stroke-dasharray="5 5"/>
+ <!-- RC stem -->
+ <path d="M93 246 L119 246 L119 347 L93 347Z" fill="url(#rc)"/>
+ <path d="M119 246 L132 251 L132 353 L119 347Z" fill="#8099aa"/>
+ <!-- base slab heel and toe -->
+ <path d="M35 346 L150 346 L150 370 L35 370Z" fill="#a8bac7"/>
+ <path d="M150 346 L242 310 L242 334 L150 370Z" fill="#718a9d"/>
+ <path d="M35 346 L150 346 L242 310 L127 310Z" fill="#e8eef2"/>
+ <!-- reinforcement hints -->
+ <g fill="none" stroke="#a75f37" stroke-width="2.5"><path d="M101 259 V340 M111 259 V340 M49 354 L143 354 M49 362 L143 362"/></g>
+ <!-- drainage gravel zone -->
+ <path d="M135 255 L151 260 L151 339 L135 344Z" fill="#c4d4dd"/>
+ <g fill="#eef4f7" stroke="#91a7b6" stroke-width="1"><circle cx="143" cy="271" r="3"/><circle cx="143" cy="284" r="3"/><circle cx="143" cy="297" r="3"/><circle cx="143" cy="310" r="3"/><circle cx="143" cy="323" r="3"/></g>
+ <!-- perforated drain -->
+ <path d="M132 343 Q158 329 183 337" fill="none" stroke="#319bc8" stroke-width="8"/>
+ <g fill="#e9f6fb" stroke="none"><circle cx="147" cy="338" r="2"/><circle cx="160" cy="334" r="2"/><circle cx="173" cy="333" r="2"/></g>
+ <path d="M194 287 L218 277 M194 302 L218 292" stroke="#b98e62" stroke-width="2"/>
 </g>
 
-<!-- 6 ROAD FURNITURE: clear traffic sign, guardrail and bollard -->
-<g transform="translate(300 200)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="107" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- ground slab -->
- <path d="M30 148 L148 105 L270 148 L151 190Z" fill="#dce7ee"/>
- <path d="M30 148 L151 190 L151 199 L30 157Z" fill="#a2b7c5"/>
- <path d="M151 190 L270 148 L270 157 L151 199Z" fill="#7b95a7"/>
- <!-- sign pole and sign -->
- <path d="M73 136 L73 32" stroke="#70899a" stroke-width="9"/>
- <path d="M45 32 L101 32 L101 84 L45 84Z" fill="#f8fafc"/>
- <path d="M45 32 L101 32 L101 84 L45 84Z" fill="#f4c944" stroke="#526f83" stroke-width="3"/>
- <path d="M73 42 L61 71 L85 71Z" fill="#fff" stroke="none"/>
- <!-- guardrail beam -->
- <path d="M131 110 L227 75 L249 83 L153 119Z" fill="url(#steel)"/>
- <path d="M131 110 L227 75" fill="none" stroke="#f7fbfd" stroke-width="3"/>
- <path d="M151 117 L151 157 M220 91 L220 133" stroke="#657f92" stroke-width="8"/>
- <!-- bollard -->
- <path d="M177 127 L177 92 L192 84 L207 92 L207 135 L192 143Z" fill="url(#yellow)"/>
- <path d="M177 103 L207 95" stroke="#fff0bd" stroke-width="4"/>
+<!-- 6 ROAD FURNITURE: actual roadside W-beam guardrail, traffic sign and delineator -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="450" cy="380" rx="110" ry="7" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- road verge -->
+ <path d="M326 342 L450 294 L574 342 L450 389Z" fill="#c9d5dc"/>
+ <path d="M326 342 L450 389 L450 399 L326 352Z" fill="#9aafbd"/>
+ <path d="M450 389 L574 342 L574 352 L450 399Z" fill="#728b9d"/>
+ <!-- W beam guardrail with corrugation -->
+ <path d="M350 311 L515 249 L541 258 L375 322Z" fill="url(#steel)"/>
+ <path d="M350 311 L515 249 L541 258 L375 322Z" fill="none" stroke="#526d80" stroke-width="2"/>
+ <path d="M362 307 L528 245 M366 315 L532 253" stroke="#f5f8fa" stroke-width="2"/>
+ <!-- guardrail posts -->
+ <path d="M380 319 L380 359 M493 276 L493 316" stroke="#667f91" stroke-width="9"/>
+ <path d="M370 357 L390 357 M483 314 L503 314" stroke="#526d80" stroke-width="4"/>
+ <!-- sign post and sign plate -->
+ <path d="M424 310 L424 223" stroke="#6b8496" stroke-width="8"/>
+ <path d="M397 222 L451 222 L451 266 L397 266Z" fill="#f6fafc"/>
+ <path d="M397 222 L451 222 L451 266 L397 266Z" fill="#e9b92f" stroke="#526d80" stroke-width="3"/>
+ <path d="M424 230 L410 255 L438 255Z" fill="#fff" stroke="none"/>
+ <!-- delineator -->
+ <path d="M548 306 L548 274 L560 268 L572 274 L572 313 L560 319Z" fill="#f3f6f8"/>
+ <path d="M548 281 L572 275" stroke="#df3e32" stroke-width="6"/>
 </g>
 
-<!-- 7 SLOPE STABILIZER: soil nails/anchors with bearing plates and facing mesh -->
-<g transform="translate(600 200)" stroke="#526f83" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="107" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
+<!-- 7 SLOPE STABILIZER: soil-nailed slope with shotcrete facing, nail bars and bearing plates -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="750" cy="380" rx="109" ry="7" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
+ <!-- slope soil wedge -->
+ <path d="M627 350 L746 233 L873 278 L755 380Z" fill="url(#soil)"/>
+ <path d="M627 350 L755 380 L755 397 L627 367Z" fill="#9b7857"/>
+ <path d="M755 380 L873 278 L873 295 L755 397Z" fill="#7c5d43"/>
+ <!-- shotcrete facing -->
+ <path d="M641 344 L750 247 L858 285 L750 370Z" fill="#aebfca" stroke="#607f92" stroke-width="3"/>
+ <!-- soil nail bars into slope -->
+ <g stroke="#566f82" stroke-width="7"><path d="M687 302 L656 271"/><path d="M737 292 L706 260"/><path d="M789 310 L758 278"/><path d="M759 346 L728 314"/></g>
+ <!-- bearing plates and nuts -->
+ <g fill="#eaf0f4" stroke="#526d80" stroke-width="2.5">
+  <path d="M678 294 L691 288 L702 298 L689 305Z"/><path d="M728 284 L741 278 L752 288 L739 295Z"/>
+  <path d="M780 302 L793 296 L804 306 L791 313Z"/><path d="M750 338 L763 332 L774 342 L761 349Z"/>
+ </g>
+ <!-- welded wire mesh grid on face -->
+ <g fill="none" stroke="#eef4f7" stroke-width="2" opacity=".95">
+  <path d="M654 335 L756 365 M674 316 L776 346 M695 297 L797 327 M716 278 L818 308"/>
+  <path d="M678 353 L774 267 M711 362 L807 276 M744 371 L840 285"/>
+ </g>
+</g>
+
+<!-- 8 SLOPE SURFACE PROTECTION: geocell cellular confinement mat pinned to slope with vegetation -->
+<g stroke="#526d80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="1050" cy="380" rx="110" ry="7" fill="#344f63" opacity=".18" stroke="none" filter="url(#shadow)"/>
  <!-- slope body -->
- <path d="M30 151 L130 45 L270 92 L164 184Z" fill="url(#soil)"/>
- <path d="M30 151 L164 184 L164 197 L30 164Z" fill="#a27d59"/>
- <path d="M164 184 L270 92 L270 105 L164 197Z" fill="#805f43"/>
- <!-- shotcrete / reinforced facing -->
- <path d="M43 146 L135 59 L256 100 L160 173Z" fill="#aebfca" stroke="#627f92" stroke-width="3"/>
- <!-- soil nail bars going into slope -->
- <g stroke="#506f85" stroke-width="7">
-  <path d="M84 116 L53 84"/><path d="M134 111 L105 79"/><path d="M185 125 L157 94"/><path d="M158 153 L128 123"/>
+ <path d="M927 348 L1047 235 L1175 281 L1054 380Z" fill="url(#soil)"/>
+ <path d="M927 348 L1054 380 L1054 397 L927 365Z" fill="#9b7857"/>
+ <path d="M1054 380 L1175 281 L1175 298 L1054 397Z" fill="#7c5d43"/>
+ <!-- geocell mat top plane -->
+ <path d="M938 342 L1051 247 L1163 286 L1053 370Z" fill="#91b97b" stroke="#4e8058" stroke-width="4"/>
+ <!-- honeycomb cells -->
+ <g fill="#d5e4c8" stroke="#527e5c" stroke-width="2">
+  <path d="M951 338 L964 327 L979 332 L979 345 L965 355 L951 350Z"/>
+  <path d="M980 318 L994 307 L1008 312 L1008 325 L994 335 L980 330Z"/>
+  <path d="M1009 298 L1023 287 L1037 292 L1037 305 L1023 315 L1009 310Z"/>
+  <path d="M1038 278 L1052 267 L1066 272 L1066 285 L1052 295 L1038 290Z"/>
+  <path d="M1068 288 L1082 277 L1096 282 L1096 295 L1082 305 L1068 300Z"/>
+  <path d="M1097 298 L1111 287 L1125 292 L1125 305 L1111 315 L1097 310Z"/>
+  <path d="M980 348 L994 337 L1008 342 L1008 355 L994 365 L980 360Z"/>
+  <path d="M1009 328 L1023 317 L1037 322 L1037 335 L1023 345 L1009 340Z"/>
+  <path d="M1038 308 L1052 297 L1066 302 L1066 315 L1052 325 L1038 320Z"/>
+  <path d="M1068 318 L1082 307 L1096 312 L1096 325 L1082 335 L1068 330Z"/>
+  <path d="M1097 328 L1111 317 L1125 322 L1125 335 L1111 345 L1097 340Z"/>
  </g>
- <!-- anchor plates -->
- <g fill="#edf3f7" stroke="#526f83" stroke-width="3">
-  <path d="M77 104 L88 99 L98 108 L87 114Z"/>
-  <path d="M127 99 L138 94 L148 103 L137 109Z"/>
-  <path d="M178 113 L189 108 L199 117 L188 123Z"/>
-  <path d="M151 142 L162 137 L172 146 L161 152Z"/>
- </g>
- <!-- mesh grid -->
- <g fill="none" stroke="#e7f0f5" stroke-width="2.5">
-  <path d="M57 133 L164 169 M78 112 L185 148 M101 91 L208 127 M125 72 L232 108"/>
-  <path d="M80 158 L169 77 M110 168 L199 87 M141 177 L230 96"/>
- </g>
-</g>
-
-<!-- 8 SLOPE SURFACE PROTECTION: erosion control geocell mat with vegetation and runoff control -->
-<g transform="translate(900 200)" stroke="#526f83" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="150" cy="181" rx="108" ry="8" fill="#526f83" opacity=".18" stroke="none" filter="url(#shadow)"/>
- <!-- slope substrate -->
- <path d="M28 139 L143 58 L270 105 L153 185Z" fill="url(#soil)"/>
- <path d="M28 139 L153 185 L153 198 L28 152Z" fill="#a27d59"/>
- <path d="M153 185 L270 105 L270 118 L153 198Z" fill="#805f43"/>
- <!-- geocell cellular confinement layer -->
- <path d="M38 133 L145 69 L259 109 L153 174Z" fill="#8ebc75" stroke="#4c8058" stroke-width="4"/>
- <g fill="#d9e8d2" stroke="#4f815a" stroke-width="2">
-  <path d="M54 129 L68 120 L83 126 L83 139 L68 147 L54 140Z"/>
-  <path d="M85 110 L99 101 L114 107 L114 120 L99 128 L85 121Z"/>
-  <path d="M116 91 L130 82 L145 88 L145 101 L130 109 L116 102Z"/>
-  <path d="M147 102 L161 93 L176 99 L176 112 L161 120 L147 113Z"/>
-  <path d="M178 113 L192 104 L207 110 L207 123 L192 131 L178 124Z"/>
-  <path d="M85 143 L99 134 L114 140 L114 153 L99 161 L85 154Z"/>
-  <path d="M116 124 L130 115 L145 121 L145 134 L130 142 L116 135Z"/>
-  <path d="M147 135 L161 126 L176 132 L176 145 L161 153 L147 146Z"/>
-  <path d="M178 146 L192 137 L207 143 L207 156 L192 164 L178 157Z"/>
-  <path d="M209 127 L223 118 L238 124 L238 137 L223 145 L209 138Z"/>
- </g>
- <!-- grass tufts and runoff arrows -->
- <g stroke="#347b4a" stroke-width="4" fill="none"><path d="M66 119 l-5 -12 M70 120 l5 -13 M132 89 l-4 -12 M137 90 l7 -11 M196 112 l-3 -12 M201 113 l7 -10"/></g>
- <g stroke="#38a7d4" stroke-width="3" fill="none"><path d="M244 82 l10 12 -12 6 M252 94 l-18 12"/></g>
+ <!-- vegetation -->
+ <g stroke="#34794b" stroke-width="3.5" fill="none"><path d="M965 324 l-4 -12 M970 326 l7 -11 M1024 285 l-3 -12 M1029 287 l7 -10 M1090 277 l-2 -11 M1095 279 l7 -10"/></g>
+ <!-- anchor pins -->
+ <g fill="#dce6ec" stroke="#526d80" stroke-width="2"><circle cx="965" cy="342" r="5"/><circle cx="1052" cy="299" r="5"/><circle cx="1137" cy="307" r="5"/></g>
 </g>
 </svg>
