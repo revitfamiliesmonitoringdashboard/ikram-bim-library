@@ -141,13 +141,29 @@ public class ExportFamiliesCommand : IExternalCommand
         }
     }
 
-    // Prefer the rendered surface colour from Revit's Appearance Asset.
-    // Fall back to Material.Color when the asset/property is unavailable.
+    // Read the rendered surface colour from common Revit Appearance Asset schemas.
+    // Different material classes use different property names (for example,
+    // Plastic - Matte commonly uses "plastic_color", not "generic_diffuse").
+    // Fall back to Material.Color only when no supported appearance colour is found.
     private static Autodesk.Revit.DB.Color GetMaterialDisplayColor(Document doc, Material? material)
     {
         var fallback = material?.Color ?? new Autodesk.Revit.DB.Color(192, 192, 192);
         if (material == null || material.AppearanceAssetId == ElementId.InvalidElementId)
             return fallback;
+
+        string[] colorPropertyNames =
+        {
+            "generic_diffuse",
+            "plastic_color",
+            "metal_color",
+            "ceramic_color",
+            "concrete_color",
+            "masonry_color",
+            "glazing_color",
+            "wood_finish_color",
+            "wall_paint_color",
+            "color"
+        };
 
         try
         {
@@ -156,15 +172,14 @@ public class ExportFamiliesCommand : IExternalCommand
 
             using (var asset = appearanceElement.GetRenderingAsset())
             {
-                // Generic Revit materials commonly expose their surface colour
-                // through the "generic_diffuse" appearance property.
-                var diffuse = asset.FindByName("generic_diffuse") as AssetPropertyDoubleArray4d;
-                if (diffuse != null)
+                foreach (string propertyName in colorPropertyNames)
                 {
-                    Autodesk.Revit.DB.Color appearanceColor = diffuse.GetValueAsColor();
+                    var colorProperty = asset.FindByName(propertyName) as AssetPropertyDoubleArray4d;
+                    if (colorProperty == null) continue;
+
+                    Autodesk.Revit.DB.Color appearanceColor = colorProperty.GetValueAsColor();
                     if (appearanceColor.IsValid) return appearanceColor;
                 }
-
             }
         }
         catch
