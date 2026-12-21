@@ -742,7 +742,50 @@ html,body,main{
 
 
 
-<section class="section about" id="about"><div class="wrap about-grid"><div><div class="kicker">About the platform</div><h2>Built to make BIM resources easier to access.</h2><p class="desc">IKRAM BIM LIBRARY is intended to provide a central point for discovering and accessing Revit Families developed and maintained by IKRAM WORK SDN. BHD.</p></div><div class="about-box"><strong>One library. A clearer workflow.</strong><p>The platform is being developed in stages, beginning with the website foundation and catalogue experience, followed by secure sign-in, file access, download tracking and administration tools.</p></div></div></section>
+<section class="section about" id="about">
+ <div class="wrap about-wrap">
+  <div class="about-heading">
+   <div class="kicker">ABOUT IKRAM WORKS</div>
+   <h2>Engineering expertise with a vision for the future.</h2>
+   <p class="desc">IKRAM WORKS SDN. BHD. is part of the IKRAM engineering organisation, with a heritage rooted in engineering, construction, research and technical development.</p>
+  </div>
+  <div class="about-company-grid">
+   <article class="about-company-panel">
+    <div class="about-panel-label">THE COMPANY</div>
+    <h3>Built on engineering knowledge. Driven by integrated solutions.</h3>
+    <p>IKRAM’s engineering heritage dates back to 1952, when it began as an Engineering &amp; Construction Laboratory for the Penang Airport Project. Today, IKRAM’s areas of work span specialist engineering services, product certification and professional training.</p>
+    <p class="about-affiliation">IKRAM WORKS SDN. BHD. is a wholly owned subsidiary of Protasco Berhad.</p>
+    <a class="about-official-link" href="https://ikram.com.my/" target="_blank" rel="noopener">Explore the official IKRAM website <span aria-hidden="true">↗</span></a>
+   </article>
+   <article class="about-library-panel">
+    <div class="about-panel-label">A DIGITAL RESOURCE PLATFORM</div>
+    <div class="about-library-mark">BIM</div>
+    <h3>Introducing IKRAM BIM Library</h3>
+    <p>A dedicated digital library created to organise and provide access to Revit Families developed for engineering and infrastructure workflows.</p>
+    <ul>
+     <li>Browse engineering-focused categories</li>
+     <li>Explore family information and 3D previews</li>
+     <li>Support a more organised BIM resource workflow</li>
+    </ul>
+   </article>
+  </div>
+  <div class="about-focus">
+   <div class="about-focus-title"><span class="kicker">ENGINEERING AREAS</span><strong>Expertise across key disciplines</strong></div>
+   <div class="about-focus-list">
+    <span>Geotechnical &amp; Geo-environmental</span>
+    <span>Pavement, Highway &amp; Transportation</span>
+    <span>Structural Assessment &amp; Forensic</span>
+    <span>Construction Engineering</span>
+    <span>Product Certification</span>
+    <span>Professional &amp; Technical Training</span>
+   </div>
+  </div>
+  <div class="about-vision">
+   <div><span class="about-panel-label">OUR VISION</span><p>To be the centre of excellence for total integrated engineering solutions.</p></div>
+   <div><span class="about-panel-label">OUR MISSION</span><p>To excel in our business areas through professional expertise, technical capability and integrated engineering services.</p></div>
+  </div>
+ </div>
+</section>
 
 <div class="auth-modal" id="authModal" aria-hidden="true">
  <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -1379,5 +1422,41 @@ main,
 }
 </style>
 
+<style id="ikram-about-corporate-refresh">
+.about{background:linear-gradient(180deg,#f3f7fa 0%,#eaf1f5 100%);border-block:1px solid #dce6ec;padding:76px 0 82px}
+.about-wrap{max-width:1120px}
+.about-heading{max-width:760px;margin-bottom:30px}
+.about-heading .kicker{color:#12618b;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.about-heading h2{font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.04em;color:#142f49;max-width:720px;margin:0 0 14px}
+.about-heading .desc{font-size:15px;line-height:1.75;color:#5c7182;max-width:720px;margin:0}
+.about-company-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch}
+.about-company-panel,.about-library-panel{border:1px solid #d3e0e8;border-radius:18px;padding:30px 32px;min-height:300px;box-shadow:0 10px 28px rgba(20,47,73,.055)}
+.about-company-panel{background:#fff}
+.about-library-panel{background:linear-gradient(145deg,#102b49 0%,#173e60 100%);color:#fff;position:relative;overflow:hidden}
+.about-panel-label{display:block;font-size:10px;letter-spacing:.15em;font-weight:800;color:#1674a4;margin-bottom:15px;text-transform:uppercase}
+.about-library-panel .about-panel-label{color:#9cc9e2}
+.about-company-panel h3,.about-library-panel h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0 0 13px;color:#17334d}
+.about-library-panel h3{color:#fff}
+.about-company-panel p,.about-library-panel p{font-size:13px;line-height:1.75;margin:0 0 12px;color:#607587}
+.about-library-panel p{color:#d3e2ec;max-width:470px}
+.about-company-panel .about-affiliation{font-size:12px;color:#35556d;font-weight:700;margin-top:14px}
+.about-official-link{display:inline-flex;gap:9px;align-items:center;margin-top:9px;color:#12658f;font-size:12px;font-weight:800;text-decoration:none}
+.about-official-link:hover{text-decoration:underline}
+.about-library-mark{position:absolute;right:25px;top:26px;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(190,222,240,.22);font-size:20px;font-weight:900;letter-spacing:-.06em;color:#cce8f7}
+.about-library-panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.about-library-panel li{font-size:12px;color:#e3edf4;padding-left:20px;position:relative}
+.about-library-panel li:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:#8ac3e2;box-shadow:0 0 0 4px rgba(138,195,226,.13)}
+.about-focus{margin-top:24px;background:#fff;border:1px solid #d6e2e9;border-radius:16px;padding:23px 26px;display:grid;grid-template-columns:.7fr 1.3fr;gap:25px;align-items:center}
+.about-focus-title{display:grid;gap:6px}
+.about-focus-title .kicker{font-size:10px;letter-spacing:.14em;color:#1674a4;font-weight:800}
+.about-focus-title strong{font-size:17px;color:#17334d;line-height:1.3}
+.about-focus-list{display:flex;flex-wrap:wrap;gap:8px}
+.about-focus-list span{font-size:11px;font-weight:650;color:#38566b;background:#edf3f6;border:1px solid #dce7ed;padding:8px 11px;border-radius:999px}
+.about-vision{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.about-vision>div{background:#e1ebf0;border:1px solid #d0dfe7;border-radius:14px;padding:20px 23px}
+.about-vision .about-panel-label{color:#26759a;margin-bottom:7px}
+.about-vision p{font-size:13px;line-height:1.65;color:#24445d;font-weight:650;margin:0}
+@media(max-width:760px){.about{padding:54px 0 60px}.about-company-grid,.about-focus,.about-vision{grid-template-columns:1fr}.about-company-panel,.about-library-panel{padding:24px;min-height:unset}.about-focus{gap:15px}.about-library-mark{width:48px;height:48px;right:18px;top:18px}}
+</style>
 </body>
 </html>
