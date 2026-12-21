@@ -1334,179 +1334,54 @@ main,
 }
 </style>
 
-<style id="ikram-category-art-premium-final">
-/* Actual category artwork is the .category-art span, not the hidden ::before pseudo-element. */
+<style id="ikram-category-art-final-clean">
+/* Clean, high-resolution transparent artwork. No matte, no tile, no aggressive CSS filters. */
+#library .category-grid{align-items:stretch!important;}
 #library .category-chip{
-  min-height:124px!important;
-  padding:14px 48px 14px 118px!important;
-  gap:10px!important;
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;text-align:center!important;
+ gap:5px!important;min-height:190px!important;padding:15px 20px 17px!important;
+ background:#fff!important;border:1px solid #dce6ee!important;border-radius:16px!important;
+ box-shadow:0 7px 22px rgba(24,55,78,.055)!important;
+}
+#library .category-chip:hover,#library .category-chip.active{
+ border-color:#9abbd1!important;background:#fbfdff!important;
+ box-shadow:0 10px 25px rgba(24,55,78,.09)!important;
 }
 #library .category-chip:before{display:none!important;content:none!important;}
 #library .category-chip .category-art{
-  display:grid!important;
-  place-items:center!important;
-  flex:0 0 100px!important;
-  width:100px!important;
-  height:104px!important;
-  border:0!important;
-  border-radius:0!important;
-  overflow:visible!important;
-  background-color:transparent!important;
-  background-image:url("./category-thumbnails-premium.svg?v=20261221b")!important;
-  background-repeat:no-repeat!important;
-  background-size:400% 200%!important;
-  box-shadow:none!important;
+ display:block!important;flex:0 0 116px!important;width:136px!important;height:116px!important;
+ margin:0 auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;
+ background-color:transparent!important;background-repeat:no-repeat!important;
+ background-position:0 0;background-size:300% 200%;
+ box-shadow:none!important;mix-blend-mode:normal!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
+ image-rendering:auto!important;overflow:visible!important;
 }
-#library .category-chip .category-copy{min-width:0!important;}
-@media(max-width:760px){
-  #library .category-chip{min-height:104px!important;padding:10px 40px 10px 96px!important;}
-  #library .category-chip .category-art{
-    flex-basis:82px!important;width:82px!important;height:86px!important;
-  }
-}
-</style>
-
-
-<style id="ikram-category-art-centered-premium">
-/* Premium centered category composition: illustration above its matching label. */
-#library .category-grid{
-  align-items:stretch!important;
-}
-#library .category-chip{
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  text-align:center!important;
-  gap:4px!important;
-  min-height:190px!important;
-  padding:16px 22px 18px!important;
-}
-#library .category-chip:before{display:none!important;content:none!important;}
-#library .category-chip .category-art{
-  display:block!important;
-  flex:0 0 112px!important;
-  width:128px!important;
-  height:112px!important;
-  margin:0 auto 2px!important;
-  border:0!important;
-  border-radius:0!important;
-  overflow:visible!important;
-  background-color:transparent!important;
-  background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
-  background-repeat:no-repeat!important;
-  background-size:400% 200%!important;
-  filter:drop-shadow(0 8px 5px rgba(31,61,86,.25))!important;
-}
-#library .category-chip .category-copy{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-width:0!important;
-  text-align:center!important;
-  gap:2px!important;
-}
-#library .category-chip .category-copy strong{
-  display:block!important;
-  max-width:100%!important;
-  text-align:center!important;
-  line-height:1.35!important;
-}
-#library .category-chip .category-copy span{
-  display:block!important;
-  text-align:center!important;
-  margin-top:2px!important;
-}
-#library .category-chip:after{
-  right:14px!important;
-  top:50%!important;
-  transform:translateY(-50%)!important;
-}
-@media(max-width:760px){
-  #library .category-chip{
-    min-height:160px!important;
-    padding:12px 16px 14px!important;
-  }
-  #library .category-chip .category-art{
-    flex-basis:94px!important;
-    width:108px!important;
-    height:94px!important;
-  }
-}
-</style>
-
-
-<style id="ikram-category-photorealistic-assets">
-/* Correct the 4x2 render sheet mapping; remove the pale image matte so each render blends into the card. */
-#library .category-chip .category-art{
-  background-image:url("./category-thumbnails-photoreal.webp?v=20261221b")!important;
-  background-size:400% 200%!important;
-  background-repeat:no-repeat!important;
-  background-color:transparent!important;
-  mix-blend-mode:multiply!important;
-  filter:drop-shadow(0 9px 7px rgba(25,49,69,.15))!important;
-}
-#library .category-chip:nth-child(1) .category-art{background-position:0% 0%!important;}
-#library .category-chip:nth-child(3) .category-art{background-position:66.6667% 0%!important;}
-#library .category-chip:nth-child(5) .category-art{background-position:0% 100%!important;}
-#library .category-chip:nth-child(6) .category-art{background-position:33.3333% 100%!important;}
-#library .category-chip:nth-child(7) .category-art{background-position:66.6667% 100%!important;}
-#library .category-chip:nth-child(8) .category-art{background-position:100% 100%!important;}
+#library .category-chip:nth-child(1) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:0% 0%!important;}
+#library .category-chip:nth-child(3) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:50% 0%!important;}
+#library .category-chip:nth-child(5) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:100% 0%!important;}
+#library .category-chip:nth-child(6) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:0% 100%!important;}
+#library .category-chip:nth-child(7) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:50% 100%!important;}
+#library .category-chip:nth-child(8) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:100% 100%!important;}
 #library .category-chip:nth-child(2) .category-art{
-  background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
-  background-position:33.3333% 0%!important;
-  background-size:400% 200%!important;
-  mix-blend-mode:normal!important;
+ background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
+ background-size:400% 200%!important;background-position:33.3333% 0%!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
 }
 #library .category-chip:nth-child(4) .category-art{
-  background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
-  background-position:100% 0%!important;
-  background-size:400% 200%!important;
-  mix-blend-mode:normal!important;
+ background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
+ background-size:400% 200%!important;background-position:100% 0%!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
 }
-</style>
-
-
-<style id="ikram-category-image-cleanup-final">
-/* Remove the visible pale image panels: blend the white photographic background into the card itself. */
-#library .category-chip .category-art{
-  background-color:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  mix-blend-mode:multiply!important;
-  filter:contrast(1.42) saturate(1.18) brightness(1.04)!important;
-  image-rendering:auto!important;
-  isolation:auto!important;
+#library .category-chip .category-copy{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;text-align:center!important;gap:2px!important;
 }
-#library .category-chip{
-  isolation:isolate!important;
+#library .category-chip .category-copy strong{display:block!important;max-width:100%!important;text-align:center!important;line-height:1.35!important;}
+#library .category-chip .category-copy span{display:block!important;text-align:center!important;margin-top:2px!important;}
+#library .category-chip:after{right:14px!important;top:50%!important;transform:translateY(-50%)!important;}
+@media(max-width:760px){
+ #library .category-chip{min-height:160px!important;padding:12px 14px!important;}
+ #library .category-chip .category-art{flex-basis:94px!important;width:112px!important;height:94px!important;}
 }
-#library .category-chip .category-art::before,
-#library .category-chip .category-art::after{
-  background:transparent!important;
-  box-shadow:none!important;
-}
-</style>
-
-
-<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
- <filter id="ikramCategorySharpen" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-  <feConvolveMatrix order="3" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0" preserveAlpha="true"/>
- </filter>
-</svg>
-<style id="ikram-category-crisp-render">
-#library .category-chip .category-art{
-  filter:url(#ikramCategorySharpen) drop-shadow(0 7px 5px rgba(31,61,86,.17))!important;
-  background-size:400% 200%!important;
-  image-rendering:auto!important;
-  transform:scale(1.06);
-  transform-origin:center center;
-}
-#library .category-chip .category-copy{position:relative;z-index:1;}
 </style>
 
 </body>
