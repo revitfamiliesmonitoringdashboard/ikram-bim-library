@@ -1335,7 +1335,7 @@ main,
 </style>
 
 <style id="ikram-category-art-final-clean">
-/* Clean, high-resolution transparent artwork. No matte, no tile, no aggressive CSS filters. */
+/* Restore the original crisp vector illustrations; keep the artwork itself free of tiles. */
 #library .category-grid{align-items:stretch!important;}
 #library .category-chip{
  position:relative!important;display:flex!important;flex-direction:column!important;
@@ -1350,27 +1350,22 @@ main,
 }
 #library .category-chip:before{display:none!important;content:none!important;}
 #library .category-chip .category-art{
- display:block!important;flex:0 0 116px!important;width:136px!important;height:116px!important;
- margin:0 auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;
- background-color:transparent!important;background-repeat:no-repeat!important;
- background-position:0 0;background-size:300% 200%;
- box-shadow:none!important;mix-blend-mode:normal!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
+ display:block!important;flex:0 0 112px!important;width:128px!important;height:112px!important;
+ margin:0 auto 2px!important;padding:0!important;border:0!important;border-radius:0!important;
+ background-color:transparent!important;background-image:url("./category-thumbnails-premium.svg?v=20261221j")!important;
+ background-repeat:no-repeat!important;background-size:400% 200%!important;
+ box-shadow:none!important;mix-blend-mode:normal!important;
+ filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
  image-rendering:auto!important;overflow:visible!important;
 }
-#library .category-chip:nth-child(1) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:0% 0%!important;}
-#library .category-chip:nth-child(3) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:50% 0%!important;}
-#library .category-chip:nth-child(5) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:100% 0%!important;}
-#library .category-chip:nth-child(6) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:0% 100%!important;}
-#library .category-chip:nth-child(7) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:50% 100%!important;}
-#library .category-chip:nth-child(8) .category-art{background-image:url("./category-objects-sharp.webp?v=20261221f")!important;background-position:100% 100%!important;}
-#library .category-chip:nth-child(2) .category-art{
- background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
- background-size:400% 200%!important;background-position:33.3333% 0%!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
-}
-#library .category-chip:nth-child(4) .category-art{
- background-image:url("./category-thumbnails-premium.svg?v=20261221i")!important;
- background-size:400% 200%!important;background-position:100% 0%!important;filter:drop-shadow(0 5px 4px rgba(25,48,68,.12))!important;
-}
+#library .category-chip:nth-child(1) .category-art{background-position:0% 0%!important;}
+#library .category-chip:nth-child(2) .category-art{background-position:33.3333% 0%!important;}
+#library .category-chip:nth-child(3) .category-art{background-position:66.6667% 0%!important;}
+#library .category-chip:nth-child(4) .category-art{background-position:100% 0%!important;}
+#library .category-chip:nth-child(5) .category-art{background-position:0% 100%!important;}
+#library .category-chip:nth-child(6) .category-art{background-position:33.3333% 100%!important;}
+#library .category-chip:nth-child(7) .category-art{background-position:66.6667% 100%!important;}
+#library .category-chip:nth-child(8) .category-art{background-position:100% 100%!important;}
 #library .category-chip .category-copy{
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
  width:100%!important;min-width:0!important;text-align:center!important;gap:2px!important;
@@ -1380,7 +1375,7 @@ main,
 #library .category-chip:after{right:14px!important;top:50%!important;transform:translateY(-50%)!important;}
 @media(max-width:760px){
  #library .category-chip{min-height:160px!important;padding:12px 14px!important;}
- #library .category-chip .category-art{flex-basis:94px!important;width:112px!important;height:94px!important;}
+ #library .category-chip .category-art{flex-basis:94px!important;width:108px!important;height:94px!important;}
 }
 </style>
 
