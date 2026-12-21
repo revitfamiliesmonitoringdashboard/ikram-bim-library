@@ -793,12 +793,26 @@ body.category-page .category-detail{margin-top:0;}
 body.category-page header .links a[href="../../#home"],body.category-page header .links a[href="../../#about"]{display:none;}
 body.category-page header .brand{cursor:pointer;}
 </style><style id="ikram-family-card-soft-blue">
-/* Family catalogue cards — requested IKRAM blue-grey palette */
-body.category-page .family-card{background:#D4E1E8!important;border:1px solid #C2D3DD!important;color:#17324A!important;box-shadow:0 7px 20px rgba(28,55,75,.07)!important;}
-body.category-page .family-card:hover{background:#D4E1E8!important;border-color:#AFC5D2!important;box-shadow:0 12px 26px rgba(28,55,75,.12)!important;}
-body.category-page .family-thumb{background:#D4E1E8!important;border:1px solid rgba(71,103,124,.13)!important;color:#31536B!important;}
-body.category-page .family-thumb model-viewer{background:transparent!important;--poster-color:transparent!important;}
-body.category-page .family-name,body.category-page .family-card h3,body.category-page .family-card strong{color:#17324A!important;}
-body.category-page .family-card .family-category,body.category-page .family-card .family-meta,body.category-page .family-card small{color:#526B7D!important;}
-body.category-page .family-card button,body.category-page .family-card .btn{color:#145477!important;}
+/* Explicitly override the older dark catalogue-card rule. */
+body.category-page #familyGrid .family-card{
+ background:#D4E1E8!important;
+ background-image:none!important;
+ border:1px solid #B9CCD7!important;
+ color:#17324A!important;
+ box-shadow:0 7px 20px rgba(28,55,75,.09)!important;
+}
+body.category-page #familyGrid .family-card:hover{
+ background:#D4E1E8!important;
+ background-image:none!important;
+ border-color:#9FB8C7!important;
+ box-shadow:0 12px 26px rgba(28,55,75,.14)!important;
+}
+body.category-page #familyGrid .family-card .family-name{color:#17324A!important;}
+body.category-page #familyGrid .family-card .family-meta{color:#526B7D!important;}
+body.category-page #familyGrid .family-card .family-open{
+ background:#F5F9FB!important;border-color:#B9CCD7!important;color:#145477!important;
+}
+body.category-page #familyGrid .family-card .family-thumb{
+ background:#D4E1E8!important;border-color:#B9CCD7!important;color:#31536B!important;
+}
 </style></body></html></html>
