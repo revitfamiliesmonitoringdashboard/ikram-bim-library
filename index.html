@@ -1469,5 +1469,24 @@ main,
 }
 </style>
 
+
+<style id="ikram-category-image-cleanup-final">
+/* Blend the pale studio image backgrounds into the card and improve visual crispness. */
+#library .category-chip .category-art{
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  mix-blend-mode:multiply!important;
+  filter:contrast(1.16) saturate(1.12) brightness(1.015) drop-shadow(0 7px 5px rgba(31,61,86,.20))!important;
+  image-rendering:auto!important;
+}
+#library .category-chip .category-art::before,
+#library .category-chip .category-art::after{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body>
 </html>
