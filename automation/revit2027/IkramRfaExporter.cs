@@ -232,7 +232,7 @@ public class ExportFamiliesCommand : IExternalCommand
         // schema-specific names that are not known in advance.
         for (int i = 0; i < asset.Size; i++)
         {
-            AssetProperty property = asset.get_Item(i);
+            AssetProperty property = asset[i];
             if (property == null) continue;
 
             if (property is Asset nestedAsset)
