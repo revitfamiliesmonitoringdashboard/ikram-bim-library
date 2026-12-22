@@ -721,18 +721,31 @@ html,body,main{
 #ikramIntro{
  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;
  background:#fff;opacity:1;visibility:visible;
- animation:ikramIntroExit .85s cubic-bezier(.22,.75,.25,1) 1.55s forwards;
+ animation:ikramIntroExit .42s ease 3.05s forwards;
 }
 #ikramIntro .intro-logo{
  display:block;width:min(310px,62vw);height:auto;max-height:110px;object-fit:contain;
- opacity:0;transform:translateY(10px) scale(.94);
- animation:ikramLogoArrive .8s cubic-bezier(.2,.75,.25,1) .12s forwards;
+ opacity:0;transform:translate3d(0,12px,0) scale(.94);
+ animation:ikramLogoJourney 2.95s cubic-bezier(.22,.72,.18,1) .12s forwards;
 }
-@keyframes ikramLogoArrive{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ikramLogoJourney{
+ 0%{opacity:0;transform:translate3d(0,12px,0) scale(.94)}
+ 16%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ 48%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ 100%{opacity:1;transform:translate3d(calc(-1 * min(38vw,600px)),calc(-1 * min(37vh,320px)),0) scale(.68)}
+}
 @keyframes ikramIntroExit{
- 0%{opacity:1;visibility:visible;transform:translateY(0)}
- 70%{opacity:0;visibility:visible;transform:translateY(-10px)}
- 100%{opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none}
+ 0%{opacity:1;visibility:visible}
+ 100%{opacity:0;visibility:hidden;pointer-events:none}
+}
+@media(max-width:760px){
+ #ikramIntro .intro-logo{width:min(250px,68vw)}
+ @keyframes ikramLogoJourney{
+  0%{opacity:0;transform:translate3d(0,12px,0) scale(.94)}
+  16%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  48%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:1;transform:translate3d(calc(-1 * min(30vw,180px)),calc(-1 * min(35vh,250px)),0) scale(.68)}
+ }
 }
 @media(prefers-reduced-motion:reduce){
  #ikramIntro{animation-duration:.01ms;animation-delay:0ms}
