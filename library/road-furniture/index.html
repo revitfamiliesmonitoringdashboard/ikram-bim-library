@@ -509,14 +509,14 @@ body.category-page #familyModalView model-viewer.family-modal-model{
 window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
 (async()=>{
  try{
-  const response=await fetch('/ikram-bim-library/models/road-furniture/manifest.json?v=20261218a',{cache:'no-store'});
+  const response=await fetch(new URL('../../models/road-furniture/manifest.json?v=20261218a',location.href),{cache:'no-store'});
   if(!response.ok)throw new Error('Manifest not found');
   const manifest=await response.json();
   for(const item of (manifest.families||[])){
    if(item.status!=='available'||!item.modelFile)continue;
    const url=item.modelFile==='Untitled.glb'
-    ?'/ikram-bim-library/Untitled.glb?v=20261218b'
-    :'/ikram-bim-library/models/road-furniture/'+encodeURIComponent(item.modelFile);
+    ?new URL('../../Untitled.glb?v=20261218b',location.href).href
+    :new URL('../../models/road-furniture/'+encodeURIComponent(item.modelFile),location.href).href;
    window.IKRAM_3D_MODELS[(item.familyName||'').toLowerCase()]=url;
   }
   window.dispatchEvent(new Event('ikram-3d-models-ready'));
@@ -533,8 +533,8 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
  let active='',page=1,term='';const pageSize=12;
  const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
- function categoryUrl(name){return '/ikram-bim-library/library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
- function showLanding(){location.href='/ikram-bim-library/#library';}
+ function categoryUrl(name){return new URL('../../library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/',location.href).href;}
+ function showLanding(){location.href=new URL('../../#library',location.href).href;}
  function openCategory(name,update=true){
   if(!data.categories.includes(name))return;
   if(update){location.href=categoryUrl(name);return;}
