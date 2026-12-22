@@ -920,9 +920,10 @@ html,body,main{
   list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{
    const card=document.createElement('article');card.className='family-card';card.dataset.familyName=f.name;
    const thumb=document.createElement('div');thumb.className='family-thumb';
-   if(f.name.toLowerCase()==='keep left_sign.rfa'){
+   const previewFile=modelPathForFamily(f.name);
+   if(previewFile){
     thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
-    preview.setAttribute('src','/ikram-bim-library/Untitled.glb?v=20261218a');preview.setAttribute('alt','3D preview of Keep Left Sign');preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
+    preview.setAttribute('src',previewFile);preview.setAttribute('alt','3D preview of '+f.name);preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
    }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
    const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');
    const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
@@ -994,13 +995,19 @@ html,body,main{
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
  if(!modal)return;
- const known3D={'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218a'};
+ function modelPathForFamily(name){
+  const key=(name||'').replace(/\\.rfa$/i,'').trim().toLowerCase();
+  if(key==='keep left_sign')return '/ikram-bim-library/Untitled.glb?v=20261218a';
+  if(!/^t\\./i.test(key)&&!/^turn /i.test(key))return '';
+  const slug=key.replace(/\\./g,'').replace(/[_\\s]+/g,'-').replace(/-+/g,'-');
+  return '/ikram-bim-library/models/road-furniture/'+slug+'.glb?v=20261222t';
+ }
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
   view.querySelector('model-viewer')?.remove();
   const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
-  const file=known3D[(f.name||'').toLowerCase()];
+  const file=modelPathForFamily(f.name);
   if(file){const mv=document.createElement('model-viewer');mv.setAttribute('src',file);mv.setAttribute('alt','3D preview of '+f.name);mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');view.prepend(mv);}
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
