@@ -269,8 +269,10 @@ public class ExportFamiliesCommand : IExternalCommand
         // Prefer properties conventionally used for the visible diffuse/base colour.
         string[] preferredNames =
         {
-            // Autodesk acrylic/plastic assets commonly store the visible base colour
-            // in opaque_albedo. It must be checked before generic fallback properties.
+            // Revit generic material tint is often the actual visible colour.
+            // Check it before metal_color, which may be a neutral grey base value.
+            "common_Tint_color",
+            // Autodesk acrylic/plastic assets commonly store visible base colour here.
             "opaque_albedo", "generic_diffuse", "plastic_color", "metal_color",
             "ceramic_color", "concrete_color", "masonry_color", "glazing_color",
             "wood_finish_color", "wall_paint_color", "surface_albedo", "color"
