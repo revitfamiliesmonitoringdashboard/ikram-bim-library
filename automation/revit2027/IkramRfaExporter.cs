@@ -19,14 +19,22 @@ public class ExportFamiliesCommand : IExternalCommand
         using var output = new WinForms.FolderBrowserDialog { Description = "Pilih folder output OBJ" };
         if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
 
-        // Family T batch: search all nested folders, but process only files whose
-        // base filename starts with "T-" (for example T-11a.rfa).
+        // Family T batch: include the naming patterns used in the ROAD FURNITURE
+        // library (T. ..., T-..., and Turn ...), search nested folders, and skip
+        // explicit "- Copy" duplicates without modifying or deleting source files.
         var files = Directory.GetFiles(input.SelectedPath, "*.rfa", SearchOption.AllDirectories)
-            .Where(file => Path.GetFileNameWithoutExtension(file)
-                .StartsWith("T-", StringComparison.OrdinalIgnoreCase))
+            .Where(file =>
+            {
+                string baseName = Path.GetFileNameWithoutExtension(file).Trim();
+                bool isFamilyT = baseName.StartsWith("T.", StringComparison.OrdinalIgnoreCase)
+                    || baseName.StartsWith("T-", StringComparison.OrdinalIgnoreCase)
+                    || baseName.StartsWith("Turn", StringComparison.OrdinalIgnoreCase);
+                bool isCopy = baseName.EndsWith("- Copy", StringComparison.OrdinalIgnoreCase);
+                return isFamilyT && !isCopy;
+            })
             .OrderBy(file => file, StringComparer.OrdinalIgnoreCase)
             .ToArray();
-        if (files.Length == 0) { Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail RFA Family T ditemui. Pastikan nama fail bermula dengan T- (contoh T-11a.rfa). Carian termasuk semua subfolder."); return Result.Cancelled; }
+        if (files.Length == 0) { Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail Family T ditemui. Format yang disokong: T. ..., T-... atau Turn ... . Fail berakhiran '- Copy' akan diabaikan. Carian termasuk semua subfolder."); return Result.Cancelled; }
 
         Directory.CreateDirectory(output.SelectedPath);
         var log = new List<string> { "File,Status,TriangleCount,Message" };
@@ -87,7 +95,7 @@ public class ExportFamiliesCommand : IExternalCommand
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
         File.WriteAllLines(Path.Combine(output.SelectedPath, "material-report.csv"), materialLog, new UTF8Encoding(true));
-        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail Family T.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
+        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail Family T (T., T- dan Turn; salinan - Copy diabaikan).\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
     }
 
