@@ -19,8 +19,14 @@ public class ExportFamiliesCommand : IExternalCommand
         using var output = new WinForms.FolderBrowserDialog { Description = "Pilih folder output OBJ" };
         if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
 
-        var files = Directory.GetFiles(input.SelectedPath, "*.rfa", SearchOption.TopDirectoryOnly);
-        if (files.Length == 0) { Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail .RFA ditemui dalam folder."); return Result.Cancelled; }
+        // Family T batch: search all nested folders, but process only files whose
+        // base filename starts with "T-" (for example T-11a.rfa).
+        var files = Directory.GetFiles(input.SelectedPath, "*.rfa", SearchOption.AllDirectories)
+            .Where(file => Path.GetFileNameWithoutExtension(file)
+                .StartsWith("T-", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(file => file, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        if (files.Length == 0) { Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", "Tiada fail RFA Family T ditemui. Pastikan nama fail bermula dengan T- (contoh T-11a.rfa). Carian termasuk semua subfolder."); return Result.Cancelled; }
 
         Directory.CreateDirectory(output.SelectedPath);
         var log = new List<string> { "File,Status,TriangleCount,Message" };
@@ -32,6 +38,11 @@ public class ExportFamiliesCommand : IExternalCommand
             Document? doc = null;
             bool openedByExporter = false;
             string name = Path.GetFileNameWithoutExtension(file);
+            // Preserve unique output names if separate subfolders contain the same RFA filename.
+            string relativeFolder = Path.GetRelativePath(input.SelectedPath, Path.GetDirectoryName(file) ?? input.SelectedPath);
+            string outputName = string.IsNullOrEmpty(relativeFolder) || relativeFolder == "."
+                ? SafeName(name)
+                : SafeName(relativeFolder.Replace(Path.DirectorySeparatorChar, '-') + "-" + name);
             try
             {
                 // Reuse the active family document when the selected source folder
@@ -59,7 +70,7 @@ public class ExportFamiliesCommand : IExternalCommand
                 // Never modify or save the source RFA document.
                 AppendMaterialDiagnostics(doc, name, materialLog);
 
-                var objPath = Path.Combine(output.SelectedPath, SafeName(name) + ".obj");
+                var objPath = Path.Combine(output.SelectedPath, outputName + ".obj");
                 int triangles = ExportObj(doc, objPath);
                 if (triangles == 0) { noGeometry++; log.Add(Csv(name, "NO_3D_GEOMETRY", 0, "Tiada solid/mesh 3D yang boleh dieksport.")); }
                 else { ok++; log.Add(Csv(name, "EXPORTED", triangles, "")); }
@@ -76,7 +87,7 @@ public class ExportFamiliesCommand : IExternalCommand
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
         File.WriteAllLines(Path.Combine(output.SelectedPath, "material-report.csv"), materialLog, new UTF8Encoding(true));
-        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
+        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail Family T.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
     }
 
