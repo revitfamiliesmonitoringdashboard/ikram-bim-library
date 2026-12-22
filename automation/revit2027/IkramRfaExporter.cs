@@ -14,7 +14,7 @@ public class ExportFamiliesCommand : IExternalCommand
 {
     public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
     {
-        using var input = new WinForms.FolderBrowserDialog { Description = "Pilih folder yang mengandungi 89 fail RFA" };
+        using var input = new WinForms.FolderBrowserDialog { Description = "Pilih folder yang mengandungi fail RFA" };
         if (input.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
         using var output = new WinForms.FolderBrowserDialog { Description = "Pilih folder output OBJ" };
         if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
@@ -24,6 +24,7 @@ public class ExportFamiliesCommand : IExternalCommand
 
         Directory.CreateDirectory(output.SelectedPath);
         var log = new List<string> { "File,Status,TriangleCount,Message" };
+        var materialLog = new List<string> { "File,MaterialId,MaterialName,GraphicsRGB,UseRenderAppearanceForShading,AppearanceAssetId,AssetPropertyPath,AssetPropertyType,AssetRGB" };
         int ok = 0, failed = 0, noGeometry = 0;
 
         foreach (var file in files)
@@ -54,17 +55,9 @@ public class ExportFamiliesCommand : IExternalCommand
                 }
                 if (!doc.IsFamilyDocument) throw new InvalidOperationException("Dokumen bukan family document.");
 
-                // Make Revit Graphics use each material's Appearance render colour.
-                // Original RFA files are backed up before any permanent save.
-                int syncedMaterials = SyncGraphicsToAppearance(doc);
-                if (syncedMaterials > 0)
-                {
-                    string backupFolder = Path.Combine(output.SelectedPath, "rfa-original-backup");
-                    Directory.CreateDirectory(backupFolder);
-                    string backupPath = Path.Combine(backupFolder, Path.GetFileName(file));
-                    if (!File.Exists(backupPath)) File.Copy(file, backupPath, false);
-                    doc.Save();
-                }
+                // Diagnostic-only pass: inspect source material and Appearance Asset colours.
+                // Never modify or save the source RFA document.
+                AppendMaterialDiagnostics(doc, name, materialLog);
 
                 var objPath = Path.Combine(output.SelectedPath, SafeName(name) + ".obj");
                 int triangles = ExportObj(doc, objPath);
@@ -82,33 +75,94 @@ public class ExportFamiliesCommand : IExternalCommand
         }
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
-        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
+        File.WriteAllLines(Path.Combine(output.SelectedPath, "material-report.csv"), materialLog, new UTF8Encoding(true));
+        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
     }
 
-    private static int SyncGraphicsToAppearance(Document doc)
+    private static void AppendMaterialDiagnostics(Document doc, string fileName, List<string> rows)
     {
-        int changed = 0;
         var materials = new FilteredElementCollector(doc)
             .OfClass(typeof(Material))
             .Cast<Material>()
-            .Where(m => m.AppearanceAssetId != ElementId.InvalidElementId)
+            .OrderBy(m => m.Name)
             .ToList();
 
-        using (var transaction = new Transaction(doc, "IKRAM: Match Graphics to Appearance"))
+        foreach (Material material in materials)
         {
-            transaction.Start();
-            foreach (Material material in materials)
+            string graphics = $"{material.Color.Red};{material.Color.Green};{material.Color.Blue}";
+            string assetId = material.AppearanceAssetId == ElementId.InvalidElementId
+                ? "" : material.AppearanceAssetId.Value.ToString(CultureInfo.InvariantCulture);
+
+            if (material.AppearanceAssetId == ElementId.InvalidElementId)
             {
-                if (!material.UseRenderAppearanceForShading)
+                rows.Add(CsvMaterial(fileName, material.Id.Value.ToString(CultureInfo.InvariantCulture),
+                    material.Name, graphics, material.UseRenderAppearanceForShading.ToString(), assetId, "", "", ""));
+                continue;
+            }
+
+            try
+            {
+                var appearance = doc.GetElement(material.AppearanceAssetId) as AppearanceAssetElement;
+                if (appearance == null)
                 {
-                    material.UseRenderAppearanceForShading = true;
-                    changed++;
+                    rows.Add(CsvMaterial(fileName, material.Id.Value.ToString(CultureInfo.InvariantCulture),
+                        material.Name, graphics, material.UseRenderAppearanceForShading.ToString(), assetId, "ASSET_NOT_FOUND", "", ""));
+                    continue;
+                }
+
+                using (var asset = appearance.GetRenderingAsset())
+                {
+                    int before = rows.Count;
+                    AppendAssetProperties(fileName, material, graphics, assetId, asset, "root", rows, 0);
+                    if (rows.Count == before)
+                        rows.Add(CsvMaterial(fileName, material.Id.Value.ToString(CultureInfo.InvariantCulture),
+                            material.Name, graphics, material.UseRenderAppearanceForShading.ToString(), assetId, "NO_COLOR_PROPERTY_FOUND", "", ""));
                 }
             }
-            transaction.Commit();
+            catch (Exception ex)
+            {
+                rows.Add(CsvMaterial(fileName, material.Id.Value.ToString(CultureInfo.InvariantCulture),
+                    material.Name, graphics, material.UseRenderAppearanceForShading.ToString(), assetId,
+                    "ASSET_READ_ERROR: " + ex.Message, "", ""));
+            }
         }
-        return changed;
+    }
+
+    private static void AppendAssetProperties(string fileName, Material material, string graphics, string assetId,
+        Asset asset, string parentPath, List<string> rows, int depth)
+    {
+        if (depth > 8) return;
+        for (int i = 0; i < asset.Size; i++)
+        {
+            AssetProperty property = asset[i];
+            if (property == null) continue;
+            string path = parentPath + "/" + property.Name;
+            if (property is Asset nested)
+            {
+                AppendAssetProperties(fileName, material, graphics, assetId, nested, path, rows, depth + 1);
+            }
+            else if (property is AssetPropertyDoubleArray4d colorProperty)
+            {
+                string rgb = "";
+                try
+                {
+                    var color = colorProperty.GetValueAsColor();
+                    if (color.IsValid) rgb = $"{color.Red};{color.Green};{color.Blue}";
+                }
+                catch { }
+                rows.Add(CsvMaterial(fileName, material.Id.Value.ToString(CultureInfo.InvariantCulture),
+                    material.Name, graphics, material.UseRenderAppearanceForShading.ToString(), assetId,
+                    path, property.GetType().Name, rgb));
+            }
+        }
+    }
+
+    private static string CsvMaterial(string file, string id, string name, string graphics, string useAppearance,
+        string assetId, string propertyPath, string propertyType, string assetRgb)
+    {
+        string[] values = { file, id, name, graphics, useAppearance, assetId, propertyPath, propertyType, assetRgb };
+        return string.Join(",", values.Select(v => "\"" + (v ?? "").Replace("\"", "\"\"").Replace("\r", " ").Replace("\n", " ") + "\""));
     }
 
     private static int ExportObj(Document doc, string objPath)
@@ -215,9 +269,11 @@ public class ExportFamiliesCommand : IExternalCommand
         // Prefer properties conventionally used for the visible diffuse/base colour.
         string[] preferredNames =
         {
-            "generic_diffuse", "plastic_color", "metal_color", "ceramic_color",
-            "concrete_color", "masonry_color", "glazing_color", "wood_finish_color",
-            "wall_paint_color", "color"
+            // Autodesk acrylic/plastic assets commonly store the visible base colour
+            // in opaque_albedo. It must be checked before generic fallback properties.
+            "opaque_albedo", "generic_diffuse", "plastic_color", "metal_color",
+            "ceramic_color", "concrete_color", "masonry_color", "glazing_color",
+            "wood_finish_color", "wall_paint_color", "surface_albedo", "color"
         };
 
         foreach (string name in preferredNames)
