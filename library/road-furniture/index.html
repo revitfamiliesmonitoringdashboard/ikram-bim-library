@@ -435,7 +435,10 @@ body.category-page #familyModalView model-viewer.family-modal-model{
  <div class="category-results">
   <div class="category-results-head">
    <div><button class="category-back" id="categoryBack" type="button">← All categories</button><h2 id="activeCategoryTitle">Category</h2><p id="activeCategoryCount"></p></div>
-   <label class="sort-control">Sort by <select id="sortFamilies" aria-label="Sort families"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
+   <div class="category-tools">
+    <label class="category-search-control"><span aria-hidden="true">⌕</span><input id="categoryFamilySearch" type="search" placeholder="Search families..." aria-label="Search families in this view"></label>
+    <label class="sort-control">Sort by <select id="sortFamilies" aria-label="Sort families"><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
+   </div>
   </div>
   <div class="catalogue-grid" id="familyGrid" aria-live="polite"></div>
   <nav class="pagination" id="familyPagination" aria-label="Catalogue pages"></nav>
@@ -528,6 +531,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
 (function(){
  const data=window.IKRAM_CATALOGUE||{categories:[],families:[]};
  const search=document.getElementById('familySearch'),sort=document.getElementById('sortFamilies'),grid=document.getElementById('familyGrid'),cats=document.getElementById('categoryGrid'),count=document.getElementById('familyCount'),status=document.getElementById('catalogueStatus'),pagination=document.getElementById('familyPagination'),heroTotal=document.getElementById('heroFamilyTotal');
+ const categorySearch=document.getElementById('categoryFamilySearch');
  const detail=document.getElementById('categoryDetail'),sidebar=document.getElementById('categorySidebarList'),title=document.getElementById('activeCategoryTitle'),categoryCount=document.getElementById('activeCategoryCount'),back=document.getElementById('categoryBack');
  if(!grid||!detail||!cats)return;
  let active='',page=1,term='';const pageSize=12;
@@ -627,7 +631,8 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
   document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
  });
  document.querySelectorAll('.popular-row button').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.category)));
- search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();page=1;if(active)renderFamilies();});
+ search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();if(categorySearch)categorySearch.value=search.value;page=1;if(active)renderFamilies();});
+ if(categorySearch)categorySearch.addEventListener('input',()=>{term=categorySearch.value.trim().toLowerCase();if(search)search.value=categorySearch.value;page=1;renderFamilies();});
  sort.addEventListener('change',()=>{page=1;renderFamilies();});
  back.addEventListener('click',()=>showLanding());
  window.addEventListener('ikram-3d-models-ready',()=>{if(active)renderFamilies();});
