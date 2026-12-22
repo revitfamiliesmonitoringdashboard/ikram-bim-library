@@ -269,9 +269,11 @@ public class ExportFamiliesCommand : IExternalCommand
         // Prefer properties conventionally used for the visible diffuse/base colour.
         string[] preferredNames =
         {
-            "generic_diffuse", "plastic_color", "metal_color", "ceramic_color",
-            "concrete_color", "masonry_color", "glazing_color", "wood_finish_color",
-            "wall_paint_color", "color"
+            // Autodesk acrylic/plastic assets commonly store the visible base colour
+            // in opaque_albedo. It must be checked before generic fallback properties.
+            "opaque_albedo", "generic_diffuse", "plastic_color", "metal_color",
+            "ceramic_color", "concrete_color", "masonry_color", "glazing_color",
+            "wood_finish_color", "wall_paint_color", "surface_albedo", "color"
         };
 
         foreach (string name in preferredNames)
