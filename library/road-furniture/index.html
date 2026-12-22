@@ -563,9 +563,17 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
   });
   const all=document.createElement('a');
   all.className='sidebar-all-categories';
-  all.href='../../#library';
-  all.textContent='← All Categories';
-  all.setAttribute('aria-label','View all categories');
+  all.href='#all-families';
+  all.textContent='View All Families';
+  all.setAttribute('aria-label','View all Revit Families from every category');
+  all.addEventListener('click',e=>{
+   e.preventDefault();
+   active='__ALL__';page=1;term='';
+   if(search)search.value='';
+   title.textContent='ALL FAMILIES';
+   renderSidebar();renderFamilies();
+   document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+  });
   sidebar.appendChild(all);
  }
  function renderPagination(totalPages){
@@ -583,14 +591,14 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
   add('›',Math.min(totalPages,page+1),page===totalPages);
  }
  function renderFamilies(){
-  let list=data.families.filter(f=>f.category===active&&f.name.toLowerCase().includes(term));
+  let list=data.families.filter(f=>(active==='__ALL__'||f.category===active)&&f.name.toLowerCase().includes(term));
   list.sort((a,b)=>sort.value==='za'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
   const totalPages=Math.max(1,Math.ceil(list.length/pageSize));if(page>totalPages)page=totalPages;
   grid.innerHTML='';count.textContent=list.length;
   categoryCount.textContent=list.length+' Revit Families available';
   if(!list.length){
    const empty=document.createElement('div');empty.className='empty-results';
-   empty.textContent=term?'No Revit Families match your search in this category.':'No Revit Families have been published in this category yet.';
+   empty.textContent=term?'No Revit Families match your search.':'No Revit Families have been published yet.';
    grid.appendChild(empty);
   }
   list.slice((page-1)*pageSize,page*pageSize).forEach(f=>{
@@ -610,7 +618,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
   });
   renderPagination(totalPages);
   const first=list.length?((page-1)*pageSize)+1:0,last=Math.min(page*pageSize,list.length);
-  status.textContent=list.length?'Showing '+first+'–'+last+' of '+list.length+' Revit Families in '+active+'.':'No matching Revit Families.';
+  status.textContent=list.length?'Showing '+first+'–'+last+' of '+list.length+(active==='__ALL__'?' Revit Families across all categories.':' Revit Families in '+active+'.'):'No matching Revit Families.';
  }
  document.getElementById('heroSearchForm').addEventListener('submit',e=>{
   e.preventDefault();term=search.value.trim().toLowerCase();
