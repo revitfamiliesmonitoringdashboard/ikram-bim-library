@@ -561,6 +561,12 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
    const badge=document.createElement('small');badge.textContent=amount(name);
    b.append(label,badge);b.addEventListener('click',()=>openCategory(name));sidebar.appendChild(b);
   });
+  const all=document.createElement('a');
+  all.className='sidebar-all-categories';
+  all.href='../../#library';
+  all.textContent='← All Categories';
+  all.setAttribute('aria-label','View all categories');
+  sidebar.appendChild(all);
  }
  function renderPagination(totalPages){
   pagination.innerHTML='';if(totalPages<=1)return;
@@ -820,4 +826,9 @@ body.category-page #familyGrid .family-card .family-thumb:after{display:none!imp
 body.category-page #familyGrid .family-card .family-thumb model-viewer{
  background:transparent!important;--poster-color:transparent!important;
 }
-</style></body></html></html>
+</style>
+<style id="ikram-sidebar-all-categories">
+.sidebar-all-categories{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:11px 12px;border:1px solid #cbdce8;border-radius:9px;background:#f4f8fb;color:#1767a0;font-size:12px;font-weight:750;text-align:center;transition:background .18s,border-color .18s,transform .18s;}
+.sidebar-all-categories:hover{background:#e8f2f8;border-color:#9dbed2;transform:translateY(-1px);}
+</style>
+</body></html></html>
