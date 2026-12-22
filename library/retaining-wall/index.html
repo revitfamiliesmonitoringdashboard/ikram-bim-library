@@ -107,7 +107,8 @@ footer .foot-brand span{color:#c4d1dd}
 .family-download{border:0;border-radius:8px;background:#1767a3;color:#fff;padding:11px 18px;font-size:12px;font-weight:800;cursor:not-allowed;opacity:.65}
 body.modal-open{overflow:hidden}
 @media(max-width:760px){.family-modal{padding:8px}.family-dialog{max-height:96vh}.family-dialog-body{grid-template-columns:1fr;overflow:auto}.family-modal-view{min-height:330px;border-right:0;border-bottom:1px solid #dce5ed}.family-modal-view model-viewer{min-height:330px}.family-properties{max-height:none}.family-dialog-foot{align-items:flex-start;flex-direction:column}.family-download{width:100%}}
-\n
+
+
 /* IKRAM account access modal */
 .auth-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,25,43,.72);backdrop-filter:blur(9px)}
 .auth-modal.open{display:flex}
@@ -350,7 +351,8 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 }
 
 </style>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n<style id="ikram-final-category-navigation">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style id="ikram-final-category-navigation">
 body.category-page header .links{display:flex!important;visibility:visible!important;align-items:center!important;gap:30px!important;}
 body.category-page header .links a[href="../../#home"],
 body.category-page header .links a[href="../../#about"]{display:inline-flex!important;visibility:visible!important;}
@@ -462,7 +464,7 @@ body.category-page .library-feature-row{display:none!important;}
  const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
  function categoryUrl(name){return '/ikram-bim-library/library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
- function showLanding(){location.href='/ikram-bim-library/#library';}
+ function showLanding(){location.href=new URL('../../#library',location.href).href;}
  function openCategory(name,update=true){
   if(!data.categories.includes(name))return;
   if(update){location.href=categoryUrl(name);return;}
