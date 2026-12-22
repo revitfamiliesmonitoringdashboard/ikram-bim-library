@@ -14,7 +14,7 @@ public class ExportFamiliesCommand : IExternalCommand
 {
     public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
     {
-        using var input = new WinForms.FolderBrowserDialog { Description = "Pilih folder yang mengandungi 89 fail RFA" };
+        using var input = new WinForms.FolderBrowserDialog { Description = "Pilih folder yang mengandungi fail RFA" };
         if (input.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
         using var output = new WinForms.FolderBrowserDialog { Description = "Pilih folder output OBJ" };
         if (output.ShowDialog() != WinForms.DialogResult.OK) return Result.Cancelled;
@@ -76,7 +76,7 @@ public class ExportFamiliesCommand : IExternalCommand
 
         File.WriteAllLines(Path.Combine(output.SelectedPath, "export-report.csv"), log, new UTF8Encoding(true));
         File.WriteAllLines(Path.Combine(output.SelectedPath, "material-report.csv"), materialLog, new UTF8Encoding(true));
-        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ dan export-report.csv disimpan di:\n{output.SelectedPath}");
+        Autodesk.Revit.UI.TaskDialog.Show("IKRAM RFA Exporter", $"Selesai memproses {files.Length} fail.\nBerjaya: {ok}\nTiada geometri 3D: {noGeometry}\nGagal: {failed}\n\nOBJ, export-report.csv dan material-report.csv disimpan di:\n{output.SelectedPath}");
         return Result.Succeeded;
     }
 
