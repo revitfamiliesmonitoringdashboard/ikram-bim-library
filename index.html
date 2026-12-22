@@ -716,8 +716,35 @@ html,body,main{
 }
 </style>
 
+
+<style id="ikram-brand-intro">
+#ikramIntro{
+ position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;
+ background:#fff;opacity:1;visibility:visible;
+ animation:ikramIntroExit .85s cubic-bezier(.22,.75,.25,1) 1.55s forwards;
+}
+#ikramIntro .intro-logo{
+ display:block;width:min(310px,62vw);height:auto;max-height:110px;object-fit:contain;
+ opacity:0;transform:translateY(10px) scale(.94);
+ animation:ikramLogoArrive .8s cubic-bezier(.2,.75,.25,1) .12s forwards;
+}
+@keyframes ikramLogoArrive{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ikramIntroExit{
+ 0%{opacity:1;visibility:visible;transform:translateY(0)}
+ 70%{opacity:0;visibility:visible;transform:translateY(-10px)}
+ 100%{opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #ikramIntro{animation-duration:.01ms;animation-delay:0ms}
+ #ikramIntro .intro-logo{animation-duration:.01ms;animation-delay:0ms}
+}
+</style>
 </head>
 <body>
+<div id="ikramIntro" aria-label="IKRAM BIM Library loading" role="status">
+ <img class="intro-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD.">
+</div>
+
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
 <main>
 <section class="hero hero-library" id="home"><div class="wrap hero-library-grid"><div class="hero-copy"><div class="eyebrow">IKRAM WORKS · BIM RESOURCE PLATFORM</div><h1>Revit Families &amp;<br><span>BIM Objects Library.</span></h1><p class="lead">Discover engineering-ready Revit Families, organised by category. Search by name and explore the resources available in IKRAM BIM LIBRARY.</p><form class="hero-search" id="heroSearchForm"><span class="search-symbol">⌕</span><input id="familySearch" type="search" placeholder="Search Revit Families..." aria-label="Search Revit Families"><button type="submit">Search&nbsp;⌕</button></form><div class="popular-row"><span>Explore</span><button type="button" data-category="ROAD FURNITURE">Road Furniture</button><button type="button" data-category="DRAINAGE">Drainage</button><button type="button" data-category="FOUNDATION">Foundation</button></div><div class="hero-stats"><div><strong id="heroFamilyTotal">89</strong><span>Families available</span></div><div><strong>8</strong><span>Categories</span></div><div><strong>RFA</strong><span>Revit format</span></div></div></div><div class="hero-gallery" aria-label="Engineering and BIM family visual showcase"><div class="gallery-glow"></div><div class="gallery-card gallery-a"><div class="mini-road-sign"><i></i><b>STOP</b></div><span>ROAD SIGNAGE</span></div><div class="gallery-card gallery-b"><div class="mini-guardrail"><i></i><i></i><i></i><i></i></div><span>ROAD FURNITURE</span></div><div class="gallery-card gallery-c"><div class="mini-drain"><i></i><i></i><i></i></div><span>DRAINAGE SYSTEM</span></div><div class="gallery-card gallery-d"><div class="mini-slope"><i></i><i></i><i></i></div><span>SLOPE PROTECTION</span></div><div class="gallery-card gallery-e"><div class="mini-instrument"><i></i><b></b></div><span>INSTRUMENTATION</span></div><div class="gallery-card gallery-f"><div class="mini-foundation"><i></i><i></i><i></i></div><span>FOUNDATION</span></div><div class="gallery-orbit"></div><div class="gallery-label"><span></span> ENGINEERING BIM LIBRARY</div></div></div></section>
