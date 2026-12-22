@@ -107,7 +107,8 @@ footer .foot-brand span{color:#c4d1dd}
 .family-download{border:0;border-radius:8px;background:#1767a3;color:#fff;padding:11px 18px;font-size:12px;font-weight:800;cursor:not-allowed;opacity:.65}
 body.modal-open{overflow:hidden}
 @media(max-width:760px){.family-modal{padding:8px}.family-dialog{max-height:96vh}.family-dialog-body{grid-template-columns:1fr;overflow:auto}.family-modal-view{min-height:330px;border-right:0;border-bottom:1px solid #dce5ed}.family-modal-view model-viewer{min-height:330px}.family-properties{max-height:none}.family-dialog-foot{align-items:flex-start;flex-direction:column}.family-download{width:100%}}
-\n
+
+
 /* IKRAM account access modal */
 .auth-modal{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(8,25,43,.72);backdrop-filter:blur(9px)}
 .auth-modal.open{display:flex}
@@ -350,7 +351,8 @@ html.auth-modal-active,body.auth-modal-active{overflow:hidden!important}
 }
 
 </style>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n<style id="ikram-final-library-navigation-and-cards">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style id="ikram-final-library-navigation-and-cards">
 #library{background:#fff!important;background-image:none!important;}
 #library:before{display:none!important;content:none!important;background:none!important;}
 #library .library-feature-row{display:none!important;}
@@ -856,8 +858,8 @@ html,body,main{
  let active='',page=1,term='';const pageSize=12;
  const amount=name=>data.families.filter(f=>f.category===name).length;
  if(heroTotal)heroTotal.textContent=data.families.length;
- function categoryUrl(name){return '/ikram-bim-library/library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
- function showLanding(){location.href='/ikram-bim-library/#library';}
+ function categoryUrl(name){return 'library/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';}
+ function showLanding(){location.href='./#library';}
  function openCategory(name,update=true){
   if(!data.categories.includes(name))return;
   if(update){location.href=categoryUrl(name);return;}
@@ -997,10 +999,10 @@ html,body,main{
  if(!modal)return;
  function modelPathForFamily(name){
   const key=(name||'').replace(/\\.rfa$/i,'').trim().toLowerCase();
-  if(key==='keep left_sign')return '/ikram-bim-library/Untitled.glb?v=20261218a';
+  if(key==='keep left_sign')return 'Untitled.glb?v=20261218a';
   if(!/^t\\./i.test(key)&&!/^turn /i.test(key))return '';
   const slug=key.replace(/\\./g,'').replace(/[_\\s]+/g,'-').replace(/-+/g,'-');
-  return '/ikram-bim-library/models/road-furniture/'+slug+'.glb?v=20261222t';
+  return 'models/road-furniture/'+slug+'.glb?v=20261222t';
  }
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
