@@ -1,46 +1,63 @@
-# IKRAM RFA → GLB Automation (Revit 2027)
+# IKRAM RFA → OBJ → GLB Automation (Revit 2027)
 
-This is a local Windows workflow. Revit must be installed and activated on the workstation that runs the export. The website/GitHub environment cannot open proprietary RFA files itself.
+## Current diagnostic build
 
-## Workflow
+The branch `fix/revit-material-color-diagnostics` adds a read-only material diagnostic pass to the Revit exporter.
 
-1. Put the 89 source `.rfa` files in one local folder.
-2. Install the .NET 8 SDK and Blender 4.x.
-3. Close Revit. Run PowerShell:
+**Important safety change:** the exporter no longer changes `UseRenderAppearanceForShading`, starts a material-edit transaction, or saves source RFA documents. It reads material and Appearance Asset data and writes reports to the selected output folder.
+
+The diagnostic output includes:
+- `export-report.csv`: per-family geometry export status and triangle count.
+- `material-report.csv`: Revit material Graphics RGB, `UseRenderAppearanceForShading`, Appearance Asset ID, nested Asset property paths/types, and readable RGB values.
+
+The OBJ/MTL export still uses the current colour-selection method. The reports are intended to show whether the Appearance Asset contains the expected colour and whether the Graphics colour differs. Do not publish the resulting GLB files yet.
+
+## Local requirements
+
+- Autodesk Revit 2027 installed and activated.
+- .NET 10 SDK, matching the project target `net10.0-windows`.
+- Blender 5.3.1 (the tested workstation path may differ).
+- Git for Windows.
+
+## First test — one family only
+
+1. Keep the original RFA library unchanged. Make a separate test folder containing only `Go Straight_Sign.rfa`.
+2. Check out branch `fix/revit-material-color-diagnostics` and pull the latest branch.
+3. Close Revit before building/installing the add-in.
+4. In PowerShell:
    ```powershell
+   git switch fix/revit-material-color-diagnostics
+   git pull origin fix/revit-material-color-diagnostics
    cd automation\revit2027
    .\Build-Exporter.ps1
    .\Install-Exporter.ps1
    ```
-4. Restart Revit 2027. Find **IKRAM RFA to OBJ Batch Exporter** under Add-Ins > External Tools.
-5. Select the input RFA folder and an output folder for OBJ files.
-6. After Revit finishes, run Blender in PowerShell:
-   ```powershell
-   blender --background --python automation\blender\obj_to_glb.py -- --input "C:\IKRAM\OBJ" --output "C:\IKRAM\GLB"
-   ```
-7. Review `export-report.csv` and `conversion-report.csv` before publishing any GLB.
+5. Restart Revit 2027. Open **Add-Ins → External Tools → IKRAM RFA to OBJ Batch Exporter**.
+6. Select the one-family test folder as input and a new, empty test-output folder as output.
+7. When the exporter finishes, check that the output contains `export-report.csv`, `material-report.csv`, and the OBJ/MTL files.
+8. Confirm the original `Go Straight_Sign.rfa` has not been modified. Do not run the Blender conversion or publish to GitHub yet.
 
-## Important validation
+## What to send back for diagnosis
 
-- The exporter processes each RFA independently; one failed family does not stop the batch.
-- `NO_3D_GEOMETRY` means Revit did not expose exportable solid-face geometry for that family. It may be a 2D/detail/annotation family or require a different placement/view workflow.
-- Inspect sample GLBs for scale, orientation, materials and missing nested geometry before running the entire library.
-- This first version exports geometric face meshes and basic material colours. It does not guarantee exact Revit appearance, family parameters, connectors, or symbolic/annotation content.
-- Do not upload the source RFA files to the public website. Publish only approved GLB previews and retain the RFA files in the authorised company storage.
+Upload these files from the test-output folder:
+- `material-report.csv`
+- `export-report.csv`
+- the generated `.mtl` file
+- optionally the generated `.obj` file if the geometry needs checking
 
-## Revit 2027 notes
+We will compare the blue face, white arrow, and grey pole against the Appearance Asset and Graphics RGB values before changing the colour extraction logic.
 
-The add-in targets .NET 8 on Windows and references `RevitAPI.dll` and `RevitAPIUI.dll` from the local Revit 2027 installation. The exporter uses Revit's geometry API to triangulate solid faces into OBJ. Blender converts OBJ to binary glTF (.glb).
+## Full-library workflow — not yet approved
 
-## Current limitation
+The supplied ZIP contains 97 RFA files, representing 89 family-name groups when numbered version copies are grouped. Do not batch all files until the single-family diagnostic confirms the material mapping and colour values.
 
-The original 89-file ZIP was not found in the files currently available to this conversation. Attach the ZIP again when ready; this repository contains the automation starter, not the RFA source files or generated 89 GLBs.
-
+After the diagnostic is validated, the intended workflow is:
+1. Export the approved family set from Revit.
+2. Inspect MTL values for distinct materials and expected colours.
+3. Convert a small sample to GLB in Blender and inspect it visually.
+4. Verify manifest filename mapping.
+5. Publish only approved GLBs, preferably through a review branch/PR.
 
 ## Website integration
 
-The Road Furniture detail page reads `/models/road-furniture/manifest.json`. Once a family entry is marked `available`, the page automatically uses its GLB in both the catalogue card and family details modal. GLB filenames must use the lowercase hyphenated names generated by the Revit exporter and listed in the manifest. The existing Keep Left preview remains mapped to the root `Untitled.glb` until its replacement is approved.
-
-## Publishing generated models
-
-Use the supplied `scripts/Publish-To-GitHub.ps1` from the automation kit after conversion. It clones the public repository if needed, copies GLBs into `models/road-furniture`, updates the manifest statuses, and pushes to `main`. Git for Windows and a signed-in Git Credential Manager session are required. GitHub Pages then deploys the new previews.
+The Road Furniture page reads `/models/road-furniture/manifest.json`. The existing publishing script pushes directly to `main`; **do not use it during this diagnostic stage**. Source RFA files must not be uploaded to the public website.
