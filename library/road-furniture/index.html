@@ -804,6 +804,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
  </section>
 </div>
 
+<script src="../../family-properties-data.js"></script>
 <script>
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
@@ -830,10 +831,22 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
   }
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
-  props.append(group('Identity Data',[['Family Name',f.name||'Not specified'],['Category',f.category||'Not specified'],['File Format',f.format||'Not specified']]));
-  props.append(group('Dimensions',[['Width','Not extracted'],['Height','Not extracted'],['Depth','Not extracted']]));
-  props.append(group('Materials & Technical Data',[['Material','Not extracted'],['Manufacturer','Not specified'],['Description','Not specified']]));
-  props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file||'Not available'],['Revit Version','Not specified']]));
+  const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
+  const cleanName=s=>(s||'').toLowerCase().replace(/\\.rfa$/i,'').replace(/[_\\s-]+/g,'').trim();
+  const extracted=propertyData.find(x=>cleanName(x.sourceFile)===cleanName(f.name))
+    ||propertyData.find(x=>cleanName(x.name)===cleanName(f.name));
+  props.append(group('Identity Data',[['Family Name',f.name||'Not specified'],['Category',f.category||'Not specified'],['File Format',f.format||'RFA']]));
+  if(extracted?.types?.length){
+    extracted.types.forEach((type,index)=>{
+      const rows=(type.parameters||[]).filter(p=>p.name).map(p=>[p.name,(p.value!==undefined&&p.value!==null&&String(p.value).trim()!=='')?String(p.value):'Not set']);
+      if(rows.length) props.append(group('Revit Type Properties · '+(type.name||('Type '+(index+1))),rows));
+    });
+  }else{
+    const note=document.createElement('p');note.className='property-empty-note';
+    note.textContent=extracted?'Family parameter definitions are available, but no saved Family Type values were extracted yet.':'Detailed Revit properties have not been extracted for this family yet.';
+    props.append(note);
+  }
+  props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file?'Available':'Not available']]));
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
  }
  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
