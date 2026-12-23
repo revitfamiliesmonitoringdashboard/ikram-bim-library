@@ -838,7 +838,59 @@ header .auth-trigger:hover{
  header .links a,header .auth-trigger{transition:none!important;transform:none!important;}
 }
 </style>
-</head>
+<style id="ikram-home-glass-surfaces">
+/* Premium glass surfaces for the homepage hero, category tiles and search. */
+.hero-library-grid{
+ background:linear-gradient(135deg,rgba(16,36,59,.94),rgba(19,48,76,.88))!important;
+ border:1px solid rgba(255,255,255,.20)!important;
+ box-shadow:0 26px 65px rgba(10,31,52,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.hero-library-grid:after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(125deg,rgba(255,255,255,.10),transparent 34%,transparent 70%,rgba(115,176,214,.08));
+}
+.hero-gallery{z-index:2;}
+.hero-gallery .gallery-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(218,233,244,.72))!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(165%)!important;backdrop-filter:blur(18px) saturate(165%)!important;
+ box-shadow:0 14px 30px rgba(2,16,31,.22),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(123,164,192,.16)!important;
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease,background .32s ease!important;
+}
+.hero-gallery .gallery-card:hover{
+ transform:translateY(-5px) scale(1.018)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(225,240,249,.86))!important;
+ border-color:rgba(255,255,255,1)!important;
+ box-shadow:0 22px 42px rgba(1,15,30,.28),inset 0 1px 0 #fff!important;
+}
+.hero-search{
+ background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(230,242,250,.82))!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(165%)!important;backdrop-filter:blur(20px) saturate(165%)!important;
+ box-shadow:0 14px 34px rgba(0,8,20,.22),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(125,165,192,.16)!important;
+}
+.hero-search:focus-within{
+ border-color:rgba(174,216,242,.98)!important;
+ box-shadow:0 0 0 4px rgba(142,198,230,.16),0 16px 38px rgba(0,8,20,.25),inset 0 1px 0 #fff!important;
+}
+.category-chip{
+ background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(226,238,246,.66))!important;
+ border:1px solid rgba(255,255,255,.86)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(155%)!important;backdrop-filter:blur(14px) saturate(155%)!important;
+ box-shadow:0 9px 24px rgba(20,48,75,.07),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ transition:transform .26s ease,box-shadow .26s ease,background .26s ease,border-color .26s ease!important;
+}
+.category-chip:hover,.category-chip.active{
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(222,238,248,.84))!important;
+ border-color:rgba(255,255,255,.98)!important;
+ box-shadow:0 14px 30px rgba(20,48,75,.12),inset 0 1px 0 #fff!important;
+ transform:translateY(-3px)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ .hero-library-grid,.hero-gallery .gallery-card,.hero-search,.category-chip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+}
+</style></head>
 <body>
 <script id="ikram-clean-stray-newline">
 (function(){
