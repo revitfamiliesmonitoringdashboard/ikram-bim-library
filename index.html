@@ -1338,9 +1338,9 @@ header .auth-trigger:hover{
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
   const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
-  const normalizedName=(f.name||'').toLowerCase().replace(/\\.rfa$/i,'').trim();
+  const normalizedName=(f.name||'').toLowerCase().replace(/\.rfa$/i,'').trim();
   const extracted=propertyData.find(x=>(x.sourceFile||'').toLowerCase()===(f.name||'').toLowerCase())
-    ||propertyData.find(x=>(x.name||'').toLowerCase().replace(/\\.rfa$/i,'').trim()===normalizedName);
+    ||propertyData.find(x=>(x.name||'').toLowerCase().replace(/\.rfa$/i,'').trim()===normalizedName);
   props.append(group('Identity Data',[
     ['Family Name',f.name||'Not specified'],
     ['Category',f.category||'Not specified'],
