@@ -721,39 +721,42 @@ html,body,main{
 #ikramIntro{
  position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
  flex-direction:column;gap:12px;background:#fff;opacity:1;visibility:visible;
- animation:ikramIntroExit .65s cubic-bezier(.4,0,.2,1) 4.65s forwards;
+ animation:ikramIntroExit .65s cubic-bezier(.4,0,.2,1) 4.45s forwards;
 }
 #ikramIntro .intro-letters{
- display:flex;align-items:baseline;justify-content:center;gap:clamp(2px,.45vw,6px);
- white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:clamp(24px,5.1vw,48px);
- font-weight:900;font-style:italic;letter-spacing:-2px;line-height:1.05;
+ display:flex;align-items:baseline;justify-content:center;gap:clamp(2px,.38vw,5px);
+ white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:clamp(22px,4.2vw,42px);
+ font-weight:900;font-style:italic;letter-spacing:-1.8px;line-height:1.05;
 }
 #ikramIntro .intro-letters span{
  display:inline-block;opacity:0;transform:translateY(13px) scale(.88);
- animation:ikramLetterReveal .22s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards;
+ animation:ikramLetterReveal .22s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards,
+           ikramLettersFade .32s ease 2.82s forwards;
 }
 #ikramIntro .intro-letters .blue{color:#0870b5}
 #ikramIntro .intro-letters .grey{color:#858585}
-#ikramIntro .intro-letters .space{width:.22em}
+#ikramIntro .intro-letters .space{width:.22em;animation:none}
 #ikramIntro .intro-subline{
  display:flex;align-items:center;justify-content:center;gap:clamp(3px,.55vw,7px);
- color:#858585;font:900 clamp(11px,1.65vw,17px)/1 Arial,Helvetica,sans-serif;
+ color:#858585;font:900 clamp(10px,1.45vw,15px)/1 Arial,Helvetica,sans-serif;
  letter-spacing:2px;
 }
 #ikramIntro .intro-subline span{
  display:inline-block;opacity:0;transform:translateY(8px);
- animation:ikramLetterReveal .2s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards;
+ animation:ikramLetterReveal .2s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards,
+           ikramLettersFade .32s ease 2.82s forwards;
 }
-#ikramIntro .intro-subline .space{width:.5em}
+#ikramIntro .intro-subline .space{width:.5em;animation:none}
 #ikramIntro .intro-logo{
- position:absolute;left:50%;top:50%;width:min(310px,62vw);height:auto;max-height:110px;
- object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.92);
- animation:ikramLogoForm .8s cubic-bezier(.2,.75,.25,1) 3.25s forwards;
+ position:absolute;left:50%;top:50%;width:min(500px,78vw);height:auto;max-height:150px;
+ object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.96);
+ animation:ikramLogoForm .72s cubic-bezier(.2,.75,.25,1) 3.02s forwards;
 }
 @keyframes ikramLetterReveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ikramLettersFade{to{opacity:0;transform:translateY(-5px) scale(.985)}}
 @keyframes ikramLogoForm{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.92)}
- 70%{opacity:1;transform:translate(-50%,-50%) scale(1.035)}
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+ 72%{opacity:1;transform:translate(-50%,-50%) scale(1.025)}
  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
 @keyframes ikramIntroExit{
@@ -762,8 +765,8 @@ html,body,main{
 }
 @media(prefers-reduced-motion:reduce){
  #ikramIntro{animation-duration:.01ms;animation-delay:0ms}
- #ikramIntro .intro-letters span,#ikramIntro .intro-subline span{animation-duration:.01ms;opacity:1;transform:none}
- #ikramIntro .intro-logo{animation-duration:.01ms;animation-delay:0ms;opacity:1;transform:translate(-50%,-50%)}
+ #ikramIntro .intro-letters span,#ikramIntro .intro-subline span{animation:none;opacity:1;transform:none}
+ #ikramIntro .intro-logo{animation:none;opacity:1;transform:translate(-50%,-50%)}
 }
 </style>
 </head>
