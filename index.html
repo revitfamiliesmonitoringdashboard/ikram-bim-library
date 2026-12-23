@@ -1041,7 +1041,43 @@ html,body,main{
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
  if(!modal)return;
- const known3D={'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218a'};
+ const known3D={
+  'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218a',
+  't. 11a.rfa':'/ikram-bim-library/models/road-furniture/t-11a.glb?v=20261223',
+  't. 11b.rfa':'/ikram-bim-library/models/road-furniture/t-11b.glb?v=20261223',
+  't. 11c.rfa':'/ikram-bim-library/models/road-furniture/t-11c.glb?v=20261223',
+  't. 11d.rfa':'/ikram-bim-library/models/road-furniture/t-11d.glb?v=20261223',
+  't. 11e.rfa':'/ikram-bim-library/models/road-furniture/t-11e.glb?v=20261223',
+  't. 11f.rfa':'/ikram-bim-library/models/road-furniture/t-11f.glb?v=20261223',
+  't. 11g.rfa':'/ikram-bim-library/models/road-furniture/t-11g.glb?v=20261223',
+  't. 11h.rfa':'/ikram-bim-library/models/road-furniture/t-11h.glb?v=20261223',
+  't. 11i.rfa':'/ikram-bim-library/models/road-furniture/t-11i.glb?v=20261223',
+  't. 11j.rfa':'/ikram-bim-library/models/road-furniture/t-11j.glb?v=20261223',
+  't. 11k.rfa':'/ikram-bim-library/models/road-furniture/t-11k.glb?v=20261223',
+  't. 11m.rfa':'/ikram-bim-library/models/road-furniture/t-11m.glb?v=20261223',
+  't. 12.rfa':'/ikram-bim-library/models/road-furniture/t-12.glb?v=20261223',
+  't. 13a.rfa':'/ikram-bim-library/models/road-furniture/t-13a.glb?v=20261223',
+  't. 13b.rfa':'/ikram-bim-library/models/road-furniture/t-13b.glb?v=20261223',
+  't. 14.rfa':'/ikram-bim-library/models/road-furniture/t-14.glb?v=20261223',
+  't. 1a.rfa':'/ikram-bim-library/models/road-furniture/t-1a.glb?v=20261223',
+  't. 1b.rfa':'/ikram-bim-library/models/road-furniture/t-1b.glb?v=20261223',
+  't. 2.rfa':'/ikram-bim-library/models/road-furniture/t-2.glb?v=20261223',
+  't. 21a.rfa':'/ikram-bim-library/models/road-furniture/t-21a.glb?v=20261223',
+  't. 21b.rfa':'/ikram-bim-library/models/road-furniture/t-21b.glb?v=20261223',
+  't. 21c.rfa':'/ikram-bim-library/models/road-furniture/t-21c.glb?v=20261223',
+  't. 21d.rfa':'/ikram-bim-library/models/road-furniture/t-21d.glb?v=20261223',
+  't. 21e.rfa':'/ikram-bim-library/models/road-furniture/t-21e.glb?v=20261223',
+  't. 3.rfa':'/ikram-bim-library/models/road-furniture/t-3.glb?v=20261223',
+  't. 5a.rfa':'/ikram-bim-library/models/road-furniture/t-5a.glb?v=20261223',
+  't. 5b.rfa':'/ikram-bim-library/models/road-furniture/t-5b.glb?v=20261223',
+  't. 5c.rfa':'/ikram-bim-library/models/road-furniture/t-5c.glb?v=20261223',
+  'turn left ahead_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-left-ahead-sign.glb?v=20261223',
+  'turn left or go staraight_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-left-or-go-staraight-sign.glb?v=20261223',
+  'turn left_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-left-sign.glb?v=20261223',
+  'turn right ahead_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-right-ahead-sign.glb?v=20261223',
+  'turn right or go staraight_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-right-or-go-staraight-sign.glb?v=20261223',
+  'turn right_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-right-sign.glb?v=20261223'
+ };
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
