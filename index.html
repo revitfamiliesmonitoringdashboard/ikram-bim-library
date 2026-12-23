@@ -720,8 +720,8 @@ html,body,main{
 <style id="ikram-brand-intro">
 #ikramIntro{
  position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:12px;background:#fff;opacity:1;visibility:visible;
- animation:ikramIntroExit .65s cubic-bezier(.4,0,.2,1) 4.45s forwards;
+ flex-direction:column;gap:16px;background:#fff;opacity:1;visibility:visible;
+ animation:ikramIntroExit .9s cubic-bezier(.22,.61,.36,1) 6.65s forwards;
 }
 #ikramIntro .intro-letters{
  display:flex;align-items:baseline;justify-content:center;gap:clamp(2px,.38vw,5px);
@@ -729,9 +729,10 @@ html,body,main{
  font-weight:900;font-style:italic;letter-spacing:-1.8px;line-height:1.05;
 }
 #ikramIntro .intro-letters span{
- display:inline-block;opacity:0;transform:translateY(13px) scale(.88);
- animation:ikramLetterReveal .22s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards,
-           ikramLettersFade .32s ease 2.82s forwards;
+ display:inline-block;opacity:0;transform:translate3d(0,16px,0) scale(.94);
+ animation:ikramLetterReveal .48s cubic-bezier(.16,1,.3,1) var(--letter-delay) both,
+           ikramLettersFade .55s cubic-bezier(.4,0,.2,1) 4.55s forwards;
+ will-change:transform,opacity;
 }
 #ikramIntro .intro-letters .blue{color:#0870b5}
 #ikramIntro .intro-letters .grey{color:#858585}
@@ -742,27 +743,25 @@ html,body,main{
  letter-spacing:2px;
 }
 #ikramIntro .intro-subline span{
- display:inline-block;opacity:0;transform:translateY(8px);
- animation:ikramLetterReveal .2s cubic-bezier(.2,.75,.25,1) var(--letter-delay) forwards,
-           ikramLettersFade .32s ease 2.82s forwards;
+ display:inline-block;opacity:0;transform:translate3d(0,10px,0);
+ animation:ikramLetterReveal .44s cubic-bezier(.16,1,.3,1) var(--letter-delay) both,
+           ikramLettersFade .55s cubic-bezier(.4,0,.2,1) 4.55s forwards;
+ will-change:transform,opacity;
 }
 #ikramIntro .intro-subline .space{width:.5em;animation:none}
 #ikramIntro .intro-logo{
  position:absolute;left:50%;top:50%;width:min(500px,78vw);height:auto;max-height:150px;
- object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.96);
- animation:ikramLogoForm .72s cubic-bezier(.2,.75,.25,1) 3.02s forwards;
+ object-fit:contain;opacity:0;transform:translate(-50%,-50%) scale(.975);
+ animation:ikramLogoForm 1.05s cubic-bezier(.16,1,.3,1) 4.8s forwards;
 }
-@keyframes ikramLetterReveal{to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes ikramLettersFade{to{opacity:0;transform:translateY(-5px) scale(.985)}}
+@keyframes ikramLetterReveal{0%{opacity:0;transform:translate3d(0,16px,0) scale(.94)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes ikramLettersFade{to{opacity:0;transform:translate3d(0,-7px,0) scale(.99)}}
 @keyframes ikramLogoForm{
- 0%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
- 72%{opacity:1;transform:translate(-50%,-50%) scale(1.025)}
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.975)}
+ 70%{opacity:1;transform:translate(-50%,-50%) scale(1.015)}
  100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
-@keyframes ikramIntroExit{
- 0%{opacity:1;visibility:visible}
- 100%{opacity:0;visibility:hidden;pointer-events:none}
-}
+@keyframes ikramIntroExit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){
  #ikramIntro{animation-duration:.01ms;animation-delay:0ms}
  #ikramIntro .intro-letters span,#ikramIntro .intro-subline span{animation:none;opacity:1;transform:none}
@@ -772,8 +771,8 @@ html,body,main{
 </head>
 <body>
 <div id="ikramIntro" aria-label="IKRAM WORKS SDN BHD logo reveal" role="status">
- <div class="intro-letters" aria-hidden="true"><span class="blue" style="--letter-delay:0.00s">I</span><span class="blue" style="--letter-delay:0.16s">K</span><span class="blue" style="--letter-delay:0.32s">R</span><span class="blue" style="--letter-delay:0.48s">A</span><span class="blue" style="--letter-delay:0.64s">M</span><span class="space"></span><span class="grey" style="--letter-delay:0.80s">W</span><span class="grey" style="--letter-delay:0.96s">O</span><span class="grey" style="--letter-delay:1.12s">R</span><span class="grey" style="--letter-delay:1.28s">K</span><span class="grey" style="--letter-delay:1.44s">S</span></div>
- <div class="intro-subline" aria-hidden="true"><span style="--letter-delay:1.72s">S</span><span style="--letter-delay:1.86s">D</span><span style="--letter-delay:2.00s">N</span><span class="space"></span><span style="--letter-delay:2.14s">B</span><span style="--letter-delay:2.28s">H</span><span style="--letter-delay:2.42s">D</span></div>
+ <div class="intro-letters" aria-hidden="true"><span class="blue" style="--letter-delay:0.00s">I</span><span class="blue" style="--letter-delay:0.25s">K</span><span class="blue" style="--letter-delay:0.50s">R</span><span class="blue" style="--letter-delay:0.75s">A</span><span class="blue" style="--letter-delay:1.00s">M</span><span class="space"></span><span class="grey" style="--letter-delay:1.25s">W</span><span class="grey" style="--letter-delay:1.50s">O</span><span class="grey" style="--letter-delay:1.75s">R</span><span class="grey" style="--letter-delay:3.25s">K</span><span class="grey" style="--letter-delay:2.25s">S</span></div>
+ <div class="intro-subline" aria-hidden="true"><span style="--letter-delay:2.75s">S</span><span style="--letter-delay:3.00s">D</span><span style="--letter-delay:2.00s">N</span><span class="space"></span><span style="--letter-delay:3.60s">B</span><span style="--letter-delay:3.85s">H</span><span style="--letter-delay:4.10s">D</span></div>
  <img class="intro-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD.">
 </div>
 <script>
