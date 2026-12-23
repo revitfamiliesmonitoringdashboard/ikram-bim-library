@@ -498,6 +498,36 @@ header .auth-trigger:hover{background:rgba(255,255,255,.94)!important;box-shadow
  box-shadow:0 7px 18px rgba(18,48,78,.07),inset 0 1px 0 #fff!important;
 }
 @media(prefers-reduced-transparency:reduce){.category-search-control,.category-tools .sort-control select{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}}
+</style><style id="ikram-lively-hover-interactions">
+/* Consistent premium micro-bounce for catalogue controls and family cards. */
+@keyframes ikramGlassBounce{
+ 0%{transform:translateY(0) scale(1)}
+ 38%{transform:translateY(-5px) scale(1.012)}
+ 68%{transform:translateY(-2px) scale(1.006)}
+ 100%{transform:translateY(-3px) scale(1.008)}
+}
+.family-card,.category-sidebar,.category-search-control,.category-tools .sort-control select,
+.sidebar-category,.category-tools button,.family-card button,.pagination button,
+header .links a,header .auth-trigger{
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease,background .28s ease!important;
+}
+.family-card:hover,.category-sidebar:hover,.category-search-control:hover,
+.category-tools .sort-control select:hover,.sidebar-category:hover,
+.category-tools button:hover,.family-card button:hover,.pagination button:hover,
+header .links a:hover,header .auth-trigger:hover{
+ transform:translateY(-3px) scale(1.008)!important;
+ box-shadow:0 16px 34px rgba(12,39,66,.14),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.category-search-control:hover,.category-search-control:focus-within{
+ animation:ikramGlassBounce .52s cubic-bezier(.2,.8,.2,1) both!important;
+ border-color:rgba(123,183,219,.98)!important;
+ box-shadow:0 0 0 4px rgba(23,103,197,.10),0 17px 36px rgba(18,48,78,.14),inset 0 1px 0 #fff!important;
+}
+.family-card:hover{animation:ikramGlassBounce .52s cubic-bezier(.2,.8,.2,1) both!important;}
+@media(hover:none){.family-card:hover,.category-sidebar:hover,.category-search-control:hover,.sidebar-category:hover{animation:none!important;transform:none!important;}}
+@media(prefers-reduced-motion:reduce){
+ .family-card,.category-sidebar,.category-search-control,.category-tools .sort-control select,.sidebar-category,.category-tools button,.family-card button,.pagination button,header .links a,header .auth-trigger{animation:none!important;transition:none!important;transform:none!important;}
+}
 </style></head>
 <body class="category-page" data-category="ROAD FURNITURE">
 <header><div class="wrap nav"><a class="brand" href="../../#home" aria-label="IKRAM BIM Library home"><img src="../../ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="../../#home">Home</a><a href="../../#library">Library</a><a href="../../#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
