@@ -611,7 +611,10 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
    const modelPath=window.IKRAM_3D_MODELS?.[(f.name||'').toLowerCase()];
    if(modelPath){
     thumb.classList.add('has-3d-preview');const preview=document.createElement('model-viewer');
-    preview.setAttribute('src',modelPath);preview.setAttribute('alt','3D preview of '+f.name);preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');thumb.appendChild(preview);
+    preview.setAttribute('src',modelPath);preview.setAttribute('alt','3D preview of '+f.name);preview.setAttribute('camera-controls','');preview.setAttribute('auto-rotate','');preview.setAttribute('rotation-per-second','18deg');preview.setAttribute('interaction-prompt','none');preview.setAttribute('shadow-intensity','0.7');preview.setAttribute('exposure','1');
+    // SG sign families were exported edge-on; rotate the initial camera to show the sign face.
+    if(/^sg\s/i.test(f.name||'')){preview.setAttribute('camera-orbit','90deg 75deg 105%');preview.setAttribute('camera-target','auto auto auto');}
+    thumb.appendChild(preview);
    }else{const glyph=document.createElement('span');glyph.textContent='▧';thumb.appendChild(glyph);}
    const name=document.createElement('div');name.className='family-name';name.textContent=f.name.replace(/\.rfa$/i,'');
    const meta=document.createElement('div');meta.className='family-meta';const cat=document.createElement('span');cat.textContent=f.category;
@@ -698,7 +701,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
    mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');
    mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');
    mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');
-   mv.setAttribute('camera-orbit','0deg 75deg 105%');mv.setAttribute('camera-target','auto auto auto');
+   mv.setAttribute('camera-orbit',/^sg\s/i.test(f.name||'')?'90deg 75deg 105%':'0deg 75deg 105%');mv.setAttribute('camera-target','auto auto auto');
    mv.setAttribute('field-of-view','30deg');mv.setAttribute('loading','eager');mv.setAttribute('reveal','auto');
    mv.setAttribute('interaction-prompt','none');mv.style.cssText='display:block;position:absolute;inset:0;width:100%;height:100%;min-height:510px;';
    mv.addEventListener('load',()=>{if(typeof mv.jumpCameraToGoal==='function')mv.jumpCameraToGoal();});
