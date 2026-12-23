@@ -759,6 +759,8 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
    if(categorySearch)categorySearch.value=incomingSearch;
    page=1;renderFamilies();
   }
+  // Re-render when the manifest was already loaded before this page registered its event listener.
+  if(Object.keys(window.IKRAM_3D_MODELS||{}).length){renderFamilies();}
  }
 })();
 </script>
@@ -930,7 +932,7 @@ body.category-page .hero-library,body.category-page .about{display:none!importan
 body.category-page #library{padding-top:28px;min-height:calc(100vh - 82px);}
 body.category-page #library>.wrap>.kicker,body.category-page #library>.wrap>h2,body.category-page #library>.wrap>.desc,body.category-page .catalogue-summary,body.category-page #categoryGrid{display:none!important;}
 body.category-page .category-detail{margin-top:0;}
-body.category-page header .links a[href="../../#home"],body.category-page header .links a[href="../../#about"]{display:none;}
+/* Keep all primary navigation links visible on category pages. */
 body.category-page header .brand{cursor:pointer;}
 </style><style id="ikram-family-card-soft-blue">
 /* Keep the family card light blue-grey; darken only the 3D preview window. */
