@@ -939,6 +939,35 @@ header .auth-trigger:hover{
 }
 @media(prefers-reduced-transparency:reduce){.hero-search{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}}
 @media(prefers-reduced-motion:reduce){.hero-search,.hero-search button{transition:none!important;transform:none!important;}}
+</style><style id="ikram-lively-hover-interactions">
+/* Subtle spring / micro-bounce interaction for homepage and About surfaces. */
+@keyframes ikramGlassBounce{
+ 0%{transform:translateY(0) scale(1)}
+ 38%{transform:translateY(-5px) scale(1.012)}
+ 68%{transform:translateY(-2px) scale(1.006)}
+ 100%{transform:translateY(-3px) scale(1.008)}
+}
+.hero-search,.hero-gallery .gallery-card,.category-chip,
+.about-company-panel,.about-library-panel,.about-feature-card,.about-stat-card,
+.about-vision-card,.about-mission-card{
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease,filter .28s ease!important;
+ will-change:transform;
+}
+.hero-search:hover,.hero-search:focus-within{
+ animation:ikramGlassBounce .52s cubic-bezier(.2,.8,.2,1) both!important;
+ box-shadow:0 22px 48px rgba(1,15,31,.29),0 0 0 4px rgba(145,205,238,.12),inset 0 1.5px 0 #fff!important;
+}
+.hero-gallery .gallery-card:hover,.category-chip:hover,
+.about-company-panel:hover,.about-library-panel:hover,.about-feature-card:hover,
+.about-stat-card:hover,.about-vision-card:hover,.about-mission-card:hover{
+ transform:translateY(-5px) scale(1.012)!important;
+ box-shadow:0 18px 38px rgba(12,39,66,.16),inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+.category-chip:hover{animation:ikramGlassBounce .52s cubic-bezier(.2,.8,.2,1) both!important;}
+@media(hover:none){.hero-search:hover,.hero-gallery .gallery-card:hover,.category-chip:hover{animation:none!important;transform:none!important;}}
+@media(prefers-reduced-motion:reduce){
+ .hero-search,.hero-gallery .gallery-card,.category-chip,.about-company-panel,.about-library-panel,.about-feature-card,.about-stat-card,.about-vision-card,.about-mission-card{animation:none!important;transition:none!important;transform:none!important;}
+}
 </style></head>
 <body>
 <script id="ikram-clean-stray-newline">
