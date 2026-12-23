@@ -477,7 +477,28 @@ header .auth-trigger:hover{background:rgba(255,255,255,.94)!important;box-shadow
 @media(prefers-reduced-transparency:reduce){header,.category-sidebar,.family-card,.family-modal,.family-dialog-head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}}
 @media(prefers-reduced-motion:reduce){header .links a,header .auth-trigger,.family-card{transition:none!important;transform:none!important;}}
 </style>
-</head>
+<style id="ikram-library-search-glass">
+/* Glass finish for search and sort controls in the family catalogue. */
+.category-search-control{
+ background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(226,239,247,.72))!important;
+ border:1px solid rgba(255,255,255,.94)!important;border-radius:12px!important;
+ -webkit-backdrop-filter:blur(18px) saturate(165%)!important;backdrop-filter:blur(18px) saturate(165%)!important;
+ box-shadow:0 8px 22px rgba(18,48,78,.09),inset 0 1px 0 #fff!important;
+ transition:border-color .24s ease,box-shadow .24s ease,transform .24s ease!important;
+}
+.category-search-control:focus-within{
+ border-color:rgba(123,183,219,.95)!important;
+ box-shadow:0 0 0 4px rgba(23,103,197,.10),0 12px 28px rgba(18,48,78,.12),inset 0 1px 0 #fff!important;
+ transform:translateY(-1px)!important;
+}
+.category-tools .sort-control select{
+ background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(226,239,247,.72))!important;
+ border:1px solid rgba(255,255,255,.94)!important;border-radius:12px!important;
+ -webkit-backdrop-filter:blur(16px) saturate(155%)!important;backdrop-filter:blur(16px) saturate(155%)!important;
+ box-shadow:0 7px 18px rgba(18,48,78,.07),inset 0 1px 0 #fff!important;
+}
+@media(prefers-reduced-transparency:reduce){.category-search-control,.category-tools .sort-control select{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}}
+</style></head>
 <body class="category-page" data-category="ROAD FURNITURE">
 <header><div class="wrap nav"><a class="brand" href="../../#home" aria-label="IKRAM BIM Library home"><img src="../../ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="../../#home">Home</a><a href="../../#library">Library</a><a href="../../#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
 <main>
