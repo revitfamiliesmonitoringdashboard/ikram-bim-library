@@ -748,8 +748,18 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
  back.addEventListener('click',()=>showLanding());
  window.addEventListener('ikram-3d-models-ready',()=>{if(active)renderFamilies();});
  renderCategories();
- const initial=document.body.dataset.category||new URLSearchParams(location.search).get('category');
- if(initial&&data.categories.includes(initial))openCategory(initial,false);
+ const params=new URLSearchParams(location.search);
+ const initial=document.body.dataset.category||params.get('category');
+ const incomingSearch=params.get('search')||'';
+ if(initial&&data.categories.includes(initial)){
+  openCategory(initial,false);
+  if(incomingSearch){
+   term=incomingSearch.toLowerCase();
+   if(search)search.value=incomingSearch;
+   if(categorySearch)categorySearch.value=incomingSearch;
+   page=1;renderFamilies();
+  }
+ }
 })();
 </script>
 
