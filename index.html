@@ -744,6 +744,20 @@ html,body,main{
 <div id="ikramIntro" aria-label="IKRAM BIM Library loading" role="status">
  <img class="intro-logo" src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD.">
 </div>
+<script>
+(function(){
+ const intro=document.getElementById('ikramIntro');
+ if(!intro)return;
+ try{
+  if(sessionStorage.getItem('ikramIntroShown')==='1'){
+   intro.style.display='none';
+   intro.setAttribute('aria-hidden','true');
+  }else{
+   sessionStorage.setItem('ikramIntroShown','1');
+  }
+ }catch(e){}
+})();
+</script>
 
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
 <main>
