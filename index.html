@@ -1286,6 +1286,7 @@ header .auth-trigger:hover{
  </section>
 </div>
 
+<script src="family-properties-data.js"></script>
 <script>
 (()=>{
  const modal=document.getElementById('familyModal'),title=document.getElementById('familyModalTitle'),view=document.getElementById('familyModalView'),props=document.getElementById('familyProperties'),close=document.getElementById('familyModalClose');
@@ -1336,10 +1337,43 @@ header .auth-trigger:hover{
   if(file){const mv=document.createElement('model-viewer');mv.setAttribute('src',file);mv.setAttribute('alt','3D preview of '+f.name);mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');view.prepend(mv);}
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
-  props.append(group('Identity Data',[['Family Name',f.name||'Not specified'],['Category',f.category||'Not specified'],['File Format',f.format||'Not specified']]));
-  props.append(group('Dimensions',[['Width','Not extracted'],['Height','Not extracted'],['Depth','Not extracted']]));
-  props.append(group('Materials & Technical Data',[['Material','Not extracted'],['Manufacturer','Not specified'],['Description','Not specified']]));
-  props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file||'Not available'],['Revit Version','Not specified']]));
+  const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
+  const normalizedName=(f.name||'').toLowerCase().replace(/\\.rfa$/i,'').trim();
+  const extracted=propertyData.find(x=>(x.sourceFile||'').toLowerCase()===(f.name||'').toLowerCase())
+    ||propertyData.find(x=>(x.name||'').toLowerCase().replace(/\\.rfa$/i,'').trim()===normalizedName);
+  props.append(group('Identity Data',[
+    ['Family Name',f.name||'Not specified'],
+    ['Category',f.category||'Not specified'],
+    ['File Format',f.format||'RFA']
+  ]));
+  function renderType(type){
+    const rows=(type?.parameters||[]).map(p=>[p.name||'Parameter',p.value&&String(p.value).trim()?String(p.value):'Not set']);
+    if(rows.length){
+      const filled=rows.filter(r=>r[1]!=='Not set');
+      props.append(group('Revit Type Properties · '+(type.name||'Default Type'),filled.length?filled:rows));
+    }else{
+      const note=document.createElement('p');note.className='property-empty-note';note.textContent='No extracted type parameter values are available for this family yet.';props.append(note);
+    }
+  }
+  if(extracted){
+    if(extracted.types?.length>1){
+      const wrap=document.createElement('div');wrap.className='family-type-picker';
+      const label=document.createElement('label');label.textContent='Family Type';
+      const select=document.createElement('select');select.setAttribute('aria-label','Select Revit family type');
+      extracted.types.forEach((t,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=t.name||('Type '+(i+1));select.appendChild(option);});
+      wrap.append(label,select);props.appendChild(wrap);
+      const typeHost=document.createElement('div');props.appendChild(typeHost);
+      const renderSelected=()=>{typeHost.innerHTML='';const rows=(extracted.types[Number(select.value)]?.parameters||[]).map(p=>[p.name||'Parameter',p.value&&String(p.value).trim()?String(p.value):'Not set']);const filled=rows.filter(r=>r[1]!=='Not set');typeHost.append(group('Revit Type Properties',filled.length?filled:rows));};
+      select.addEventListener('change',renderSelected);renderSelected();
+    }else if(extracted.types?.length===1){renderType(extracted.types[0]);}
+    else{
+      const note=document.createElement('p');note.className='property-empty-note';note.textContent='Family parameter definitions are available, but no saved Family Type values were extracted yet.';props.append(note);
+    }
+  }else{
+    const note=document.createElement('p');note.className='property-empty-note';note.textContent='Detailed Revit properties have not been extracted for this family yet.';props.append(note);
+  }
+  props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file?'Available':'Not available']]));
+
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
  }
  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
@@ -1782,6 +1816,13 @@ main,
 .about-purpose .about-panel-label{color:#1674a4;margin-bottom:6px}
 .about-purpose p{font-size:11px;line-height:1.55;color:#24445d;font-weight:650;margin:0}
 @media(max-width:760px){.about{padding:54px 0 46px}.about-wrap{width:calc(100% - 36px)}.about-main-grid,.about-details-grid{grid-template-columns:1fr}.about-company-panel,.about-library-panel{padding:20px}.about-purpose{grid-template-columns:1fr;gap:12px}.about-purpose>div+div{border-left:0;border-top:1px solid #e0e8ed;padding:12px 0 0}}
+</style>
+
+<style id="ikram-family-properties-data-style">
+.family-type-picker{display:grid;gap:7px;margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f7fafc}
+.family-type-picker label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.family-type-picker select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font:inherit}
+.property-empty-note{padding:13px;border:1px dashed #cbd8e4;border-radius:9px;color:var(--muted);font-size:12px;line-height:1.6;background:#f8fafc}
 </style>
 </body>
 </html>
