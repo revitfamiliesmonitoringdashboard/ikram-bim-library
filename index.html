@@ -1224,29 +1224,18 @@ header .auth-trigger:hover{
  }
  document.getElementById('heroSearchForm').addEventListener('submit',e=>{
   e.preventDefault();
-  term=search.value.trim().toLowerCase();
-  page=1;
-  if(term){
-   // Find the category that actually contains the requested family name.
-   const match=data.families.find(f=>(f.name||'').toLowerCase().includes(term));
-   const targetCategory=match?match.category:(active||data.categories.find(c=>amount(c)>0));
-   if(targetCategory)openCategory(targetCategory,false);
-   if(!match){
-    grid.innerHTML='';
-    const empty=document.createElement('div');
-    empty.className='empty-results';
-    empty.textContent='No Revit Families match “'+search.value.trim()+'” in the catalogue.';
-    grid.appendChild(empty);
-    categoryCount.textContent='0 Revit Families available';
-    status.textContent='No matching Revit Families found. Try another family name.';
-    renderPagination(1);
-   }
-  }else if(active){
-   renderFamilies();
-  }else{
-   detail.hidden=true;cats.hidden=false;
+  const query=search.value.trim();
+  if(!query){
+   document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+   return;
   }
-  document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+  const normalized=query.toLowerCase();
+  const match=data.families.find(f=>(f.name||'').toLowerCase().includes(normalized));
+  const targetCategory=match?match.category:(active||data.categories.find(c=>amount(c)>0));
+  if(targetCategory){
+   // Open the dedicated catalogue page so its published 3D manifest and library UI load normally.
+   window.location.assign(categoryUrl(targetCategory)+'?search='+encodeURIComponent(query));
+  }
  });
  document.querySelectorAll('.popular-row button').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.category)));
  search.addEventListener('input',()=>{term=search.value.trim().toLowerCase();page=1;if(active)renderFamilies();});
