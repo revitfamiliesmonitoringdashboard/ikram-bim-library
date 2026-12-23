@@ -769,43 +769,73 @@ body.ikram-intro-active> :not(#ikramIntro){
 }
 </style>
 <style id="ikram-subtle-glass-trial">
-/* Reversible subtle glassmorphism trial — remove this style block to restore the previous appearance. */
+/* Reversible premium glass trial — remove this block to restore the previous appearance. */
 header{
- background:rgba(255,255,255,.76)!important;
- -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
- backdrop-filter:blur(18px) saturate(155%)!important;
- border-bottom:1px solid rgba(255,255,255,.72)!important;
- box-shadow:0 8px 28px rgba(18,48,78,.055)!important;
+ background:rgba(255,255,255,.58)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(175%)!important;
+ backdrop-filter:blur(24px) saturate(175%)!important;
+ border-bottom:1px solid rgba(255,255,255,.78)!important;
+ box-shadow:0 10px 34px rgba(18,48,78,.085),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
+header .links{gap:18px!important;}
+header .links a{
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:42px!important;padding:0 17px!important;border:1px solid transparent!important;border-radius:12px!important;
+ color:#53657a!important;
+ transition:color .24s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease!important;
+}
+header .links a:hover{
+ color:#075d96!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(221,239,250,.48))!important;
+ border-color:rgba(255,255,255,.94)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(175%)!important;
+ backdrop-filter:blur(16px) saturate(175%)!important;
+ box-shadow:0 8px 22px rgba(20,65,101,.13),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(106,164,201,.12)!important;
+ transform:translateY(-2px)!important;
+}
+header .links a.active{
+ color:#075d96!important;
+ background:rgba(255,255,255,.42)!important;
+ border-color:rgba(255,255,255,.58)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+header .links a.active:after{
+ bottom:1px!important;left:17px!important;right:17px!important;height:3px!important;border-radius:4px!important;
 }
 header .auth-trigger{
- background:rgba(255,255,255,.66)!important;
- border:1px solid rgba(255,255,255,.9)!important;
- box-shadow:0 5px 18px rgba(18,48,78,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
- -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(228,241,250,.62))!important;
+ border:1px solid rgba(255,255,255,.94)!important;border-radius:13px!important;
+ box-shadow:0 7px 22px rgba(18,48,78,.10),inset 0 1px 0 rgba(255,255,255,.98)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(165%)!important;backdrop-filter:blur(16px) saturate(165%)!important;
 }
 header .auth-trigger:hover{
- background:rgba(255,255,255,.9)!important;
- box-shadow:0 9px 24px rgba(18,48,78,.11)!important;
+ background:rgba(255,255,255,.94)!important;
+ box-shadow:0 11px 27px rgba(18,48,78,.15),inset 0 1px 0 #fff!important;
+ transform:translateY(-2px)!important;
 }
 #authModal.auth-modal{
- background:rgba(7,24,43,.42)!important;
- -webkit-backdrop-filter:blur(9px) saturate(125%)!important;
- backdrop-filter:blur(9px) saturate(125%)!important;
+ background:rgba(7,24,43,.48)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(135%)!important;
+ backdrop-filter:blur(12px) saturate(135%)!important;
 }
 #authModal .auth-dialog{
- border:1px solid rgba(255,255,255,.58)!important;
- border-radius:20px!important;
- box-shadow:0 28px 90px rgba(4,19,36,.28),0 2px 10px rgba(255,255,255,.12) inset!important;
+ border:1px solid rgba(255,255,255,.62)!important;border-radius:20px!important;
+ box-shadow:0 28px 90px rgba(4,19,36,.30),0 2px 12px rgba(255,255,255,.16) inset!important;
 }
 .floating-tag{
- background:rgba(255,255,255,.68)!important;
- border:1px solid rgba(255,255,255,.82)!important;
- -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
- backdrop-filter:blur(14px) saturate(145%)!important;
- box-shadow:0 14px 34px rgba(12,39,66,.12),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(165%)!important;backdrop-filter:blur(18px) saturate(165%)!important;
+ box-shadow:0 16px 38px rgba(12,39,66,.15),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+@media(max-width:760px){
+ header .links{gap:4px!important;}
+ header .links a{min-height:38px!important;padding:0 10px!important;border-radius:10px!important;}
 }
 @media(prefers-reduced-transparency:reduce){
- header,#authModal.auth-modal,.floating-tag{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+ header,#authModal.auth-modal,.floating-tag,header .links a{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ header .links a,header .auth-trigger{transition:none!important;transform:none!important;}
 }
 </style>
 </head>
