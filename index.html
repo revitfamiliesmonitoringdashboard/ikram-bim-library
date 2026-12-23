@@ -768,6 +768,46 @@ body.ikram-intro-active> :not(#ikramIntro){
  #ikramIntro .intro-logo{animation:none;opacity:1;transform:translate(-50%,-50%)}
 }
 </style>
+<style id="ikram-subtle-glass-trial">
+/* Reversible subtle glassmorphism trial — remove this style block to restore the previous appearance. */
+header{
+ background:rgba(255,255,255,.76)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+ backdrop-filter:blur(18px) saturate(155%)!important;
+ border-bottom:1px solid rgba(255,255,255,.72)!important;
+ box-shadow:0 8px 28px rgba(18,48,78,.055)!important;
+}
+header .auth-trigger{
+ background:rgba(255,255,255,.66)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 5px 18px rgba(18,48,78,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+header .auth-trigger:hover{
+ background:rgba(255,255,255,.9)!important;
+ box-shadow:0 9px 24px rgba(18,48,78,.11)!important;
+}
+#authModal.auth-modal{
+ background:rgba(7,24,43,.42)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(125%)!important;
+ backdrop-filter:blur(9px) saturate(125%)!important;
+}
+#authModal .auth-dialog{
+ border:1px solid rgba(255,255,255,.58)!important;
+ border-radius:20px!important;
+ box-shadow:0 28px 90px rgba(4,19,36,.28),0 2px 10px rgba(255,255,255,.12) inset!important;
+}
+.floating-tag{
+ background:rgba(255,255,255,.68)!important;
+ border:1px solid rgba(255,255,255,.82)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+ backdrop-filter:blur(14px) saturate(145%)!important;
+ box-shadow:0 14px 34px rgba(12,39,66,.12),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ header,#authModal.auth-modal,.floating-tag{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+}
+</style>
 </head>
 <body>
 <script id="ikram-clean-stray-newline">
