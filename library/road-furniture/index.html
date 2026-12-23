@@ -420,6 +420,63 @@ body.category-page #familyModalView model-viewer.family-modal-model{
 }
 </style>
 
+<style id="ikram-library-glass-trial">
+/* Match the homepage premium glass trial across the complete family library. */
+header{
+ background:rgba(255,255,255,.58)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(175%)!important;backdrop-filter:blur(24px) saturate(175%)!important;
+ border-bottom:1px solid rgba(255,255,255,.78)!important;
+ box-shadow:0 10px 34px rgba(18,48,78,.085),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
+header .links{gap:18px!important;}
+header .links a{
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:42px!important;padding:0 17px!important;border:1px solid transparent!important;border-radius:12px!important;
+ transition:color .24s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease!important;
+}
+header .links a:hover{
+ color:#075d96!important;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(221,239,250,.48))!important;
+ border-color:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px) saturate(175%)!important;
+ backdrop-filter:blur(16px) saturate(175%)!important;
+ box-shadow:0 8px 22px rgba(20,65,101,.13),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(106,164,201,.12)!important;
+ transform:translateY(-2px)!important;
+}
+header .links a.active{
+ color:#075d96!important;background:rgba(255,255,255,.42)!important;
+ border-color:rgba(255,255,255,.58)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+header .links a.active:after{bottom:1px!important;left:17px!important;right:17px!important;height:3px!important;border-radius:4px!important;}
+header .auth-trigger{
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(228,241,250,.62))!important;
+ border:1px solid rgba(255,255,255,.94)!important;border-radius:13px!important;
+ box-shadow:0 7px 22px rgba(18,48,78,.10),inset 0 1px 0 rgba(255,255,255,.98)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(165%)!important;backdrop-filter:blur(16px) saturate(165%)!important;
+}
+header .auth-trigger:hover{background:rgba(255,255,255,.94)!important;box-shadow:0 11px 27px rgba(18,48,78,.15),inset 0 1px 0 #fff!important;transform:translateY(-2px)!important;}
+.category-sidebar{
+ background:rgba(255,255,255,.68)!important;border:1px solid rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(155%)!important;backdrop-filter:blur(18px) saturate(155%)!important;
+ box-shadow:0 12px 32px rgba(20,48,75,.07),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.family-card{
+ background:rgba(212,225,232,.78)!important;border:1px solid rgba(255,255,255,.66)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(135%)!important;backdrop-filter:blur(14px) saturate(135%)!important;
+ box-shadow:0 8px 22px rgba(22,49,72,.055),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+.family-card:hover{
+ background:rgba(224,235,241,.86)!important;border-color:rgba(255,255,255,.92)!important;
+ box-shadow:0 16px 34px rgba(18,48,78,.13),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+.family-modal{background:rgba(7,24,43,.48)!important;-webkit-backdrop-filter:blur(12px) saturate(135%)!important;backdrop-filter:blur(12px) saturate(135%)!important;}
+.family-dialog{
+ background:rgba(244,247,250,.94)!important;border:1px solid rgba(255,255,255,.68)!important;
+ box-shadow:0 28px 90px rgba(6,24,43,.30),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.family-dialog-head{background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;}
+@media(max-width:760px){header .links{gap:4px!important;}header .links a{min-height:38px!important;padding:0 10px!important;border-radius:10px!important;}}
+@media(prefers-reduced-transparency:reduce){header,.category-sidebar,.family-card,.family-modal,.family-dialog-head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}}
+@media(prefers-reduced-motion:reduce){header .links a,header .auth-trigger,.family-card{transition:none!important;transform:none!important;}}
+</style>
 </head>
 <body class="category-page" data-category="ROAD FURNITURE">
 <header><div class="wrap nav"><a class="brand" href="../../#home" aria-label="IKRAM BIM Library home"><img src="../../ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="../../#home">Home</a><a href="../../#library">Library</a><a href="../../#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
