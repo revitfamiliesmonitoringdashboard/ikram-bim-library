@@ -1005,4 +1005,88 @@ body.category-page #familyGrid .family-card .family-thumb model-viewer{
  .category-tools .sort-control select{flex:1!important;}
 }
 </style>
+
+<style id="ikram-family-modal-premium-glass">
+/* Premium frosted-glass treatment for the Family Details window */
+.family-modal{
+ background:rgba(5,18,34,.48)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.family-dialog{
+ position:relative!important;
+ isolation:isolate!important;
+ background:linear-gradient(135deg,rgba(244,250,255,.76),rgba(215,231,244,.58))!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ border-radius:22px!important;
+ box-shadow:0 34px 100px rgba(2,15,32,.42),0 2px 0 rgba(255,255,255,.72) inset,0 0 0 1px rgba(135,177,207,.18)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(165%)!important;
+ backdrop-filter:blur(30px) saturate(165%)!important;
+}
+.family-dialog:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(125deg,rgba(255,255,255,.42),transparent 28%,transparent 68%,rgba(132,190,225,.13));
+}
+.family-dialog-head,.family-dialog-foot{
+ background:linear-gradient(110deg,rgba(255,255,255,.76),rgba(239,247,253,.56))!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+ backdrop-filter:blur(22px) saturate(155%)!important;
+ border-color:rgba(255,255,255,.72)!important;
+}
+.family-dialog-head{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 8px 24px rgba(20,52,79,.06)!important}
+.family-dialog-foot{box-shadow:0 -1px 0 rgba(255,255,255,.7) inset!important}
+.family-close{
+ background:rgba(255,255,255,.48)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 5px 16px rgba(28,57,82,.10),0 1px 0 rgba(255,255,255,.8) inset!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+ transition:transform .2s ease,background .2s ease,box-shadow .2s ease!important;
+}
+.family-close:hover{transform:translateY(-2px);background:rgba(255,255,255,.78)!important;box-shadow:0 9px 22px rgba(28,57,82,.16)!important}
+.family-modal-view{
+ background:radial-gradient(circle at 50% 35%,#19395d 0,#102744 54%,#091a31 100%)!important;
+ border-right:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:inset -1px 0 rgba(255,255,255,.08)!important;
+}
+.family-view-hint{
+ background:rgba(235,245,252,.22)!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ color:#f1f7fc!important;
+ -webkit-backdrop-filter:blur(18px) saturate(160%)!important;
+ backdrop-filter:blur(18px) saturate(160%)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.22) inset!important;
+}
+.family-properties{
+ background:linear-gradient(145deg,rgba(223,237,248,.52),rgba(201,220,235,.40))!important;
+ -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+ backdrop-filter:blur(24px) saturate(155%)!important;
+ scrollbar-color:rgba(77,116,145,.42) transparent;
+}
+.property-group{
+ background:rgba(255,255,255,.48)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ border-radius:13px!important;
+ box-shadow:0 10px 26px rgba(30,62,88,.08),0 1px 0 rgba(255,255,255,.82) inset!important;
+ -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+ backdrop-filter:blur(18px) saturate(155%)!important;
+}
+.property-group h3{
+ background:linear-gradient(100deg,rgba(187,215,235,.52),rgba(226,239,248,.34))!important;
+ border-bottom:1px solid rgba(255,255,255,.7)!important;
+ color:#173d5c!important;
+}
+.property-row{border-bottom-color:rgba(255,255,255,.58)!important}
+.property-row span{color:#607b91!important}
+.property-row strong{color:#173650!important}
+.family-download{
+ background:linear-gradient(120deg,#176b9f,#2586b5)!important;
+ box-shadow:0 8px 20px rgba(18,91,139,.22),0 1px 0 rgba(255,255,255,.28) inset!important;
+}
+@media(max-width:760px){
+ .family-dialog{border-radius:17px!important}
+ .family-modal-view{border-right:0!important;border-bottom:1px solid rgba(255,255,255,.28)!important}
+}
+@media(prefers-reduced-motion:reduce){.family-close{transition:none!important}}
+</style>
+
 </body></html></html>
