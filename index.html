@@ -770,6 +770,21 @@ body.ikram-intro-active> :not(#ikramIntro){
 </style>
 </head>
 <body>
+<script id="ikram-clean-stray-newline">
+(function(){
+ function removeStrayNewlineText(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const remove=[];
+  while(walker.nextNode()){
+   const value=walker.currentNode.nodeValue.trim();
+   if(value==='\\n'||value==='/n')remove.push(walker.currentNode);
+  }
+  remove.forEach(node=>node.parentNode&&node.parentNode.removeChild(node));
+ }
+ removeStrayNewlineText();
+ document.addEventListener('DOMContentLoaded',removeStrayNewlineText,{once:true});
+})();
+</script>
 <div id="ikramIntro" aria-label="IKRAM WORKS SDN BHD logo reveal" role="status">
  <div class="intro-letters" aria-hidden="true"><span class="blue" style="--letter-delay:0s">I</span><span class="blue" style="--letter-delay:.26s">K</span><span class="blue" style="--letter-delay:.52s">R</span><span class="blue" style="--letter-delay:.78s">A</span><span class="blue" style="--letter-delay:1.04s">M</span><span class="space"></span><span class="grey" style="--letter-delay:1.30s">W</span><span class="grey" style="--letter-delay:1.56s">O</span><span class="grey" style="--letter-delay:1.82s">R</span><span class="grey" style="--letter-delay:2.08s">K</span><span class="grey" style="--letter-delay:2.34s">S</span></div>
  <div class="intro-subline" aria-hidden="true"><span style="--letter-delay:2.75s">S</span><span style="--letter-delay:3.01s">D</span><span style="--letter-delay:3.27s">N</span><span class="space"></span><span style="--letter-delay:3.69s">B</span><span style="--letter-delay:3.95s">H</span><span style="--letter-delay:4.21s">D</span></div>
