@@ -1,0 +1,2821 @@
+{
+  "sourceFile": "GABION MATRESS.rfa",
+  "sourceRelativePath": "GABION MATRESS.rfa",
+  "sourceSha256": "B93728C120511842C141200928733BBE0B2ED08F6B9D2FF49B9ED4F04295D692",
+  "documentType": "RFA",
+  "familyName": "GABION MATRESS",
+  "category": "Curtain Panels",
+  "familyParameters": [],
+  "typeParameters": [
+    {
+      "name": "Assembly Code",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Type Comments",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Finish",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Solar Heat Gain Coefficient",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Manufacturer",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Visual Light Transmittance",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "URL",
+      "dataType": "autodesk.spec.string:url-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Thermal Transmittance (U)",
+      "dataType": "autodesk.spec.aec.energy:heatTransferCoefficient-2.0.0",
+      "storageType": "Double",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Model",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Construction Type",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Keynote",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Type IFC Predefined Type",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Description",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Cost",
+      "dataType": "autodesk.spec.measurable:currency-2.0.0",
+      "storageType": "Double",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Analytic Construction",
+      "dataType": "",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Thermal Resistance (R)",
+      "dataType": "autodesk.spec.aec.energy:thermalResistance-2.0.0",
+      "storageType": "Double",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Export Type to IFC As",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Define Thermal Properties by",
+      "dataType": "",
+      "storageType": "Integer",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    },
+    {
+      "name": "Type Image",
+      "dataType": "autodesk.spec.reference:image-1.0.0",
+      "storageType": "ElementId",
+      "isInstance": false,
+      "value": null,
+      "displayValue": "",
+      "formula": "",
+      "empty": true
+    }
+  ],
+  "types": [],
+  "materials": [
+    {
+      "name": "Default",
+      "id": 30,
+      "graphicsRgb": [
+        127,
+        127,
+        127
+      ],
+      "transparency": 0,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1422,
+      "appearanceAssetName": "Default (1)",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Default (1)"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/4458a0c0.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Default Wall",
+      "id": 31,
+      "graphicsRgb": [
+        127,
+        127,
+        127
+      ],
+      "transparency": 0,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1423,
+      "appearanceAssetName": "Default Wall",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Default Wall"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/44589e40.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Default Roof",
+      "id": 32,
+      "graphicsRgb": [
+        0,
+        127,
+        0
+      ],
+      "transparency": 0,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1424,
+      "appearanceAssetName": "Default Roof",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Default Roof"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/44589bc0.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Glass",
+      "id": 33,
+      "graphicsRgb": [
+        0,
+        0,
+        255
+      ],
+      "transparency": 75,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1425,
+      "appearanceAssetName": "Glass",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Glass"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/44589940.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Poche",
+      "id": 37,
+      "graphicsRgb": [
+        0,
+        0,
+        255
+      ],
+      "transparency": 0,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1426,
+      "appearanceAssetName": "Poche",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Poche"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/445896c0.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Default Light Source",
+      "id": 38,
+      "graphicsRgb": [
+        255,
+        255,
+        0
+      ],
+      "transparency": 75,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1427,
+      "appearanceAssetName": "Default Light Source",
+      "appearanceProperties": [
+        {
+          "path": "root/AdvancedUIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericAdvancedUI.xml"
+        },
+        {
+          "path": "root/AssetLibID",
+          "propertyType": "AssetPropertyString",
+          "value": "314DE259-5443-4621-BFBD-1730C6CC9AE9"
+        },
+        {
+          "path": "root/BaseSchema",
+          "propertyType": "AssetPropertyString",
+          "value": "GenericSchema"
+        },
+        {
+          "path": "root/ExchangeGUID",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/Hidden",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/ImplementationGeneric",
+          "propertyType": "AssetPropertyString",
+          "value": ""
+        },
+        {
+          "path": "root/ImplementationMentalRay",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/MentalImage.xml"
+        },
+        {
+          "path": "root/ImplementationOGS",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/OGS.xml"
+        },
+        {
+          "path": "root/ImplementationPreview",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/PreviewColor.xml"
+        },
+        {
+          "path": "root/SchemaVersion",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/UIDefinition",
+          "propertyType": "AssetPropertyString",
+          "value": "Mats/Generic/GenericUI.xml"
+        },
+        {
+          "path": "root/UIName",
+          "propertyType": "AssetPropertyString",
+          "value": "Default Light Source"
+        },
+        {
+          "path": "root/VersionGUID",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/assettype",
+          "propertyType": "AssetPropertyString",
+          "value": "materialappearance"
+        },
+        {
+          "path": "root/category",
+          "propertyType": "AssetPropertyString",
+          "value": "Default:Miscellaneous"
+        },
+        {
+          "path": "root/color_by_object",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/common_Shared_Asset",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/common_Tint_color",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/common_Tint_toggle",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/description",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic material."
+        },
+        {
+          "path": "root/generic_ao_details",
+          "propertyType": "AssetPropertyBoolean",
+          "value": true
+        },
+        {
+          "path": "root/generic_ao_distance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 4
+        },
+        {
+          "path": "root/generic_ao_on",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_ao_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 16
+        },
+        {
+          "path": "root/generic_backface_cull",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_bump_amount",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.3
+        },
+        {
+          "path": "root/generic_bump_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "root/generic_cutout_opacity",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_diffuse",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            80,
+            80,
+            80
+          ]
+        },
+        {
+          "path": "root/generic_diffuse_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/generic_glossiness",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0.5
+        },
+        {
+          "path": "root/generic_is_metal",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_refl_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflection_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_reflectivity_at_0deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_reflectivity_at_90deg",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_refr_depth",
+          "propertyType": "AssetPropertyInteger",
+          "value": -1
+        },
+        {
+          "path": "root/generic_refraction_glossy_samples",
+          "propertyType": "AssetPropertyInteger",
+          "value": 12
+        },
+        {
+          "path": "root/generic_refraction_index",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1.52
+        },
+        {
+          "path": "root/generic_refraction_translucency_weight",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_roundcorners_allow_different_materials",
+          "propertyType": "AssetPropertyBoolean",
+          "value": false
+        },
+        {
+          "path": "root/generic_roundcorners_radius",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_self_illum_color_temperature",
+          "propertyType": "AssetPropertyDouble",
+          "value": 6500
+        },
+        {
+          "path": "root/generic_self_illum_filter_map",
+          "propertyType": "AssetPropertyDoubleArray4d",
+          "value": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "path": "root/generic_self_illum_luminance",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency",
+          "propertyType": "AssetPropertyDouble",
+          "value": 0
+        },
+        {
+          "path": "root/generic_transparency_image_fade",
+          "propertyType": "AssetPropertyDouble",
+          "value": 1
+        },
+        {
+          "path": "root/keyword",
+          "propertyType": "AssetPropertyString",
+          "value": "materials:generic"
+        },
+        {
+          "path": "root/localname",
+          "propertyType": "AssetPropertyString",
+          "value": "Generic"
+        },
+        {
+          "path": "root/localtype",
+          "propertyType": "AssetPropertyString",
+          "value": "Appearance"
+        },
+        {
+          "path": "root/mode",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/revision",
+          "propertyType": "AssetPropertyInteger",
+          "value": 1
+        },
+        {
+          "path": "root/swatch",
+          "propertyType": "AssetPropertyString",
+          "value": "Swatch-Branded"
+        },
+        {
+          "path": "root/thumbnail",
+          "propertyType": "AssetPropertyString",
+          "value": "C:/Users/shenj/AppData/Local/Temp/MaterialThumbnails_PID_4c98/44589440.png"
+        },
+        {
+          "path": "root/version",
+          "propertyType": "AssetPropertyInteger",
+          "value": 4
+        },
+        {
+          "path": "root/PatternOffset",
+          "propertyType": "AssetPropertyDoubleArray2d",
+          "value": null
+        }
+      ],
+      "textureAssets": []
+    },
+    {
+      "name": "Analytical Panels",
+      "id": 1790,
+      "graphicsRgb": [
+        251,
+        197,
+        153
+      ],
+      "transparency": 50,
+      "useRenderAppearanceForShading": false,
+      "appearanceAssetId": 1791,
+      "appearanceAssetName": "Analytical Panels",
+      "appearanceProperties": [],
+      "textureAssets": []
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.2617993877991492,
+      "displayValue": "15.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.005208333333333333,
+      "displayValue": "1.5875 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007812499999999999,
+      "displayValue": "2.3813 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007812499999999999,
+      "displayValue": "2.3813 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.020833333333333332,
+      "displayValue": "6.3500 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Flipped Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Snap Distance",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Show Opening Height",
+      "dataType": "autodesk.spec:spec.bool-1.0.0",
+      "storageType": "Integer",
+      "value": 0,
+      "displayValue": "No",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Length",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007874015748031494,
+      "displayValue": "2.4000 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Gap to Element",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007874015748031494,
+      "displayValue": "2.4000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Flipped Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Snap Distance",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Length",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007874015748031494,
+      "displayValue": "2.4000 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Gap to Element",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Witness Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.007874015748031494,
+      "displayValue": "2.4000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Radius Symbol Text",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "value": "R",
+      "displayValue": "R",
+      "empty": false
+    },
+    {
+      "name": "Flipped Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Radius Symbol Location",
+      "dataType": "",
+      "storageType": "Integer",
+      "value": 0,
+      "displayValue": "None",
+      "empty": false
+    },
+    {
+      "name": "Center Mark Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010498687664041993,
+      "displayValue": "3.2000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.0013020833333333333,
+      "displayValue": "0.3969 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.0013020833333333333,
+      "displayValue": "0.3969 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.0013020833333333333,
+      "displayValue": "0.3969 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset from Leader",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset from Symbol",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.020833333333333332,
+      "displayValue": "6.3500 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset from Leader",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset from Symbol",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.020833333333333332,
+      "displayValue": "6.3500 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Leader Line Length",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.08202099737532809,
+      "displayValue": "25.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset from Leader",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Corner Radius",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Leader/Border Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.006666666666666667,
+      "displayValue": "2.0320 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Tab Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.03937007874015748,
+      "displayValue": "12.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Leader/Border Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.006666666666666667,
+      "displayValue": "2.0320 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Tab Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.03937007874015748,
+      "displayValue": "12.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Spacing",
+      "dataType": "autodesk.spec.aec:length-2.0.1",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "305",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Length",
+      "dataType": "autodesk.spec.aec.structural:reinforcementCover-2.0.0",
+      "storageType": "Double",
+      "value": 0.08202099737532809,
+      "displayValue": "25",
+      "empty": false
+    },
+    {
+      "name": "Diameter Symbol Text",
+      "dataType": "autodesk.spec:spec.string-2.0.0",
+      "storageType": "String",
+      "value": "\u00F8",
+      "displayValue": "\u00F8",
+      "empty": false
+    },
+    {
+      "name": "Diameter Symbol Location",
+      "dataType": "",
+      "storageType": "Integer",
+      "value": 1,
+      "displayValue": "Before Value",
+      "empty": false
+    },
+    {
+      "name": "Flipped Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Dimension Line Extension",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0,
+      "displayValue": "0.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Center Mark Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010498687664041993,
+      "displayValue": "3.2000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.004921259842519684,
+      "displayValue": "1.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.008202099737532808,
+      "displayValue": "2.5000 mm",
+      "empty": false
+    },
+    {
+      "name": "Leader/Border Offset",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.006666666666666667,
+      "displayValue": "2.0320 mm",
+      "empty": false
+    },
+    {
+      "name": "Width Factor",
+      "dataType": "autodesk.spec.aec:number-2.0.0",
+      "storageType": "Double",
+      "value": 1,
+      "displayValue": "1",
+      "empty": false
+    },
+    {
+      "name": "Tab Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.03937007874015748,
+      "displayValue": "12.0000 mm",
+      "empty": false
+    },
+    {
+      "name": "Text Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.010416666666666666,
+      "displayValue": "3.1750 mm",
+      "empty": false
+    },
+    {
+      "name": "Arrow Width Angle",
+      "dataType": "autodesk.spec.aec:angle-2.0.0",
+      "storageType": "Double",
+      "value": 0.5235987755982984,
+      "displayValue": "30.00\u00B0",
+      "empty": false
+    },
+    {
+      "name": "Tick Size",
+      "dataType": "autodesk.spec.aec:sheetLength-2.0.0",
+      "storageType": "Double",
+      "value": 0.0013020833333333333,
+      "displayValue": "0.3969 mm",
+      "empty": false
+    }
+  ]
+}
