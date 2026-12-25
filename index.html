@@ -1150,57 +1150,61 @@ header .auth-trigger:hover{
  const gallery=document.getElementById('heroFamilyGallery');
  const catalogue=window.IKRAM_CATALOGUE;
  if(!gallery||!catalogue)return;
- const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile);
+ const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile&&f.category);
  if(!eligible.length)return;
- // Rotate through every category that currently has a real GLB model.
- // The category queue is kept between refreshes, so the next visit prioritises categories
- // that have not appeared in the current cycle yet.
- const byCategory=new Map();
- eligible.forEach(f=>{const key=(f.category||'IKRAM FAMILY').trim();if(!byCategory.has(key))byCategory.set(key,[]);byCategory.get(key).push(f);});
- const categoryKeys=Array.from(byCategory.keys());
- const queueKey='ikramHeroCategoryCycleV2';
+ const categories=[...new Set(eligible.map(f=>f.category))];
+ // Keep a shuffled queue of categories in this browser and consume it in batches.
+ // A refresh uses the next batch, so categories are covered before the cycle repeats.
+ const key='ikramHeroCategoryQueue_v1';
  let queue=[];
- try{queue=JSON.parse(localStorage.getItem(queueKey)||'[]');}catch(_){queue=[];}
- queue=queue.filter(k=>categoryKeys.includes(k));
+ try{queue=JSON.parse(localStorage.getItem(key)||'[]');}catch(_){queue=[];}
+ queue=queue.filter(c=>categories.includes(c));
  if(!queue.length){
-  queue=categoryKeys.slice();
+  queue=categories.slice();
   for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
  }
- const batchSize=Math.min(4,categoryKeys.length);
- const batch=queue.splice(0,batchSize);
- try{localStorage.setItem(queueKey,JSON.stringify(queue));}catch(_){}
- const shuffled=list=>{const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
- const categoryPools=batch.map(key=>({key,items:shuffled(byCategory.get(key)||[])}));
- const chosen=[];
- let round=0;
- while(chosen.length<6&&categoryPools.some(group=>group.items.length)){
-  categoryPools.forEach(group=>{if(chosen.length<6&&group.items.length)chosen.push(group.items.pop());});
-  round++;
-  if(round>6)break;
+ const batch=queue.splice(0,Math.min(4,queue.length));
+ try{localStorage.setItem(key,JSON.stringify(queue));}catch(_){}
+ const selected=[];
+ batch.forEach(category=>{
+  const choices=eligible.filter(f=>f.category===category);
+  const pick=choices[Math.floor(Math.random()*choices.length)];
+  if(pick)selected.push(pick);
+ });
+ // Fill remaining display slots from the selected categories only, without duplicates.
+ const used=new Set(selected.map(f=>f.name));
+ while(selected.length<6){
+  const choices=eligible.filter(f=>batch.includes(f.category)&&!used.has(f.name));
+  if(!choices.length)break;
+  const pick=choices[Math.floor(Math.random()*choices.length)];
+  selected.push(pick);used.add(pick.name);
  }
  const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
  slots.forEach((card,index)=>{
-  const family=chosen[index];
-  if(!family)return;
+  const family=selected[index];
+  if(!family){card.hidden=true;return;}
+  card.hidden=false;
   const model=document.createElement('model-viewer');
   model.setAttribute('src',family.modelFile);
-  model.setAttribute('alt','3D preview from the '+(family.category||'IKRAM FAMILY')+' category');
+  model.setAttribute('alt','3D preview from '+family.category+' category');
   model.setAttribute('camera-controls','');
+  // No auto-rotation: show the model facing forward, while allowing manual drag/touch rotation.
   model.setAttribute('shadow-intensity','0.85');
   model.setAttribute('environment-image','neutral');
   model.setAttribute('exposure','1');
   model.setAttribute('interaction-prompt','none');
   model.setAttribute('loading','lazy');
   model.setAttribute('camera-orbit','0deg 75deg auto');
-  model.setAttribute('camera-target','auto auto auto');
+  model.setAttribute('field-of-view','30deg');
   const category=document.createElement('span');
-  category.className='gallery-family-category';
-  category.textContent=family.category||'IKRAM FAMILY';
+  category.className='gallery-family-name';
+  category.textContent=family.category;
+  category.title=family.category;
   card.append(model,category);
   model.addEventListener('error',()=>{
    card.classList.add('gallery-model-error');
    model.remove();
-   category.textContent=(family.category||'IKRAM FAMILY')+' · PREVIEW UNAVAILABLE';
+   category.textContent=family.category+' · PREVIEW UNAVAILABLE';
   },{once:true});
  });
 })();
