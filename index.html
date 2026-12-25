@@ -1152,39 +1152,55 @@ header .auth-trigger:hover{
  if(!gallery||!catalogue)return;
  const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile);
  if(!eligible.length)return;
- // Shuffle on every fresh page load so the same fixed six models are never hard-coded.
- const pool=eligible.slice();
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- const chosen=pool.slice(0,Math.min(6,pool.length));
+ // Rotate through every category that currently has a real GLB model.
+ // The category queue is kept between refreshes, so the next visit prioritises categories
+ // that have not appeared in the current cycle yet.
+ const byCategory=new Map();
+ eligible.forEach(f=>{const key=(f.category||'IKRAM FAMILY').trim();if(!byCategory.has(key))byCategory.set(key,[]);byCategory.get(key).push(f);});
+ const categoryKeys=Array.from(byCategory.keys());
+ const queueKey='ikramHeroCategoryCycleV2';
+ let queue=[];
+ try{queue=JSON.parse(localStorage.getItem(queueKey)||'[]');}catch(_){queue=[];}
+ queue=queue.filter(k=>categoryKeys.includes(k));
+ if(!queue.length){
+  queue=categoryKeys.slice();
+  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
+ }
+ const batchSize=Math.min(4,categoryKeys.length);
+ const batch=queue.splice(0,batchSize);
+ try{localStorage.setItem(queueKey,JSON.stringify(queue));}catch(_){}
+ const shuffled=list=>{const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
+ const categoryPools=batch.map(key=>({key,items:shuffled(byCategory.get(key)||[])}));
+ const chosen=[];
+ let round=0;
+ while(chosen.length<6&&categoryPools.some(group=>group.items.length)){
+  categoryPools.forEach(group=>{if(chosen.length<6&&group.items.length)chosen.push(group.items.pop());});
+  round++;
+  if(round>6)break;
+ }
  const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
  slots.forEach((card,index)=>{
-  const family=chosen[index%chosen.length];
+  const family=chosen[index];
   if(!family)return;
   const model=document.createElement('model-viewer');
   model.setAttribute('src',family.modelFile);
-  model.setAttribute('alt','3D preview of '+family.name);
+  model.setAttribute('alt','3D preview from the '+(family.category||'IKRAM FAMILY')+' category');
   model.setAttribute('camera-controls','');
-  model.setAttribute('auto-rotate','');
-  model.setAttribute('rotation-per-second','18deg');
   model.setAttribute('shadow-intensity','0.85');
   model.setAttribute('environment-image','neutral');
   model.setAttribute('exposure','1');
   model.setAttribute('interaction-prompt','none');
   model.setAttribute('loading','lazy');
-  model.setAttribute('camera-orbit','35deg 68deg auto');
-  const name=document.createElement('span');
-  name.className='gallery-family-name';
-  name.textContent=family.name.replace(/\\.rfa$/i,'');
-  name.title=family.name;
+  model.setAttribute('camera-orbit','0deg 75deg auto');
+  model.setAttribute('camera-target','auto auto auto');
   const category=document.createElement('span');
   category.className='gallery-family-category';
   category.textContent=family.category||'IKRAM FAMILY';
-  card.append(model,name,category);
+  card.append(model,category);
   model.addEventListener('error',()=>{
    card.classList.add('gallery-model-error');
    model.remove();
-   name.textContent=family.name.replace(/\\.rfa$/i,'');
-   category.textContent='3D PREVIEW UNAVAILABLE';
+   category.textContent=(family.category||'IKRAM FAMILY')+' · PREVIEW UNAVAILABLE';
   },{once:true});
  });
 })();
