@@ -1146,11 +1146,26 @@ header .auth-trigger:hover{
 <script src="catalogue-data.js"></script>
 <script src="production-family-data.js"></script>
 <script>
-(function(){
+(async function(){
  const gallery=document.getElementById('heroFamilyGallery');
  const catalogue=window.IKRAM_CATALOGUE;
  if(!gallery||!catalogue)return;
  const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
+ // Reuse the exact GLB files already published in the Library. The manifest
+ // fills modelFile for the original 89 Road Furniture families; newer records
+ // already carry their published modelFile in production-family-data.js.
+ try{
+  const response=await fetch('/ikram-bim-library/models/road-furniture/manifest.json',{cache:'no-cache'});
+  if(response.ok){
+   const manifest=await response.json();
+   const byName=new Map((manifest.families||[]).filter(item=>item&&item.familyName&&item.modelFile&&item.status==='available').map(item=>[item.familyName.trim().toLowerCase(),item.modelFile]));
+   catalogue.families.forEach(f=>{
+    if(!f||f.modelFile||!f.name)return;
+    const file=byName.get(f.name.trim().toLowerCase());
+    if(file)f.modelFile='/ikram-bim-library/models/road-furniture/'+file;
+   });
+  }
+ }catch(error){console.warn('Existing Library GLB manifest could not be loaded; continuing with catalogue model paths.',error);}
  const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile&&f.category);
  if(!eligible.length){slots.forEach(c=>c.hidden=true);return;}
  const categories=[...new Set(eligible.map(f=>f.category))];
@@ -1196,7 +1211,7 @@ header .auth-trigger:hover{
   model.setAttribute('touch-action','pan-y');
   model.setAttribute('shadow-intensity','1');
   model.setAttribute('environment-image','neutral');
-  model.setAttribute('exposure','1.15');
+  model.setAttribute('exposure','1');
   model.setAttribute('interaction-prompt','none');
   model.setAttribute('loading','eager');
   model.setAttribute('camera-target','auto');
