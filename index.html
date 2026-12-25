@@ -1150,15 +1150,14 @@ header .auth-trigger:hover{
  const gallery=document.getElementById('heroFamilyGallery');
  const catalogue=window.IKRAM_CATALOGUE;
  if(!gallery||!catalogue)return;
+ const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
  const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile&&f.category);
- if(!eligible.length)return;
+ if(!eligible.length){slots.forEach(c=>c.hidden=true);return;}
  const categories=[...new Set(eligible.map(f=>f.category))];
- // Keep a shuffled queue of categories in this browser and consume it in batches.
- // A refresh uses the next batch, so categories are covered before the cycle repeats.
- const key='ikramHeroCategoryQueue_v1';
+ const key='ikramHeroCategoryQueue_v2';
  let queue=[];
- try{queue=JSON.parse(localStorage.getItem(key)||'[]');}catch(_){queue=[];}
- queue=queue.filter(c=>categories.includes(c));
+ try{queue=JSON.parse(localStorage.getItem(key)||'[]');}catch(_){}
+ queue=Array.isArray(queue)?queue.filter(c=>categories.includes(c)):[];
  if(!queue.length){
   queue=categories.slice();
   for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
@@ -1166,36 +1165,45 @@ header .auth-trigger:hover{
  const batch=queue.splice(0,Math.min(4,queue.length));
  try{localStorage.setItem(key,JSON.stringify(queue));}catch(_){}
  const selected=[];
+ const used=new Set();
+ // First represent every category in this refresh batch.
  batch.forEach(category=>{
-  const choices=eligible.filter(f=>f.category===category);
-  const pick=choices[Math.floor(Math.random()*choices.length)];
-  if(pick)selected.push(pick);
+  const pool=eligible.filter(f=>f.category===category&&!used.has(f.name));
+  if(pool.length){const f=pool[Math.floor(Math.random()*pool.length)];selected.push(f);used.add(f.name);}
  });
- // Fill remaining display slots from the selected categories only, without duplicates.
- const used=new Set(selected.map(f=>f.name));
- while(selected.length<6){
-  const choices=eligible.filter(f=>batch.includes(f.category)&&!used.has(f.name));
-  if(!choices.length)break;
-  const pick=choices[Math.floor(Math.random()*choices.length)];
-  selected.push(pick);used.add(pick.name);
+ // Fill all six cards by sampling the same batch, without leaving empty slots.
+ while(selected.length<slots.length){
+  const pool=eligible.filter(f=>batch.includes(f.category)&&!used.has(f.name));
+  if(!pool.length)break;
+  const f=pool[Math.floor(Math.random()*pool.length)];selected.push(f);used.add(f.name);
  }
- const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
+ // If a batch has too few unique families, fill from the complete catalogue.
+ while(selected.length<slots.length){
+  const pool=eligible.filter(f=>!used.has(f.name));
+  if(!pool.length)break;
+  const f=pool[Math.floor(Math.random()*pool.length)];selected.push(f);used.add(f.name);
+ }
  slots.forEach((card,index)=>{
+  card.replaceChildren();
   const family=selected[index];
   if(!family){card.hidden=true;return;}
   card.hidden=false;
+  card.classList.remove('gallery-model-error');
   const model=document.createElement('model-viewer');
   model.setAttribute('src',family.modelFile);
   model.setAttribute('alt','3D preview from '+family.category+' category');
   model.setAttribute('camera-controls','');
-  // No auto-rotation: show the model facing forward, while allowing manual drag/touch rotation.
-  model.setAttribute('shadow-intensity','0.85');
+  model.setAttribute('touch-action','pan-y');
+  model.setAttribute('shadow-intensity','1');
   model.setAttribute('environment-image','neutral');
-  model.setAttribute('exposure','1');
+  model.setAttribute('exposure','1.15');
   model.setAttribute('interaction-prompt','none');
-  model.setAttribute('loading','lazy');
+  model.setAttribute('loading','eager');
+  model.setAttribute('camera-target','auto');
+  // Let model-viewer frame the full model; no automatic rotation.
   model.setAttribute('camera-orbit','0deg 75deg auto');
-  model.setAttribute('field-of-view','30deg');
+  model.setAttribute('min-camera-orbit','auto 5deg auto');
+  model.setAttribute('max-camera-orbit','auto 175deg auto');
   const category=document.createElement('span');
   category.className='gallery-family-name';
   category.textContent=family.category;
@@ -1204,7 +1212,7 @@ header .auth-trigger:hover{
   model.addEventListener('error',()=>{
    card.classList.add('gallery-model-error');
    model.remove();
-   category.textContent=family.category+' · PREVIEW UNAVAILABLE';
+   category.textContent=family.category;
   },{once:true});
  });
 })();
