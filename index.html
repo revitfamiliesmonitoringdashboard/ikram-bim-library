@@ -38,6 +38,16 @@ header{height:82px;background:#ffffffed;backdrop-filter:blur(14px);border-bottom
 .mini-foundation{width:88px;height:68px;position:relative;border-bottom:6px solid #8399a8}.mini-foundation i{position:absolute;bottom:6px;width:19px;height:46px;background:linear-gradient(90deg,#9aabb7,#d9e2e9);border:1px solid #788f9f;transform:skewY(-12deg)}.mini-foundation i:nth-child(1){left:5px}.mini-foundation i:nth-child(2){left:34px;height:58px}.mini-foundation i:nth-child(3){left:63px}
 .gallery-orbit{position:absolute;z-index:0;border:1px solid #a9d68c80;border-radius:50%;width:105%;height:65%;left:-3%;top:18%;transform:rotate(-24deg);pointer-events:none}.gallery-label{position:absolute;bottom:-5px;right:5px;color:#d4e1ec;font-size:9px;letter-spacing:.12em;font-weight:800}.gallery-label span{display:inline-block;width:7px;height:7px;background:#91cc6c;border-radius:50%;margin-right:5px}
 @keyframes galleryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* Real Revit family models in the rotating homepage showcase */
+.hero-family-gallery .gallery-card{padding:9px 8px 11px;gap:5px;min-width:0;min-height:0;background:linear-gradient(145deg,#f4f8fc 0%,#c9d9e6 100%);border:1px solid #ffffffd9;border-radius:15px;box-shadow:0 13px 28px #0003,inset 0 1px 0 #fff;animation:galleryFloat 7s ease-in-out infinite}
+.hero-family-gallery .gallery-card:nth-of-type(2n){animation-delay:-2.4s}
+.hero-family-gallery .gallery-card model-viewer{display:block;width:100%;height:calc(100% - 29px);min-height:75px;background:transparent;--poster-color:transparent;--progress-bar-color:#6b9cbd;--progress-mask:#dce8f1;outline:0}
+.hero-family-gallery .gallery-card .gallery-family-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:clamp(7px,.75vw,10px);font-weight:850;letter-spacing:.075em;color:#193b58;line-height:1.25}
+.hero-family-gallery .gallery-card .gallery-family-category{display:block;font-size:7px;letter-spacing:.11em;color:#577187;font-weight:750;text-transform:uppercase}
+.hero-family-gallery .gallery-card.gallery-b model-viewer,.hero-family-gallery .gallery-card.gallery-d model-viewer,.hero-family-gallery .gallery-card.gallery-f model-viewer{height:calc(100% - 34px)}
+@media(max-width:520px){.hero-family-gallery .gallery-card{padding:5px 4px 7px;border-radius:10px}.hero-family-gallery .gallery-card model-viewer{min-height:52px}.hero-family-gallery .gallery-card .gallery-family-name{font-size:7px;letter-spacing:.025em}.hero-family-gallery .gallery-card .gallery-family-category{font-size:6px}}
+
 .pagination{display:flex;justify-content:center;align-items:center;gap:7px;margin:26px 0 8px;flex-wrap:wrap}.page-btn{min-width:40px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.page-btn:hover{border-color:#8db5d3;background:#f4f8fb}.page-btn.active{background:#1767c5;border-color:#1767c5;color:#fff}.page-btn:disabled{opacity:.4;cursor:not-allowed}.page-ellipsis{color:#8290a1;padding:0 4px;font-size:13px}
 .catalogue-tools{grid-template-columns:220px 180px}.category-grid{margin-top:16px}
 @media(max-width:900px){.hero-library-grid{grid-template-columns:1fr;padding:42px 34px;gap:18px}.hero-gallery{min-height:300px;max-width:600px;width:100%;justify-self:center}.hero-library{padding:28px 0}.hero-stats{margin-top:22px}}
@@ -1007,7 +1017,7 @@ header .auth-trigger:hover{
 
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="IKRAM BIM Library home"><img src="ikram-works-logo.png" alt="IKRAM WORKS SDN. BHD."></a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#library">Library</a><a href="#about">About</a></nav><button class="btn auth-trigger" type="button" data-auth-open>Login / Sign up</button></div></header>
 <main>
-<section class="hero hero-library" id="home"><div class="wrap hero-library-grid"><div class="hero-copy"><div class="eyebrow">IKRAM WORKS · BIM RESOURCE PLATFORM</div><h1>Revit Families &amp;<br><span>BIM Objects Library.</span></h1><p class="lead">Discover engineering-ready Revit Families, organised by category. Search by name and explore the resources available in IKRAM BIM LIBRARY.</p><form class="hero-search" id="heroSearchForm"><span class="search-symbol">⌕</span><input id="familySearch" type="search" placeholder="Search Revit Families..." aria-label="Search Revit Families"><button type="submit">Search&nbsp;⌕</button></form><div class="popular-row"><span>Explore</span><button type="button" data-category="ROAD FURNITURE">Road Furniture</button><button type="button" data-category="DRAINAGE">Drainage</button><button type="button" data-category="FOUNDATION">Foundation</button></div><div class="hero-stats"><div><strong id="heroFamilyTotal">0</strong><span>Families available</span></div><div><strong id="categoryTotal">8</strong><span>Categories</span></div><div><strong>RFA</strong><span>Revit format</span></div></div></div><div class="hero-gallery" aria-label="Engineering and BIM family visual showcase"><div class="gallery-glow"></div><div class="gallery-card gallery-a"><div class="mini-road-sign"><i></i><b>STOP</b></div><span>ROAD SIGNAGE</span></div><div class="gallery-card gallery-b"><div class="mini-guardrail"><i></i><i></i><i></i><i></i></div><span>ROAD FURNITURE</span></div><div class="gallery-card gallery-c"><div class="mini-drain"><i></i><i></i><i></i></div><span>DRAINAGE SYSTEM</span></div><div class="gallery-card gallery-d"><div class="mini-slope"><i></i><i></i><i></i></div><span>SLOPE PROTECTION</span></div><div class="gallery-card gallery-e"><div class="mini-instrument"><i></i><b></b></div><span>INSTRUMENTATION</span></div><div class="gallery-card gallery-f"><div class="mini-foundation"><i></i><i></i><i></i></div><span>FOUNDATION</span></div><div class="gallery-orbit"></div><div class="gallery-label"><span></span> ENGINEERING BIM LIBRARY</div></div></div></section>
+<section class="hero hero-library" id="home"><div class="wrap hero-library-grid"><div class="hero-copy"><div class="eyebrow">IKRAM WORKS · BIM RESOURCE PLATFORM</div><h1>Revit Families &amp;<br><span>BIM Objects Library.</span></h1><p class="lead">Discover engineering-ready Revit Families, organised by category. Search by name and explore the resources available in IKRAM BIM LIBRARY.</p><form class="hero-search" id="heroSearchForm"><span class="search-symbol">⌕</span><input id="familySearch" type="search" placeholder="Search Revit Families..." aria-label="Search Revit Families"><button type="submit">Search&nbsp;⌕</button></form><div class="popular-row"><span>Explore</span><button type="button" data-category="ROAD FURNITURE">Road Furniture</button><button type="button" data-category="DRAINAGE">Drainage</button><button type="button" data-category="FOUNDATION">Foundation</button></div><div class="hero-stats"><div><strong id="heroFamilyTotal">0</strong><span>Families available</span></div><div><strong id="categoryTotal">8</strong><span>Categories</span></div><div><strong>RFA</strong><span>Revit format</span></div></div></div><div class="hero-gallery hero-family-gallery" id="heroFamilyGallery" aria-label="Rotating selection of real IKRAM Revit family 3D previews"><div class="gallery-glow"></div><div class="gallery-card gallery-a" data-gallery-slot="0"></div><div class="gallery-card gallery-b" data-gallery-slot="1"></div><div class="gallery-card gallery-c" data-gallery-slot="2"></div><div class="gallery-card gallery-d" data-gallery-slot="3"></div><div class="gallery-card gallery-e" data-gallery-slot="4"></div><div class="gallery-card gallery-f" data-gallery-slot="5"></div><div class="gallery-orbit"></div><div class="gallery-label"><span></span> LIVE IKRAM FAMILY PREVIEWS</div></div></div></section>
 <section class="section" id="library"><div class="wrap"><div class="kicker">Explore resources</div><h2>Your <span class="library-title-accent">BIM library</span>, in one place.</h2><p class="desc">The catalogue experience is being prepared. Family listings, search, filters and download access will be connected in the next development phase.</p><div class="library-feature-row" aria-label="Library features"><div><b>▱</b><span>Browse<br>BIM Families</span></div><div><b>⌕</b><span>Search &amp; Filter<br>Easily</span></div><div><b>⇩</b><span>Download<br>Revit Files</span></div><div><b>◇</b><span>Standardised<br>&amp; Organised</span></div></div><div class="catalogue-summary"><div><div class="catalogue-count"><strong id="familyCount">0</strong><span>published family files</span></div><p>Currently showing the ROAD FURNITURE collection. More categories will appear as their families are added.</p></div><div class="catalogue-icon">▤</div></div>
 <div class="category-grid" id="categoryGrid" aria-label="Choose a family category"></div>
 <div class="category-detail" id="categoryDetail" hidden>
@@ -1135,6 +1145,50 @@ header .auth-trigger:hover{
 
 <script src="catalogue-data.js"></script>
 <script src="production-family-data.js"></script>
+<script>
+(function(){
+ const gallery=document.getElementById('heroFamilyGallery');
+ const catalogue=window.IKRAM_CATALOGUE;
+ if(!gallery||!catalogue)return;
+ const eligible=catalogue.families.filter(f=>f&&f.name&&f.modelFile);
+ if(!eligible.length)return;
+ // Shuffle on every fresh page load so the same fixed six models are never hard-coded.
+ const pool=eligible.slice();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const chosen=pool.slice(0,Math.min(6,pool.length));
+ const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
+ slots.forEach((card,index)=>{
+  const family=chosen[index%chosen.length];
+  if(!family)return;
+  const model=document.createElement('model-viewer');
+  model.setAttribute('src',family.modelFile);
+  model.setAttribute('alt','3D preview of '+family.name);
+  model.setAttribute('camera-controls','');
+  model.setAttribute('auto-rotate','');
+  model.setAttribute('rotation-per-second','18deg');
+  model.setAttribute('shadow-intensity','0.85');
+  model.setAttribute('environment-image','neutral');
+  model.setAttribute('exposure','1');
+  model.setAttribute('interaction-prompt','none');
+  model.setAttribute('loading','lazy');
+  model.setAttribute('camera-orbit','35deg 68deg auto');
+  const name=document.createElement('span');
+  name.className='gallery-family-name';
+  name.textContent=family.name.replace(/\\.rfa$/i,'');
+  name.title=family.name;
+  const category=document.createElement('span');
+  category.className='gallery-family-category';
+  category.textContent=family.category||'IKRAM FAMILY';
+  card.append(model,name,category);
+  model.addEventListener('error',()=>{
+   card.classList.add('gallery-model-error');
+   model.remove();
+   name.textContent=family.name.replace(/\\.rfa$/i,'');
+   category.textContent='3D PREVIEW UNAVAILABLE';
+  },{once:true});
+ });
+})();
+</script>
 <script>
 (function(){
  const data=window.IKRAM_CATALOGUE||{categories:[],families:[]};
