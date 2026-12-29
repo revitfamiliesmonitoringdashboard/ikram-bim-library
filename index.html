@@ -1144,7 +1144,7 @@ header .auth-trigger:hover{
 </script>
 
 <script src="catalogue-data.js"></script>
-<script src="production-family-data.js"></script>
+<script src="production-family-data.js?v=20261229d"></script>
 <script>
 (async function(){
  const gallery=document.getElementById('heroFamilyGallery');
@@ -1153,7 +1153,7 @@ header .auth-trigger:hover{
  const slots=Array.from(gallery.querySelectorAll('[data-gallery-slot]'));
  // Reuse the exact GLB files already published in the Library. The manifest
  // fills modelFile for the original 89 Road Furniture families; newer records
- // already carry their published modelFile in production-family-data.js.
+ // already carry their published modelFile in production-family-data.js?v=20261229d.
  try{
   const response=await fetch('/ikram-bim-library/models/road-furniture/manifest.json',{cache:'no-cache'});
   if(response.ok){
@@ -1240,7 +1240,7 @@ header .auth-trigger:hover{
  if(!grid||!detail||!cats)return;
  let active='',page=1,term='';const pageSize=12;
  const amount=name=>data.families.filter(f=>f.category===name).length;
- // Count unique catalogue entries after production-family-data.js has merged approved records.
+ // Count unique catalogue entries after production-family-data.js?v=20261229d has merged approved records.
  const uniqueFamilies=Array.from(new Map(data.families.filter(f=>f&&f.name).map(f=>[String(f.name).trim().toLowerCase(),f])).values());
  const publishedTotal=uniqueFamilies.length;
  function animateFamilyCount(element,target){
@@ -1988,6 +1988,6 @@ body.category-page .family-card .family-thumb model-viewer{
   background:transparent!important;--poster-color:transparent!important;
 }
 </style>
-<script src="family-review-integration.js?v=20261229c"></script>
+<script src="family-review-integration.js?v=20261229d"></script>
 </body>
 </html>
