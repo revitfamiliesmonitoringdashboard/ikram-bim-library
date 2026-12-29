@@ -114,7 +114,7 @@ footer .foot-brand span{color:#c4d1dd}
 .property-note{font-size:11px;color:#718296;line-height:1.55;padding:0 2px 8px}
 .family-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:#fff;border-top:1px solid #dce5ed}
 .family-dialog-foot p{font-size:11px;color:#718296;margin:0}
-.family-download{border:0;border-radius:8px;background:#1767a3;color:#fff;padding:11px 18px;font-size:12px;font-weight:800;cursor:not-allowed;opacity:.65}
+.family-download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:8px;background:#1767a3;color:#fff;padding:11px 18px;font-size:12px;font-weight:800;cursor:pointer;opacity:1}
 body.modal-open{overflow:hidden}
 @media(max-width:760px){.family-modal{padding:8px}.family-dialog{max-height:96vh}.family-dialog-body{grid-template-columns:1fr;overflow:auto}.family-modal-view{min-height:330px;border-right:0;border-bottom:1px solid #dce5ed}.family-modal-view model-viewer{min-height:330px}.family-properties{max-height:none}.family-dialog-foot{align-items:flex-start;flex-direction:column}.family-download{width:100%}}
 
@@ -1408,7 +1408,7 @@ header .auth-trigger:hover{
    <div class="family-modal-view" id="familyModalView"><div class="family-model-placeholder"><div class="placeholder-icon">▧</div><h3>3D preview not available yet</h3><p>A 3D preview will appear here once a GLB model has been prepared for this family.</p></div><div class="family-view-hint">3D model · Rotate and zoom when available</div></div>
    <aside class="family-properties" id="familyProperties"></aside>
   </div>
-  <footer class="family-dialog-foot"><p>Properties shown here are based on catalogue data. Detailed Revit parameters will be added after family metadata extraction.</p><button class="family-download" type="button" disabled>Download access coming soon</button></footer>
+  <footer class="family-dialog-foot"><p>Properties shown here are based on catalogue data. Detailed Revit parameters will be added after family metadata extraction.</p><a class="family-download" href="#" download>Download RFA</a></footer>
  </section>
 </div>
 
@@ -1457,6 +1457,8 @@ header .auth-trigger:hover{
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
+  const downloadLink=modal.querySelector('.family-download');
+  if(downloadLink){downloadLink.href=(f.downloadFile&&String(f.downloadFile).trim())||'downloads/rfa/'+encodeURIComponent(f.name);downloadLink.setAttribute('download',f.name);downloadLink.textContent='Download RFA';}
   view.querySelector('model-viewer')?.remove();
   const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
   const file=known3D[(f.name||'').toLowerCase()];
