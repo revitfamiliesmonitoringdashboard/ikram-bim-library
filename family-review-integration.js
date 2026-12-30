@@ -9,7 +9,7 @@
   function extractedFor(family){
     const list=window.IKRAM_FAMILY_PROPERTIES&&window.IKRAM_FAMILY_PROPERTIES.families;
     if(!Array.isArray(list)||!family)return null;
-    const normal=function(value){return String(value||'').replace(/\\.rfa$/i,'').trim().toLowerCase();};
+    const normal=function(value){return String(value||'').replace(/\.rfa$/i,'').trim().toLowerCase();};
     const key=normal(family.name);
     return list.find(function(item){return normal(item.sourceFile||item.file_name||item.name||item.family_name)===key||normal(item.name||item.family_name)===key;})||null;
   }
