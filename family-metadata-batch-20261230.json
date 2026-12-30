@@ -998,3 +998,2455 @@
         ],
         "name": "Default Light Source"
       },
+      {
+        "transparency": 50,
+        "id": 2822,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 22468,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, C25/30"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Half Round Drain 195mm x 420mm.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Half Round Drain 195mm x 420mm.rfa",
+    "category": "Generic Models",
+    "extracted_at": "2026-12-30T15:19:31",
+    "types": [],
+    "family_name": "Half Round Drain 195mm x 420mm",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 252,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 253,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 254,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 255,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1237,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 1840,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 2822,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Half Round Drain 280mm x 580mm.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Half Round Drain 280mm x 580mm.rfa",
+    "category": "Generic Models",
+    "extracted_at": "2026-12-30T15:19:32",
+    "types": [],
+    "family_name": "Half Round Drain 280mm x 580mm",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 252,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 253,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 254,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 255,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1237,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 1840,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 2822,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Horizontal Drain.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "",
+        "is_instance": true,
+        "name": "IsCustom",
+        "is_shared": false,
+        "storage_type": "Integer"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:mechanical-1.0.0",
+        "is_instance": false,
+        "name": "Loss Method",
+        "is_shared": false,
+        "storage_type": "Integer"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Depth PVC Pipe",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:graphics-1.0.0",
+        "is_instance": true,
+        "name": "Use Annotation Scale",
+        "is_shared": false,
+        "storage_type": "Integer"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Inside Diameter",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Angle",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Total Lenght",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:mechanical-1.0.0",
+        "is_instance": false,
+        "name": "K Coefficient Table",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Top PVC Pipe",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:mechanical-1.0.0",
+        "is_instance": false,
+        "name": "K Coefficient",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Outside Diameter",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "PVC Pipe",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Horizontal Drain.rfa",
+    "category": "Pipe Fittings",
+    "extracted_at": "2026-12-30T15:19:34",
+    "types": [
+      {
+        "parameters": {
+          "Type Comments": "",
+          "K Coefficient": null,
+          "K Coefficient Table": "",
+          "Use Annotation Scale": null,
+          "URL": "",
+          "Depth PVC Pipe": 19.127296587926509,
+          "Assembly Code": "",
+          "PVC Pipe": {
+            "element_id": 4712
+          },
+          "Type Image": {
+            "element_id": -1
+          },
+          "Total Lenght": 19.685039370078741,
+          "Export Type to IFC As": "",
+          "IsCustom": null,
+          "Type IFC Predefined Type": "",
+          "Description": "",
+          "Default Elevation": 4.0,
+          "Cost": null,
+          "Model": "",
+          "Top PVC Pipe": 0.55774278215223094,
+          "Keynote": "",
+          "Inside Diameter": 0.12303149606299216,
+          "Outside Diameter": 0.16404199475065614,
+          "Manufacturer": "",
+          "Loss Method": null,
+          "Angle": 0.17453292519943278
+        },
+        "type_name": "6000mm"
+      },
+      {
+        "parameters": {
+          "Type Comments": "",
+          "K Coefficient": null,
+          "K Coefficient Table": "",
+          "Use Annotation Scale": null,
+          "URL": "",
+          "Depth PVC Pipe": 9.2847769028871383,
+          "Assembly Code": "",
+          "PVC Pipe": {
+            "element_id": 4712
+          },
+          "Type Image": {
+            "element_id": -1
+          },
+          "Total Lenght": 9.8425196850393704,
+          "Export Type to IFC As": "",
+          "IsCustom": null,
+          "Type IFC Predefined Type": "",
+          "Description": "",
+          "Default Elevation": 4.0,
+          "Cost": null,
+          "Model": "",
+          "Top PVC Pipe": 0.55774278215223094,
+          "Keynote": "",
+          "Inside Diameter": 0.12303149606299216,
+          "Outside Diameter": 0.16404199475065614,
+          "Manufacturer": "",
+          "Loss Method": null,
+          "Angle": 0.17453292519943278
+        },
+        "type_name": " "
+      },
+      {
+        "parameters": {
+          "Type Comments": "",
+          "K Coefficient": null,
+          "K Coefficient Table": "",
+          "Use Annotation Scale": null,
+          "URL": "",
+          "Depth PVC Pipe": 9.2847769028871383,
+          "Assembly Code": "",
+          "PVC Pipe": {
+            "element_id": 4712
+          },
+          "Type Image": {
+            "element_id": -1
+          },
+          "Total Lenght": 9.8425196850393704,
+          "Export Type to IFC As": "",
+          "IsCustom": null,
+          "Type IFC Predefined Type": "",
+          "Description": "",
+          "Default Elevation": 4.0,
+          "Cost": null,
+          "Model": "",
+          "Top PVC Pipe": 0.55774278215223094,
+          "Keynote": "",
+          "Inside Diameter": 0.12303149606299216,
+          "Outside Diameter": 0.16404199475065614,
+          "Manufacturer": "",
+          "Loss Method": null,
+          "Angle": 0.17453292519943278
+        },
+        "type_name": "3000mm"
+      },
+      {
+        "parameters": {
+          "Type Comments": "",
+          "K Coefficient": null,
+          "K Coefficient Table": "",
+          "Use Annotation Scale": null,
+          "URL": "",
+          "Depth PVC Pipe": 28.969816272965879,
+          "Assembly Code": "",
+          "PVC Pipe": {
+            "element_id": 4712
+          },
+          "Type Image": {
+            "element_id": -1
+          },
+          "Total Lenght": 29.527559055118111,
+          "Export Type to IFC As": "",
+          "IsCustom": null,
+          "Type IFC Predefined Type": "",
+          "Description": "",
+          "Default Elevation": 4.0,
+          "Cost": null,
+          "Model": "",
+          "Top PVC Pipe": 0.55774278215223094,
+          "Keynote": "",
+          "Inside Diameter": 0.12303149606299216,
+          "Outside Diameter": 0.16404199475065614,
+          "Manufacturer": "",
+          "Loss Method": null,
+          "Angle": 0.17453292519943278
+        },
+        "type_name": "9000mm"
+      }
+    ],
+    "family_name": "Horizontal Drain",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 252,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 253,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 254,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 255,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1237,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 1840,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 2822,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 4712,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "PVC, Flexible"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Interceptor Drain.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Roadside Drain",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": true,
+        "name": "Length",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Interceptor Drain.rfa",
+    "category": "Structural Connections",
+    "extracted_at": "2026-12-30T15:19:36",
+    "types": [
+      {
+        "parameters": {
+          "Length": 3.2808398950131235,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "URL": "",
+          "Type Comments": "",
+          "Model": "",
+          "Cost": null,
+          "Roadside Drain": {
+            "element_id": 523
+          },
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Interceptor Drain",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 23,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 24,
+        "rgb": [
+          128,
+          128,
+          128
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 0,
+        "id": 25,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 90,
+        "id": 26,
+        "rgb": [
+          0,
+          128,
+          192
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 39,
+        "id": 27,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "name": "Phase - Demo"
+      },
+      {
+        "transparency": 0,
+        "id": 28,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Phase - Exist"
+      },
+      {
+        "transparency": 39,
+        "id": 29,
+        "rgb": [
+          0,
+          0,
+          127
+        ],
+        "name": "Phase - Temporary"
+      },
+      {
+        "transparency": 0,
+        "id": 519,
+        "rgb": [
+          97,
+          75,
+          62
+        ],
+        "name": "Earth"
+      },
+      {
+        "transparency": 0,
+        "id": 523,
+        "rgb": [
+          192,
+          192,
+          192
+        ],
+        "name": "Concrete, Cast In Situ"
+      },
+      {
+        "transparency": 0,
+        "id": 758,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Floor"
+      },
+      {
+        "transparency": 0,
+        "id": 8798,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "name": "Phase - New"
+      },
+      {
+        "transparency": 0,
+        "id": 87274,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 0,
+        "id": 87342,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Default Mass Floor"
+      },
+      {
+        "transparency": 75,
+        "id": 179771,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 183651,
+        "rgb": [
+          185,
+          189,
+          196
+        ],
+        "name": "Default Form"
+      },
+      {
+        "transparency": 50,
+        "id": 203817,
+        "rgb": [
+          128,
+          64,
+          0
+        ],
+        "name": "Analytical Floor Surface"
+      },
+      {
+        "transparency": 50,
+        "id": 203818,
+        "rgb": [
+          155,
+          187,
+          89
+        ],
+        "name": "Analytical Slab Surface"
+      },
+      {
+        "transparency": 50,
+        "id": 203819,
+        "rgb": [
+          0,
+          200,
+          200
+        ],
+        "name": "Analytical Wall Surface"
+      },
+      {
+        "transparency": 40,
+        "id": 249391,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "name": "Phase-Demo"
+      },
+      {
+        "transparency": 0,
+        "id": 249392,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Phase-Exist"
+      },
+      {
+        "transparency": 40,
+        "id": 249393,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Phase-Temp"
+      },
+      {
+        "transparency": 50,
+        "id": 305287,
+        "rgb": [
+          94,
+          94,
+          205
+        ],
+        "name": "System-Zones"
+      },
+      {
+        "transparency": 85,
+        "id": 306892,
+        "rgb": [
+          0,
+          200,
+          200
+        ],
+        "name": "Analytical Spaces"
+      },
+      {
+        "transparency": 50,
+        "id": 306894,
+        "rgb": [
+          133,
+          178,
+          44
+        ],
+        "name": "Analytical Surface - Exterior Walls"
+      },
+      {
+        "transparency": 50,
+        "id": 306896,
+        "rgb": [
+          38,
+          15,
+          153
+        ],
+        "name": "Analytical Surface - Roofs"
+      },
+      {
+        "transparency": 50,
+        "id": 306898,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Analytical Surface - Slabs on Grade"
+      },
+      {
+        "transparency": 50,
+        "id": 306900,
+        "rgb": [
+          195,
+          229,
+          126
+        ],
+        "name": "Analytical Surface - Interior Walls"
+      },
+      {
+        "transparency": 50,
+        "id": 306902,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Analytical Surface - Interior Floors"
+      },
+      {
+        "transparency": 50,
+        "id": 306904,
+        "rgb": [
+          191,
+          178,
+          255
+        ],
+        "name": "Analytical Surface - Ceilings"
+      },
+      {
+        "transparency": 90,
+        "id": 306906,
+        "rgb": [
+          190,
+          210,
+          220
+        ],
+        "name": "Analytical Surface - Air Surfaces"
+      },
+      {
+        "transparency": 50,
+        "id": 306908,
+        "rgb": [
+          178,
+          111,
+          44
+        ],
+        "name": "Analytical Surface - Underground Walls"
+      },
+      {
+        "transparency": 75,
+        "id": 306910,
+        "rgb": [
+          178,
+          229,
+          255
+        ],
+        "name": "Analytical Surface - Operable Windows"
+      },
+      {
+        "transparency": 75,
+        "id": 306912,
+        "rgb": [
+          178,
+          229,
+          255
+        ],
+        "name": "Analytical Surface - Operable Skylights"
+      },
+      {
+        "transparency": 50,
+        "id": 306914,
+        "rgb": [
+          255,
+          178,
+          178
+        ],
+        "name": "Analytical Surface - Sliding Doors"
+      },
+      {
+        "transparency": 100,
+        "id": 306916,
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "name": "Analytical Surface - Air Openings"
+      },
+      {
+        "transparency": 50,
+        "id": 306918,
+        "rgb": [
+          144,
+          146,
+          138
+        ],
+        "name": "Analytical Surface - Shades"
+      },
+      {
+        "transparency": 50,
+        "id": 310256,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 50,
+        "id": 310332,
+        "rgb": [
+          94,
+          94,
+          205
+        ],
+        "name": "Electrical Analytical Loads"
+      },
+      {
+        "transparency": 50,
+        "id": 311284,
+        "rgb": [
+          191,
+          178,
+          255
+        ],
+        "name": "Area Loads"
+      },
+      {
+        "transparency": 0,
+        "id": 318619,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Cast-in-Place - C30"
+      },
+      {
+        "transparency": 0,
+        "id": 348768,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Broom Finish"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Roadside Drain.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Roadside Drain",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": true,
+        "name": "Length",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Roadside Drain.rfa",
+    "category": "Structural Connections",
+    "extracted_at": "2026-12-30T15:19:38",
+    "types": [
+      {
+        "parameters": {
+          "Length": 16.404199475065617,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "URL": "",
+          "Type Comments": "",
+          "Model": "",
+          "Cost": null,
+          "Roadside Drain": {
+            "element_id": 523
+          },
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Roadside Drain",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 23,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 24,
+        "rgb": [
+          128,
+          128,
+          128
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 0,
+        "id": 25,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 90,
+        "id": 26,
+        "rgb": [
+          0,
+          128,
+          192
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 39,
+        "id": 27,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "name": "Phase - Demo"
+      },
+      {
+        "transparency": 0,
+        "id": 28,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Phase - Exist"
+      },
+      {
+        "transparency": 39,
+        "id": 29,
+        "rgb": [
+          0,
+          0,
+          127
+        ],
+        "name": "Phase - Temporary"
+      },
+      {
+        "transparency": 0,
+        "id": 519,
+        "rgb": [
+          97,
+          75,
+          62
+        ],
+        "name": "Earth"
+      },
+      {
+        "transparency": 0,
+        "id": 523,
+        "rgb": [
+          192,
+          192,
+          192
+        ],
+        "name": "Concrete, Cast In Situ"
+      },
+      {
+        "transparency": 0,
+        "id": 758,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Floor"
+      },
+      {
+        "transparency": 0,
+        "id": 8798,
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "name": "Phase - New"
+      },
+      {
+        "transparency": 0,
+        "id": 87274,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 0,
+        "id": 87342,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Default Mass Floor"
+      },
+      {
+        "transparency": 75,
+        "id": 179771,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 183651,
+        "rgb": [
+          185,
+          189,
+          196
+        ],
+        "name": "Default Form"
+      },
+      {
+        "transparency": 50,
+        "id": 203817,
+        "rgb": [
+          128,
+          64,
+          0
+        ],
+        "name": "Analytical Floor Surface"
+      },
+      {
+        "transparency": 50,
+        "id": 203818,
+        "rgb": [
+          155,
+          187,
+          89
+        ],
+        "name": "Analytical Slab Surface"
+      },
+      {
+        "transparency": 50,
+        "id": 203819,
+        "rgb": [
+          0,
+          200,
+          200
+        ],
+        "name": "Analytical Wall Surface"
+      },
+      {
+        "transparency": 40,
+        "id": 249391,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "name": "Phase-Demo"
+      },
+      {
+        "transparency": 0,
+        "id": 249392,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Phase-Exist"
+      },
+      {
+        "transparency": 40,
+        "id": 249393,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Phase-Temp"
+      },
+      {
+        "transparency": 50,
+        "id": 305287,
+        "rgb": [
+          94,
+          94,
+          205
+        ],
+        "name": "System-Zones"
+      },
+      {
+        "transparency": 85,
+        "id": 306892,
+        "rgb": [
+          0,
+          200,
+          200
+        ],
+        "name": "Analytical Spaces"
+      },
+      {
+        "transparency": 50,
+        "id": 306894,
+        "rgb": [
+          133,
+          178,
+          44
+        ],
+        "name": "Analytical Surface - Exterior Walls"
+      },
+      {
+        "transparency": 50,
+        "id": 306896,
+        "rgb": [
+          38,
+          15,
+          153
+        ],
+        "name": "Analytical Surface - Roofs"
+      },
+      {
+        "transparency": 50,
+        "id": 306898,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Analytical Surface - Slabs on Grade"
+      },
+      {
+        "transparency": 50,
+        "id": 306900,
+        "rgb": [
+          195,
+          229,
+          126
+        ],
+        "name": "Analytical Surface - Interior Walls"
+      },
+      {
+        "transparency": 50,
+        "id": 306902,
+        "rgb": [
+          101,
+          81,
+          204
+        ],
+        "name": "Analytical Surface - Interior Floors"
+      },
+      {
+        "transparency": 50,
+        "id": 306904,
+        "rgb": [
+          191,
+          178,
+          255
+        ],
+        "name": "Analytical Surface - Ceilings"
+      },
+      {
+        "transparency": 90,
+        "id": 306906,
+        "rgb": [
+          190,
+          210,
+          220
+        ],
+        "name": "Analytical Surface - Air Surfaces"
+      },
+      {
+        "transparency": 50,
+        "id": 306908,
+        "rgb": [
+          178,
+          111,
+          44
+        ],
+        "name": "Analytical Surface - Underground Walls"
+      },
+      {
+        "transparency": 75,
+        "id": 306910,
+        "rgb": [
+          178,
+          229,
+          255
+        ],
+        "name": "Analytical Surface - Operable Windows"
+      },
+      {
+        "transparency": 75,
+        "id": 306912,
+        "rgb": [
+          178,
+          229,
+          255
+        ],
+        "name": "Analytical Surface - Operable Skylights"
+      },
+      {
+        "transparency": 50,
+        "id": 306914,
+        "rgb": [
+          255,
+          178,
+          178
+        ],
+        "name": "Analytical Surface - Sliding Doors"
+      },
+      {
+        "transparency": 100,
+        "id": 306916,
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "name": "Analytical Surface - Air Openings"
+      },
+      {
+        "transparency": 50,
+        "id": 306918,
+        "rgb": [
+          144,
+          146,
+          138
+        ],
+        "name": "Analytical Surface - Shades"
+      },
+      {
+        "transparency": 50,
+        "id": 310256,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 50,
+        "id": 310332,
+        "rgb": [
+          94,
+          94,
+          205
+        ],
+        "name": "Electrical Analytical Loads"
+      },
+      {
+        "transparency": 50,
+        "id": 311284,
+        "rgb": [
+          191,
+          178,
+          255
+        ],
+        "name": "Area Loads"
+      },
+      {
+        "transparency": 0,
+        "id": 318619,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Cast-in-Place - C30"
+      },
+      {
+        "transparency": 0,
+        "id": 348768,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Broom Finish"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Stone Column.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Width",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Structural Material",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Depth",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Foundation Thickness",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Length",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Radius",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Stone Column.rfa",
+    "category": "Structural Foundations",
+    "extracted_at": "2026-12-30T15:19:40",
+    "types": [
+      {
+        "parameters": {
+          "Depth": 19.685039370078741,
+          "Length": null,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "Structural Material": {
+            "element_id": 4425
+          },
+          "URL": "",
+          "Type Comments": "",
+          "Radius": 1.9685039370078741,
+          "Model": "",
+          "Width": null,
+          "Cost": null,
+          "Foundation Thickness": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": "Stone Col. 4"
+      },
+      {
+        "parameters": {
+          "Depth": 21.325459317585302,
+          "Length": null,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "Structural Material": {
+            "element_id": 4425
+          },
+          "URL": "",
+          "Type Comments": "",
+          "Radius": 0.98425196850393704,
+          "Model": "",
+          "Width": null,
+          "Cost": null,
+          "Foundation Thickness": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": "Stone Col. 2"
+      },
+      {
+        "parameters": {
+          "Depth": 21.325459317585302,
+          "Length": null,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "Structural Material": {
+            "element_id": 4425
+          },
+          "URL": "",
+          "Type Comments": "",
+          "Radius": 1.4763779527559056,
+          "Model": "",
+          "Width": null,
+          "Cost": null,
+          "Foundation Thickness": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": "Stone Col. 3"
+      },
+      {
+        "parameters": {
+          "Depth": 21.325459317585302,
+          "Length": null,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "Structural Material": {
+            "element_id": 4425
+          },
+          "URL": "",
+          "Type Comments": "",
+          "Radius": 0.49212598425196852,
+          "Model": "",
+          "Width": null,
+          "Cost": null,
+          "Foundation Thickness": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": "Stone Col. 1"
+      },
+      {
+        "parameters": {
+          "Depth": 19.685039370078741,
+          "Length": null,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "Structural Material": {
+            "element_id": 4425
+          },
+          "URL": "",
+          "Type Comments": "",
+          "Radius": 1.9685039370078741,
+          "Model": "",
+          "Width": null,
+          "Cost": null,
+          "Foundation Thickness": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Stone Column",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 238,
+        "rgb": [
+          192,
+          192,
+          192
+        ],
+        "name": "Concrete - Cast-in-Place Concrete"
+      },
+      {
+        "transparency": 0,
+        "id": 1705,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 1706,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 1707,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 1708,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 2142,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 2665,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 3641,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 4425,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Stone"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Toe Drain.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Thickness",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": true,
+        "name": "TOE Drain",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": true,
+        "name": "Length",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Height",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Base (Inside)",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Base (Outside)",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Toe Drain.rfa",
+    "category": "Generic Models",
+    "extracted_at": "2026-12-30T15:19:41",
+    "types": [
+      {
+        "parameters": {
+          "Thickness": 0.49212598425196941,
+          "Length": 3.9370078740157481,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "URL": "",
+          "Type Comments": "",
+          "Default Elevation": 0.0,
+          "Model": "",
+          "Base (Inside)": 2.9527559055117849,
+          "Height": 3.772965879265072,
+          "Cost": null,
+          "TOE Drain": {
+            "element_id": 6008
+          },
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": "",
+          "Base (Outside)": 3.3807208414970327
+        },
+        "type_name": "Standard"
+      },
+      {
+        "parameters": {
+          "Thickness": 0.49212598425196941,
+          "Length": 3.9370078740157481,
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "URL": "",
+          "Type Comments": "",
+          "Default Elevation": 0.0,
+          "Model": "",
+          "Base (Inside)": 2.9527559055117849,
+          "Height": 3.772965879265072,
+          "Cost": null,
+          "TOE Drain": {
+            "element_id": 6008
+          },
+          "Manufacturer": "",
+          "Keynote": "",
+          "Export Type to IFC As": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": "",
+          "Base (Outside)": 3.3807208414970327
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Toe Drain",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 238,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 239,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 240,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 241,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1223,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 2186,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 3184,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 6008,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, C25/30"
+      }
+    ]
+  }
+]
