@@ -1,6 +1,6 @@
 (function(){
   const normalize=function(value){
-    return String(value||'').replace(/\\.rfa$/i,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    return String(value||'').replace(/\.rfa$/i,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   };
   const catalogue=window.IKRAM_CATALOGUE;
   const existing=window.IKRAM_FAMILY_PROPERTIES&&Array.isArray(window.IKRAM_FAMILY_PROPERTIES.families)
@@ -18,7 +18,7 @@
   }
   function fromProperties(data,family){
     return {
-      name:data.familyName||data.name||String(family.name||'').replace(/\\.rfa$/i,''),
+      name:data.familyName||data.name||String(family.name||'').replace(/\.rfa$/i,''),
       sourceFile:data.sourceFile||family.name||'',
       category:data.category||family.originalRevitCategory||'',
       familyParameters:data.familyParameters||[],
@@ -51,7 +51,7 @@
         (records||[]).filter(function(item){return item&&item.status==='SUCCESS';}).forEach(function(item){
           const sourcePath=item.source_path||'';
           const fileName=item.file_name||(sourcePath?sourcePath.split(/[\\\\/]/).pop():'');
-          const familyName=item.family_name||fileName.replace(/\\.rfa$/i,'');
+          const familyName=item.family_name||fileName.replace(/\.rfa$/i,'');
           upsert({
             name:familyName,sourceFile:fileName,category:item.category||'',
             familyParameters:item.family_parameters||[],
