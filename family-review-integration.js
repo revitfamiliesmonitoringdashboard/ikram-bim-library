@@ -6,6 +6,15 @@
   if(!catalogue)return;
   const grid=document.getElementById('familyGrid');
   function dataFor(card){return catalogue.families.find(function(f){return f.name===card.dataset.familyName;});}
+  function extractedFor(family){
+    const list=window.IKRAM_FAMILY_PROPERTIES&&window.IKRAM_FAMILY_PROPERTIES.families;
+    if(!Array.isArray(list)||!family)return null;
+    const key=String(family.name||'').replace(/\\.rfa$/i,'').trim().toLowerCase();
+    return list.find(function(item){
+      const source=String(item.sourceFile||item.name||'').replace(/\\.rfa$/i,'').trim().toLowerCase();
+      return source===key;
+    })||null;
+  }
   function updateCards(){
     if(!grid)return;
     grid.querySelectorAll('.family-card').forEach(function(card){
@@ -20,6 +29,20 @@
     props.innerHTML='';
     function group(label,rows){if(!rows||!rows.length)return;const section=document.createElement('section');section.className='property-group';const heading=document.createElement('h3');heading.textContent=label;section.appendChild(heading);rows.forEach(function(row){const line=document.createElement('div');line.className='property-row';const key=document.createElement('span');key.textContent=row[0];const value=document.createElement('strong');value.textContent=row[1]||'Not set';line.append(key,value);section.appendChild(line);});props.appendChild(section);}
     const download=modal.querySelector('.family-download');if(download){const hasRfa=!!(family.downloadFile&&String(family.downloadFile).trim());download.disabled=!hasRfa;download.textContent=hasRfa?'Download RFA':'RFA file unavailable';download.style.cursor=hasRfa?'pointer':'not-allowed';download.style.opacity=hasRfa?'1':'.55';download.onclick=hasRfa?function(){location.href=family.downloadFile;}:null;}
+    const extracted=extractedFor(family);
+    if(extracted){
+      props.innerHTML='';
+      group('Identity Data',[['Family Name',extracted.name||family.name||''],['Website Category',family.category||''],['Original Revit Category',extracted.category||'Not extracted'],['File Format',family.format||'RFA'],['Source File',extracted.sourceFile||family.name||'']]);
+      (extracted.types||[]).forEach(function(type){
+        group('Family Type: '+(type.name&&type.name.trim()?type.name:'Default Type'),(type.parameters||[]).map(function(item){
+          const value=item.value===undefined||item.value===null||item.value===''?'Not set':String(item.value);
+          return[item.name||'Parameter',value];
+        }));
+      });
+      const foot=modal.querySelector('.family-dialog-foot p');
+      if(foot)foot.textContent='Extracted Revit type parameters are shown below, including material assignments and dimensional values where available.';
+      return;
+    }
     if(!family.propertiesFile){props.innerHTML='';group('Identity Data',[['Family Name',family.name||''],['Website Category',family.category||''],['Original Revit Category',family.originalRevitCategory||'Not extracted'],['File Format',family.format||'RFA'],['Source File',family.name||'']]);group('Revit Parameters',[['Extraction Status','Detailed Revit parameter data has not been extracted for this family yet.']]);const foot=modal.querySelector('.family-dialog-foot p');if(foot)foot.textContent='Catalogue information is shown. Detailed parameters will appear after extraction from the original RFA.';return;}fetch(family.propertiesFile).then(function(response){if(!response.ok)throw new Error('Extracted Revit Properties file could not be loaded.');return response.json();}).then(function(data){if(!modal.classList.contains('open'))return;props.innerHTML='';group('Identity Data',[['Family Name',data.familyName||''],['Website Category',family.category||''],['Original Revit Category',data.category||''],['File Format',family.format||''],['Source File',data.sourceFile||'']]);
       const materialById=new Map((data.materials||[]).map(function(m){return[String(m.id),m.name||'Material'];}));
       const rows=function(items){return(items||[]).map(function(item){let value=item.displayValue;if((value===undefined||value===null||value==='')&&item.storageType==='ElementId'&&item.value!==null&&item.value!==undefined)value=materialById.get(String(item.value))||'Assigned material (ID '+item.value+')';if(value===undefined||value===null||value==='')value=(item.empty||item.value===null||item.value===undefined||item.value==='')?'Not set':String(item.value);return[item.name||'Parameter',String(value)];});};
