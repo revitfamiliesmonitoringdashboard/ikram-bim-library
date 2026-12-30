@@ -8,7 +8,7 @@
       const existing=window.IKRAM_FAMILY_PROPERTIES&&Array.isArray(window.IKRAM_FAMILY_PROPERTIES.families)
         ?window.IKRAM_FAMILY_PROPERTIES.families:[];
       const normalize=function(value){
-        return String(value||'').replace(/\\.rfa$/i,'').trim().toLowerCase();
+        return String(value||'').replace(/\.rfa$/i,'').trim().toLowerCase();
       };
       const merged=existing.slice();
       (records||[]).filter(function(item){
@@ -16,7 +16,7 @@
       }).forEach(function(item){
         const sourcePath=item.source_path||'';
         const fileName=item.file_name||(sourcePath?sourcePath.split(/[\\\\/]/).pop():'');
-        const familyName=item.family_name||fileName.replace(/\\.rfa$/i,'');
+        const familyName=item.family_name||fileName.replace(/\.rfa$/i,'');
         const key=normalize(fileName||familyName);
         const transformed={
           name:familyName,
