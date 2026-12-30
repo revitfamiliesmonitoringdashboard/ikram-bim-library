@@ -33,9 +33,10 @@
       const familyName=extracted.name||extracted.family_name||family.name||'';
       const sourceFile=extracted.sourceFile||extracted.file_name||family.name||'';
       group('Identity Data',[['Family Name',familyName],['Website Category',family.category||''],['Original Revit Category',extracted.category||'Not extracted'],['File Format',family.format||'RFA'],['Source File',sourceFile]]);
+      const materialById=new Map((extracted.materials||[]).map(function(material){return[String(material.id),material.name||'Material'];}));
       const familyRows=(extracted.familyParameters||extracted.family_parameters||[]).map(function(item){
         let value=item.displayValue!==undefined?item.displayValue:item.value;
-        if(value&&typeof value==='object'&&value.element_id!==undefined)value='Element ID '+value.element_id;
+        if(value&&typeof value==='object'&&value.element_id!==undefined)value=materialById.get(String(value.element_id))||('Assigned material (ID '+value.element_id+')');
         return[item.name||'Parameter',value===undefined||value===null||value===''?'Not set':String(value)];
       });
       group('Family Parameters',familyRows);
