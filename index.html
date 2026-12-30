@@ -1458,7 +1458,7 @@ header .auth-trigger:hover{
  function openFamily(f){
   title.textContent=f.name.replace(/\.rfa$/i,'');
   const downloadLink=modal.querySelector('.family-download');
-  if(downloadLink){downloadLink.href=(f.downloadFile&&String(f.downloadFile).trim())||'downloads/rfa/'+encodeURIComponent(f.name);downloadLink.setAttribute('download',f.name);downloadLink.textContent='Download RFA';}
+  if(downloadLink){const hasRfa=!!(f.downloadFile&&String(f.downloadFile).trim());downloadLink.href=hasRfa?f.downloadFile:'#';downloadLink.setAttribute('download',f.name);downloadLink.textContent=hasRfa?'Download RFA':'RFA file unavailable';downloadLink.setAttribute('aria-disabled',String(!hasRfa));downloadLink.style.pointerEvents=hasRfa?'auto':'none';downloadLink.style.opacity=hasRfa?'1':'.55';}
   view.querySelector('model-viewer')?.remove();
   const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
   const file=known3D[(f.name||'').toLowerCase()];
