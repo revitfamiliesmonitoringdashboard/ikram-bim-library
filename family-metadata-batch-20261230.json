@@ -1,0 +1,1000 @@
+[
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Cascade Drain.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Lenght",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": true,
+        "name": "Cascade Drain",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Thk Concrete",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Vertical Cascade Drain",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Width Cascade",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": true,
+        "name": "Sump",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Width Cascade Top",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Height",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": false,
+        "name": "Horizantal Cascade Drain",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "W",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Concrete Wall",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Width",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Cascade Drain.rfa",
+    "category": "Furniture",
+    "extracted_at": "2026-12-30T15:19:24",
+    "types": [
+      {
+        "parameters": {
+          "Type Comments": "",
+          "Lenght": 4.9212598425196852,
+          "Vertical Cascade Drain": 0.49212598425196852,
+          "URL": "",
+          "Horizantal Cascade Drain": 0.49212598425192933,
+          "Sump": {
+            "element_id": 40250
+          },
+          "W": 0.49212598425196874,
+          "Assembly Code": "",
+          "Height": 3.2808398950131559,
+          "Type Image": {
+            "element_id": -1
+          },
+          "Cascade Drain": {
+            "element_id": 40250
+          },
+          "Thk Concrete": 0.36909448818896662,
+          "Width Cascade": 1.9685039370078741,
+          "Export Type to IFC As": "",
+          "Type IFC Predefined Type": "",
+          "Description": "",
+          "Default Elevation": 0.0,
+          "Cost": null,
+          "Model": "",
+          "Width Cascade Top": 2.2965879265092184,
+          "Keynote": "",
+          "Manufacturer": "",
+          "Width": 3.2808398950131235,
+          "Concrete Wall": {
+            "element_id": 40250
+          }
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Cascade Drain",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 252,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 253,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 254,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 255,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1237,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 1840,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 2822,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 40250,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Aerated"
+      },
+      {
+        "transparency": 0,
+        "id": 40251,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Block pattern formwork"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Crib Wall.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:construction-1.0.0",
+        "is_instance": false,
+        "name": "Construction Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Macro",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Visual Light Transmittance",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Thermal Transmittance (U)",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Define Thermal Properties by",
+        "is_shared": false,
+        "storage_type": "Integer"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Finish",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "S",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Solar Heat Gain Coefficient",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Analytic Construction",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Thermal Resistance (R)",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Crib Wall.rfa",
+    "category": "Curtain Panels",
+    "extracted_at": "2026-12-30T15:19:25",
+    "types": [
+      {
+        "parameters": {
+          "Type Comments": "",
+          "URL": "",
+          "Define Thermal Properties by": null,
+          "Thermal Resistance (R)": null,
+          "Assembly Code": "",
+          "Type Image": {
+            "element_id": -1
+          },
+          "Macro": {
+            "element_id": 3888
+          },
+          "Thermal Transmittance (U)": null,
+          "S": {
+            "element_id": 3888
+          },
+          "Export Type to IFC As": "",
+          "Description": "",
+          "Construction Type": "",
+          "Type IFC Predefined Type": "",
+          "Cost": null,
+          "Model": "",
+          "Analytic Construction": "",
+          "Keynote": "",
+          "Manufacturer": "",
+          "Visual Light Transmittance": null,
+          "Solar Heat Gain Coefficient": null,
+          "Finish": ""
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Crib Wall",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 381,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 382,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 383,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 384,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1539,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 2482,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 3527,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      },
+      {
+        "transparency": 0,
+        "id": 3888,
+        "rgb": [
+          120,
+          120,
+          120
+        ],
+        "name": "Concrete, Cast-in-Place - C35"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\GABION MATRESS.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:construction-1.0.0",
+        "is_instance": false,
+        "name": "Construction Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": false,
+        "name": "Finish",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Analytic Construction",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Solar Heat Gain Coefficient",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Define Thermal Properties by",
+        "is_shared": false,
+        "storage_type": "Integer"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Thermal Transmittance (U)",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Visual Light Transmittance",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.revit.group:analyticalProperties-1.0.0",
+        "is_instance": false,
+        "name": "Thermal Resistance (R)",
+        "is_shared": false,
+        "storage_type": "Double"
+      }
+    ],
+    "file_name": "GABION MATRESS.rfa",
+    "category": "Curtain Panels",
+    "extracted_at": "2026-12-30T15:19:27",
+    "types": [],
+    "family_name": "GABION MATRESS",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 30,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 31,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 0,
+        "id": 32,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 75,
+        "id": 33,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 37,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 38,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
+      {
+        "transparency": 50,
+        "id": 1790,
+        "rgb": [
+          251,
+          197,
+          153
+        ],
+        "name": "Analytical Panels"
+      }
+    ]
+  },
+  {
+    "source_path": "D:\\REVIT FAMILIES WEBSITE\\TEST EXTRACTION\\Grid Beam.rfa",
+    "family_parameters": [
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Model",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Manufacturer",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Assembly Code",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:constraints-1.0.0",
+        "is_instance": false,
+        "name": "Default Elevation",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Angle 1",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:dimensions-1.0.0",
+        "is_instance": true,
+        "name": "Depth Soil Nail",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Cost",
+        "is_shared": false,
+        "storage_type": "Double"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "URL",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Image",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:materials-1.0.0",
+        "is_instance": true,
+        "name": "Grid Beam And Soil Nail",
+        "is_shared": false,
+        "storage_type": "ElementId"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Keynote",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Type IFC Predefined Type",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "is_instance": false,
+        "name": "Export Type to IFC As",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Description",
+        "is_shared": false,
+        "storage_type": "String"
+      },
+      {
+        "group": "autodesk.parameter.group:identityData-1.0.0",
+        "is_instance": false,
+        "name": "Type Comments",
+        "is_shared": false,
+        "storage_type": "String"
+      }
+    ],
+    "file_name": "Grid Beam.rfa",
+    "category": "Generic Models",
+    "extracted_at": "2026-12-30T15:19:29",
+    "types": [
+      {
+        "parameters": {
+          "Assembly Code": "",
+          "Type IFC Predefined Type": "",
+          "URL": "",
+          "Default Elevation": 0.0,
+          "Depth Soil Nail": 19.685039370078741,
+          "Type Comments": "",
+          "Model": "",
+          "Cost": null,
+          "Manufacturer": "",
+          "Keynote": "",
+          "Grid Beam And Soil Nail": {
+            "element_id": 22468
+          },
+          "Export Type to IFC As": "",
+          "Angle 1": 0.34906585039886556,
+          "Type Image": {
+            "element_id": -1
+          },
+          "Description": ""
+        },
+        "type_name": " "
+      }
+    ],
+    "family_name": "Grid Beam",
+    "status": "SUCCESS",
+    "materials": [
+      {
+        "transparency": 0,
+        "id": 252,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default"
+      },
+      {
+        "transparency": 0,
+        "id": 253,
+        "rgb": [
+          0,
+          127,
+          0
+        ],
+        "name": "Default Roof"
+      },
+      {
+        "transparency": 0,
+        "id": 254,
+        "rgb": [
+          127,
+          127,
+          127
+        ],
+        "name": "Default Wall"
+      },
+      {
+        "transparency": 75,
+        "id": 255,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Glass"
+      },
+      {
+        "transparency": 0,
+        "id": 1237,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "name": "Poche"
+      },
+      {
+        "transparency": 75,
+        "id": 1840,
+        "rgb": [
+          255,
+          255,
+          0
+        ],
+        "name": "Default Light Source"
+      },
