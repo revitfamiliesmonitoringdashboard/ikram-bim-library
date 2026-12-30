@@ -1,49 +1,70 @@
 (function(){
-  fetch('./family-metadata-batch-20261230.json')
-    .then(function(response){
-      if(!response.ok)throw new Error('Metadata batch unavailable');
-      return response.json();
-    })
-    .then(function(records){
-      const existing=window.IKRAM_FAMILY_PROPERTIES&&Array.isArray(window.IKRAM_FAMILY_PROPERTIES.families)
-        ?window.IKRAM_FAMILY_PROPERTIES.families:[];
-      const normalize=function(value){
-        return String(value||'').replace(/\.rfa$/i,'').trim().toLowerCase();
-      };
-      const merged=existing.slice();
-      (records||[]).filter(function(item){
-        return item&&item.status==='SUCCESS';
-      }).forEach(function(item){
-        const sourcePath=item.source_path||'';
-        const fileName=item.file_name||(sourcePath?sourcePath.split(/[\\\\/]/).pop():'');
-        const familyName=item.family_name||fileName.replace(/\.rfa$/i,'');
-        const key=normalize(fileName||familyName);
-        const transformed={
-          name:familyName,
-          sourceFile:fileName,
-          category:item.category||'',
-          familyParameters:item.family_parameters||[],
-          types:(item.types||[]).map(function(type){
-            return {
-              name:type.type_name||'Default Type',
-              parameters:Object.entries(type.parameters||{}).map(function(entry){
-                return {name:entry[0],value:entry[1]};
-              })
-            };
-          }),
-          materials:item.materials||[]
-        };
-        const index=merged.findIndex(function(old){
-          return normalize(old.sourceFile||old.file_name||old.name||old.family_name)===key
-            ||normalize(old.name||old.family_name)===normalize(familyName);
-        });
-        if(index>=0)merged[index]=Object.assign({},merged[index],transformed);
-        else merged.push(transformed);
-      });
-      window.IKRAM_FAMILY_PROPERTIES={families:merged};
-      console.info('IKRAM Revit properties loaded:',merged.length,'families; merged metadata records:',(records||[]).length);
-    })
-    .catch(function(error){
-      console.warn('IKRAM Revit metadata batch:',error);
+  const normalize=function(value){
+    return String(value||'').replace(/\\.rfa$/i,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  };
+  const catalogue=window.IKRAM_CATALOGUE;
+  const existing=window.IKRAM_FAMILY_PROPERTIES&&Array.isArray(window.IKRAM_FAMILY_PROPERTIES.families)
+    ?window.IKRAM_FAMILY_PROPERTIES.families.slice():[];
+  const merged=existing.slice();
+  function upsert(record){
+    const key=normalize(record.sourceFile||record.name||record.familyName);
+    if(!key)return;
+    const index=merged.findIndex(function(old){
+      return normalize(old.sourceFile||old.file_name||old.name||old.family_name)===key
+        ||normalize(old.name||old.family_name)===normalize(record.name||record.familyName);
     });
+    if(index>=0)merged[index]=Object.assign({},merged[index],record);
+    else merged.push(record);
+  }
+  function fromProperties(data,family){
+    return {
+      name:data.familyName||data.name||String(family.name||'').replace(/\\.rfa$/i,''),
+      sourceFile:data.sourceFile||family.name||'',
+      category:data.category||family.originalRevitCategory||'',
+      familyParameters:data.familyParameters||[],
+      types:Array.isArray(data.types)?data.types:[],
+      typeParameters:data.typeParameters||[],
+      materials:data.materials||[]
+    };
+  }
+  async function load(){
+    const propertyFamilies=(catalogue&&Array.isArray(catalogue.families)?catalogue.families:[])
+      .filter(function(family){return family&&family.propertiesFile;});
+    const results=await Promise.allSettled(propertyFamilies.map(async function(family){
+      const response=await fetch(family.propertiesFile,{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status+' '+family.propertiesFile);
+      return {family:family,data:await response.json()};
+    }));
+    let loaded=0;
+    results.forEach(function(result){
+      if(result.status==='fulfilled'){
+        upsert(fromProperties(result.value.data,result.value.family));
+        loaded++;
+      }else{
+        console.warn('IKRAM property file could not load:',result.reason);
+      }
+    });
+    try{
+      const response=await fetch('./family-metadata-batch-20261230.json',{cache:'no-store'});
+      if(response.ok){
+        const records=await response.json();
+        (records||[]).filter(function(item){return item&&item.status==='SUCCESS';}).forEach(function(item){
+          const sourcePath=item.source_path||'';
+          const fileName=item.file_name||(sourcePath?sourcePath.split(/[\\\\/]/).pop():'');
+          const familyName=item.family_name||fileName.replace(/\\.rfa$/i,'');
+          upsert({
+            name:familyName,sourceFile:fileName,category:item.category||'',
+            familyParameters:item.family_parameters||[],
+            types:(item.types||[]).map(function(type){
+              return {name:type.type_name||'Default Type',parameters:Object.entries(type.parameters||{}).map(function(entry){return {name:entry[0],value:entry[1]};})};
+            }),
+            materials:item.materials||[]
+          });
+        });
+      }
+    }catch(error){console.warn('IKRAM metadata batch could not load:',error);}
+    window.IKRAM_FAMILY_PROPERTIES={families:merged};
+    console.info('IKRAM properties ready:',{total:merged.length,propertyFilesLoaded:loaded,propertyFilesFound:propertyFamilies.length});
+  }
+  load().catch(function(error){console.error('IKRAM properties loader failed:',error);});
 })();
