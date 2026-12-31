@@ -1469,9 +1469,7 @@ header .auth-trigger:hover{
   const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
   const normalizeFamilyKey=value=>String(value||'').replace(/\.rfa$/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const normalizedName=normalizeFamilyKey(f.name||'');
-  const extracted=propertyData.find(x=>normalizeFamilyKey(x.sourceFile||x.file_name||'')===normalizedName)
-    ||propertyData.find(x=>normalizeFamilyKey(x.name||x.family_name||'')===normalizedName)
-    ||propertyData.find(x=>normalizeFamilyKey(x.family_name||'')===normalizedName);
+  const extracted=propertyData.find(x=>[x.sourceFile,x.file_name,x.name,x.family_name].some(key=>normalizeFamilyKey(key)===normalizedName));
   props.append(group('Identity Data',[
     ['Family Name',f.name||'Not specified'],
     ['Category',f.category||'Not specified'],
