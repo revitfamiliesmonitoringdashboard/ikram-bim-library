@@ -815,7 +815,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
  const known3D=window.IKRAM_3D_MODELS||{'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218b'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  async async function openFamily(f){
-  if(window.IKRAM_FAMILY_PROPERTIES_READY)await window.IKRAM_FAMILY_PROPERTIES_READY;
+  // Do not block card interaction while metadata loads; render available data immediately.
   title.textContent=f.name.replace(/\.rfa$/i,'');
   const downloadLink=modal.querySelector('.family-download');
   if(downloadLink){const hasRfa=!!(f.downloadFile&&String(f.downloadFile).trim());downloadLink.href=hasRfa?f.downloadFile:'#';downloadLink.setAttribute('download',f.name);downloadLink.textContent=hasRfa?'Download RFA':'RFA file unavailable';downloadLink.setAttribute('aria-disabled',String(!hasRfa));downloadLink.style.pointerEvents=hasRfa?'auto':'none';downloadLink.style.opacity=hasRfa?'1':'.55';}
