@@ -1467,7 +1467,7 @@ header .auth-trigger:hover{
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
   const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
-  const normalizeFamilyKey=value=>String(value||'').replace(/\\.rfa$/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const normalizeFamilyKey=value=>String(value||'').replace(/\.rfa$/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const normalizedName=normalizeFamilyKey(f.name||'');
   const extracted=propertyData.find(x=>normalizeFamilyKey(x.sourceFile||x.file_name||'')===normalizedName)
     ||propertyData.find(x=>normalizeFamilyKey(x.name||x.family_name||'')===normalizedName)
