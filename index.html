@@ -1456,7 +1456,8 @@ header .auth-trigger:hover{
   'turn right_sign.rfa':'/ikram-bim-library/models/road-furniture/turn-right-sign.glb?v=20261223'
  };
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
- function openFamily(f){
+ async function openFamily(f){
+  if(window.IKRAM_FAMILY_PROPERTIES_READY)await window.IKRAM_FAMILY_PROPERTIES_READY;
   title.textContent=f.name.replace(/\.rfa$/i,'');
   const downloadLink=modal.querySelector('.family-download');
   if(downloadLink){const hasRfa=!!(f.downloadFile&&String(f.downloadFile).trim());downloadLink.href=hasRfa?f.downloadFile:'#';downloadLink.setAttribute('download',f.name);downloadLink.textContent=hasRfa?'Download RFA':'RFA file unavailable';downloadLink.setAttribute('aria-disabled',String(!hasRfa));downloadLink.style.pointerEvents=hasRfa?'auto':'none';downloadLink.style.opacity=hasRfa?'1':'.55';}
