@@ -66,5 +66,5 @@
     window.IKRAM_FAMILY_PROPERTIES={families:merged};
     console.info('IKRAM properties ready:',{total:merged.length,propertyFilesLoaded:loaded,propertyFilesFound:propertyFamilies.length});
   }
-  load().catch(function(error){console.error('IKRAM properties loader failed:',error);});
+  window.IKRAM_FAMILY_PROPERTIES_READY=load().catch(function(error){console.error('IKRAM properties loader failed:',error);window.IKRAM_FAMILY_PROPERTIES={families:merged};});
 })();
