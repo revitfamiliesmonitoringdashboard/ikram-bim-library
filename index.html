@@ -1467,16 +1467,22 @@ header .auth-trigger:hover{
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
   const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
-  const normalizedName=(f.name||'').toLowerCase().replace(/\.rfa$/i,'').trim();
-  const extracted=propertyData.find(x=>(x.sourceFile||'').toLowerCase()===(f.name||'').toLowerCase())
-    ||propertyData.find(x=>(x.name||'').toLowerCase().replace(/\.rfa$/i,'').trim()===normalizedName);
+  const normalizeFamilyKey=value=>String(value||'').replace(/\\.rfa$/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const normalizedName=normalizeFamilyKey(f.name||'');
+  const extracted=propertyData.find(x=>normalizeFamilyKey(x.sourceFile||x.file_name||'')===normalizedName)
+    ||propertyData.find(x=>normalizeFamilyKey(x.name||x.family_name||'')===normalizedName)
+    ||propertyData.find(x=>normalizeFamilyKey(x.family_name||'')===normalizedName);
   props.append(group('Identity Data',[
     ['Family Name',f.name||'Not specified'],
     ['Category',f.category||'Not specified'],
     ['File Format',f.format||'RFA']
   ]));
+  function displayParameterValue(value){
+    if(value===null||value===undefined||String(value).trim()==='')return 'Not set';
+    return String(value);
+  }
   function renderType(type){
-    const rows=(type?.parameters||[]).map(p=>[p.name||'Parameter',p.value&&String(p.value).trim()?String(p.value):'Not set']);
+    const rows=(type?.parameters||[]).map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);
     if(rows.length){
       const filled=rows.filter(r=>r[1]!=='Not set');
       props.append(group('Revit Type Properties · '+(type.name||'Default Type'),filled.length?filled:rows));
@@ -1492,7 +1498,7 @@ header .auth-trigger:hover{
       extracted.types.forEach((t,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=t.name||('Type '+(i+1));select.appendChild(option);});
       wrap.append(label,select);props.appendChild(wrap);
       const typeHost=document.createElement('div');props.appendChild(typeHost);
-      const renderSelected=()=>{typeHost.innerHTML='';const rows=(extracted.types[Number(select.value)]?.parameters||[]).map(p=>[p.name||'Parameter',p.value&&String(p.value).trim()?String(p.value):'Not set']);const filled=rows.filter(r=>r[1]!=='Not set');typeHost.append(group('Revit Type Properties',filled.length?filled:rows));};
+      const renderSelected=()=>{typeHost.innerHTML='';const rows=(extracted.types[Number(select.value)]?.parameters||[]).map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);const filled=rows.filter(r=>r[1]!=='Not set');typeHost.append(group('Revit Type Properties',filled.length?filled:rows));};
       select.addEventListener('change',renderSelected);renderSelected();
     }else if(extracted.types?.length===1){renderType(extracted.types[0]);}
     else{
@@ -1502,7 +1508,7 @@ header .auth-trigger:hover{
   if(extracted){
     const familyRows=(extracted.familyParameters||[]).map(p=>[p.name||'Parameter',[p.group,p.storage_type||p.storageType,p.is_instance?'Instance':'Type'].filter(Boolean).join(' · ')||'Defined']);
     if(familyRows.length)props.append(group('Family Parameters',familyRows));
-    const materialRows=(extracted.materials||[]).map(m=>[m.name||'Material',m.appearance_asset_name||m.appearanceAssetName||((m.rgb||m.color)?JSON.stringify(m.rgb||m.color):'Defined')]);
+    const materialRows=(extracted.materials||[]).map(m=>{const rgb=Array.isArray(m.rgb)?'RGB '+m.rgb.join(', '):(m.color&&[m.color.red,m.color.green,m.color.blue].every(v=>v!==undefined)?'RGB '+[m.color.red,m.color.green,m.color.blue].join(', '):'');const details=[m.appearance_asset_name||m.appearanceAssetName,rgb,m.transparency!==undefined?'Transparency '+m.transparency+'%':''].filter(Boolean).join(' · ');return [m.name||'Material',details||'Defined'];});
     if(materialRows.length)props.append(group('Materials',materialRows));
   }else{
     const note=document.createElement('p');note.className='property-empty-note';note.textContent='Detailed Revit properties have not been extracted for this family yet.';props.append(note);
