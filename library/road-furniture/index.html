@@ -814,44 +814,70 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
  if(!modal)return;
  const known3D=window.IKRAM_3D_MODELS||{'keep left_sign.rfa':'/ikram-bim-library/Untitled.glb?v=20261218b'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
- function openFamily(f){
+ async function openFamily(f){
+  if(window.IKRAM_FAMILY_PROPERTIES_READY)await window.IKRAM_FAMILY_PROPERTIES_READY;
   title.textContent=f.name.replace(/\.rfa$/i,'');
   const downloadLink=modal.querySelector('.family-download');
-  if(downloadLink){downloadLink.href=(f.downloadFile&&String(f.downloadFile).trim())||'../../downloads/rfa/'+encodeURIComponent(f.name);downloadLink.setAttribute('download',f.name);downloadLink.textContent='Download RFA';}
+  if(downloadLink){const hasRfa=!!(f.downloadFile&&String(f.downloadFile).trim());downloadLink.href=hasRfa?f.downloadFile:'#';downloadLink.setAttribute('download',f.name);downloadLink.textContent=hasRfa?'Download RFA':'RFA file unavailable';downloadLink.setAttribute('aria-disabled',String(!hasRfa));downloadLink.style.pointerEvents=hasRfa?'auto':'none';downloadLink.style.opacity=hasRfa?'1':'.55';}
   view.querySelector('model-viewer')?.remove();
   const old=view.querySelector('.family-model-placeholder');if(old)old.remove();
   const file=known3D[(f.name||'').toLowerCase()];
-  if(file){
-   const mv=document.createElement('model-viewer');mv.className='family-modal-model';
-   mv.setAttribute('src',file);mv.setAttribute('alt','3D preview of '+f.name);
-   mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');
-   mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');
-   mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');
-   mv.setAttribute('camera-orbit',/^sg\s/i.test(f.name||'')?'90deg 75deg 105%':'0deg 75deg 105%');mv.setAttribute('camera-target','auto auto auto');
-   mv.setAttribute('field-of-view','30deg');mv.setAttribute('loading','eager');mv.setAttribute('reveal','auto');
-   mv.setAttribute('interaction-prompt','none');mv.style.cssText='display:block;position:absolute;inset:0;width:100%;height:100%;min-height:510px;';
-   mv.addEventListener('load',()=>{if(typeof mv.jumpCameraToGoal==='function')mv.jumpCameraToGoal();});
-   mv.addEventListener('error',()=>{if(!view.querySelector('.model-load-error')){const note=document.createElement('div');note.className='family-model-placeholder model-load-error';note.textContent='3D preview could not be loaded. Please refresh and try again.';view.appendChild(note);}});
-   view.prepend(mv);
-  }
+  if(file){const mv=document.createElement('model-viewer');mv.setAttribute('src',file);mv.setAttribute('alt','3D preview of '+f.name);mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('shadow-intensity','1');mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','1');view.prepend(mv);}
   else{const placeholder=document.createElement('div');placeholder.className='family-model-placeholder';const icon=document.createElement('div');icon.className='placeholder-icon';icon.textContent='▧';const h=document.createElement('h3');h.textContent='3D preview not available yet';const p=document.createElement('p');p.textContent='A 3D preview will appear here once a GLB model has been prepared for this family.';placeholder.append(icon,h,p);view.prepend(placeholder);}
   props.innerHTML='';
   const propertyData=window.IKRAM_FAMILY_PROPERTIES?.families||[];
-  const cleanName=s=>(s||'').toLowerCase().replace(/\\.rfa$/i,'').replace(/[_\\s-]+/g,'').trim();
-  const extracted=propertyData.find(x=>cleanName(x.sourceFile)===cleanName(f.name))
-    ||propertyData.find(x=>cleanName(x.name)===cleanName(f.name));
-  props.append(group('Identity Data',[['Family Name',f.name||'Not specified'],['Category',f.category||'Not specified'],['File Format',f.format||'RFA']]));
-  if(extracted?.types?.length){
-    extracted.types.forEach((type,index)=>{
-      const rows=(type.parameters||[]).filter(p=>p.name).map(p=>[p.name,(p.value!==undefined&&p.value!==null&&String(p.value).trim()!=='')?String(p.value):'Not set']);
-      if(rows.length) props.append(group('Revit Type Properties · '+(type.name||('Type '+(index+1))),rows));
-    });
+  const normalizeFamilyKey=value=>String(value||'').replace(/\.rfa$/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const normalizedName=normalizeFamilyKey(f.name||'');
+  const extracted=propertyData.find(x=>[x.sourceFile,x.file_name,x.name,x.family_name].some(key=>normalizeFamilyKey(key)===normalizedName));
+  props.append(group('Identity Data',[
+    ['Family Name',f.name||'Not specified'],
+    ['Category',f.category||'Not specified'],
+    ['File Format',f.format||'RFA']
+  ]));
+  function displayParameterValue(value){
+    if(value===null||value===undefined||String(value).trim()==='')return 'Not set';
+    return String(value);
+  }
+  function renderType(type){
+    const rows=(type?.parameters||[]).map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);
+    if(rows.length){
+      const filled=rows.filter(r=>r[1]!=='Not set');
+      props.append(group('Revit Type Properties · '+(type.name||'Default Type'),filled.length?filled:rows));
+    }else{
+      const note=document.createElement('p');note.className='property-empty-note';note.textContent='No extracted type parameter values are available for this family yet.';props.append(note);
+    }
+  }
+  if(extracted){
+    if(Array.isArray(extracted.types)&&extracted.types.length){
+      extracted.types.forEach((type,index)=>{
+        const rows=(type.parameters||[]).map(parameter=>[
+          parameter.name||'Parameter',
+          displayParameterValue(parameter.value)
+        ]);
+        const heading='Revit Type Properties · '+(type.name||('Type '+(index+1)));
+        if(rows.length)props.append(group(heading,rows));
+        else{
+          const note=document.createElement('p');note.className='property-empty-note';
+          note.textContent='No parameter values were extracted for '+(type.name||('Type '+(index+1)))+'.';
+          props.append(note);
+        }
+      });
+    }else{
+      const note=document.createElement('p');note.className='property-empty-note';
+      note.textContent='No Family Type values were extracted. Family parameter definitions and materials are shown below when available.';
+      props.append(note);
+    }
+  }
+  if(extracted){
+    const familyRows=(extracted.familyParameters||[]).map(p=>[p.name||'Parameter',[p.group,p.storage_type||p.storageType,p.is_instance?'Instance':'Type'].filter(Boolean).join(' · ')||'Defined']);
+    if(familyRows.length)props.append(group('Family Parameters',familyRows));
+    const materialRows=(extracted.materials||[]).map(m=>{const rgb=Array.isArray(m.rgb)?'RGB '+m.rgb.join(', '):(m.color&&[m.color.red,m.color.green,m.color.blue].every(v=>v!==undefined)?'RGB '+[m.color.red,m.color.green,m.color.blue].join(', '):'');const details=[m.appearance_asset_name||m.appearanceAssetName,rgb,m.transparency!==undefined?'Transparency '+m.transparency+'%':''].filter(Boolean).join(' · ');return [m.name||'Material',details||'Defined'];});
+    if(materialRows.length)props.append(group('Materials',materialRows));
   }else{
-    const note=document.createElement('p');note.className='property-empty-note';
-    note.textContent=extracted?'Family parameter definitions are available, but no saved Family Type values were extracted yet.':'Detailed Revit properties have not been extracted for this family yet.';
-    props.append(note);
+    const note=document.createElement('p');note.className='property-empty-note';note.textContent='Detailed Revit properties have not been extracted for this family yet.';props.append(note);
   }
   props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file?'Available':'Not available']]));
+
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
  }
  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
