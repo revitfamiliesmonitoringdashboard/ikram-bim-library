@@ -45,7 +45,7 @@
       }
     });
     try{
-      const response=await fetch('./family-metadata-batch-20261230.json',{cache:'no-store'});
+      const response=await fetch('/ikram-bim-library/family-metadata-batch-20261230.json',{cache:'no-store'});
       if(response.ok){
         const records=await response.json();
         (records||[]).filter(function(item){return item&&item.status==='SUCCESS';}).forEach(function(item){
