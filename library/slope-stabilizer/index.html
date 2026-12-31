@@ -656,11 +656,14 @@ body.category-page .library-feature-row{display:none!important;}
     if(familyRows.length)props.append(group('Family Parameters',familyRows));
     const extraParameterRows=(items)=> (Array.isArray(items)?items:[])
       .filter(p=>String(p.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')!=='typeimage')
-      .map(p=>[p.name||'Parameter',displayParameterValue(p.displayValue!==undefined&&p.displayValue!==null&&String(p.displayValue).trim()!==''?p.displayValue:p.value)]);
+      .map(p=>{
+        const label=window.IKRAM_JKR_STANDARD?.map(f.category,p.name);
+        return label?[label,displayParameterValue(p.displayValue!==undefined&&p.displayValue!==null&&String(p.displayValue).trim()!==''?p.displayValue:p.value)]:null;
+      }).filter(Boolean);
     const typeParameterRows=extraParameterRows(extracted.typeParameters);
-    if(typeParameterRows.length)props.append(group('Additional Type Parameters',typeParameterRows));
+    if(typeParameterRows.length)props.append(group('JKR Standard · Type Information',typeParameterRows));
     const dimensionRows=extraParameterRows(extracted.dimensions);
-    if(dimensionRows.length)props.append(group('Dimension Parameters',dimensionRows));
+    if(dimensionRows.length)props.append(group('JKR Standard · Dimensions',dimensionRows));
     const materialRows=(extracted.materials||[]).map(m=>{const rgb=Array.isArray(m.rgb)?'RGB '+m.rgb.join(', '):(m.color&&[m.color.red,m.color.green,m.color.blue].every(v=>v!==undefined)?'RGB '+[m.color.red,m.color.green,m.color.blue].join(', '):'');const details=[m.appearance_asset_name||m.appearanceAssetName,rgb,m.transparency!==undefined?'Transparency '+m.transparency+'%':''].filter(Boolean).join(' · ');return [m.name||'Material',details||'Defined'];});
     if(materialRows.length)props.append(group('Materials',materialRows));
   }else{
@@ -789,6 +792,7 @@ body.category-page .family-card .family-thumb model-viewer{
   background:transparent!important;--poster-color:transparent!important;
 }
 </style>
+<script src="../jkr-standard-display.js?v=20261231a"></script>
 <script src="../../family-metadata-loader.js?v=20261231f"></script>
 <script src="../../family-review-integration.js?v=20261229d"></script>
 </body></html></html>
