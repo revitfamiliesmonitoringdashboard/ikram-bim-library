@@ -598,7 +598,13 @@ body.category-page .library-feature-row{display:none!important;}
  const known3D={'keep left_sign.rfa':'Untitled.glb'};
  function group(label,rows){const section=document.createElement('section');section.className='property-group';const h=document.createElement('h3');h.textContent=label;section.appendChild(h);rows.forEach(([k,v])=>{const row=document.createElement('div');row.className='property-row';const key=document.createElement('span');key.textContent=k;const val=document.createElement('strong');val.textContent=v;row.append(key,val);section.appendChild(row);});return section;}
  async function openFamily(f){
-  if(window.IKRAM_FAMILY_PROPERTIES_READY)await window.IKRAM_FAMILY_PROPERTIES_READY;
+  // Show the modal immediately; metadata loading must not block card interaction.
+  title.textContent=f.name.replace(/\\.rfa$/i,'');
+  props.innerHTML='<p class="property-empty-note">Loading family properties…</p>';
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+  if(window.IKRAM_FAMILY_PROPERTIES_READY){
+   await Promise.race([window.IKRAM_FAMILY_PROPERTIES_READY,new Promise(resolve=>setTimeout(resolve,8000))]);
+  }
   title.textContent=f.name.replace(/\.rfa$/i,'');
   const downloadLink=modal.querySelector('.family-download');
   if(downloadLink){const hasRfa=!!(f.downloadFile&&String(f.downloadFile).trim());downloadLink.href=hasRfa?f.downloadFile:'#';downloadLink.setAttribute('download',f.name);downloadLink.textContent=hasRfa?'Download RFA':'RFA file unavailable';downloadLink.setAttribute('aria-disabled',String(!hasRfa));downloadLink.style.pointerEvents=hasRfa?'auto':'none';downloadLink.style.opacity=hasRfa?'1':'.55';}
