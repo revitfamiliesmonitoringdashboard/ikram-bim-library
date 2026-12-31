@@ -839,7 +839,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
     return String(value);
   }
   function renderType(type){
-    const rows=(type?.parameters||[]).map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);
+    const rows=(type?.parameters||[]).filter(p=>String(p.name||'').trim().toLowerCase()!=='type image').map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);
     if(rows.length){
       const filled=rows.filter(r=>r[1]!=='Not set');
       props.append(group('Revit Type Properties · '+(type.name||'Default Type'),filled.length?filled:rows));
@@ -869,7 +869,7 @@ window.IKRAM_3D_MODELS=window.IKRAM_3D_MODELS||{};
     }
   }
   if(extracted){
-    const familyRows=(extracted.familyParameters||[]).map(p=>[p.name||'Parameter',[p.group,p.storage_type||p.storageType,p.is_instance?'Instance':'Type'].filter(Boolean).join(' · ')||'Defined']);
+    const familyRows=(extracted.familyParameters||[]).filter(p=>String(p.name||'').trim().toLowerCase()!=='type image').map(p=>[p.name||'Parameter',[p.group,p.storage_type||p.storageType,p.is_instance?'Instance':'Type'].filter(Boolean).join(' · ')||'Defined']);
     if(familyRows.length)props.append(group('Family Parameters',familyRows));
     const materialRows=(extracted.materials||[]).map(m=>{const rgb=Array.isArray(m.rgb)?'RGB '+m.rgb.join(', '):(m.color&&[m.color.red,m.color.green,m.color.blue].every(v=>v!==undefined)?'RGB '+[m.color.red,m.color.green,m.color.blue].join(', '):'');const details=[m.appearance_asset_name||m.appearanceAssetName,rgb,m.transparency!==undefined?'Transparency '+m.transparency+'%':''].filter(Boolean).join(' · ');return [m.name||'Material',details||'Defined'];});
     if(materialRows.length)props.append(group('Materials',materialRows));
