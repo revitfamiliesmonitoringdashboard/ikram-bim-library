@@ -22,7 +22,7 @@
       sourceFile:data.sourceFile||family.name||'',
       category:data.category||family.originalRevitCategory||'',
       familyParameters:data.familyParameters||[],
-      types:Array.isArray(data.types)?data.types:[],
+      types:(Array.isArray(data.types)&&data.types.length)?data.types:(Array.isArray(data.typeParameters)&&data.typeParameters.length?[{name:'Default Type',parameters:data.typeParameters.map(function(parameter){return {name:parameter.name||'Parameter',value:parameter.displayValue!==undefined&&parameter.displayValue!==null&&parameter.displayValue!==''?String(parameter.displayValue):(parameter.value===undefined||parameter.value===null?'':String(parameter.value)),dataType:parameter.dataType||'',storageType:parameter.storageType||'',isInstance:parameter.isInstance===true,readStatus:parameter.empty?'EMPTY_OR_NOT_SET':'OK'};})}]:[]),
       typeParameters:data.typeParameters||[],
       materials:data.materials||[]
     };
