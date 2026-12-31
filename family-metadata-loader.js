@@ -56,7 +56,7 @@
             name:familyName,sourceFile:fileName,category:item.category||'',
             familyParameters:item.family_parameters||[],
             types:(item.types||[]).map(function(type){
-              return {name:type.type_name||'Default Type',parameters:Object.entries(type.parameters||{}).map(function(entry){return {name:entry[0],value:entry[1]};})};
+              return {name:type.type_name||'Default Type',parameters:Object.entries(type.parameters||{}).map(function(entry){const raw=entry[1]||{};const resolved=raw.resolved_element&&raw.resolved_element.name?raw.resolved_element.name:'';const value=raw.display_value!==undefined&&raw.display_value!==null&&raw.display_value!==''?raw.display_value:(resolved||raw.value);return {name:entry[0],value:value===undefined||value===null?'':String(value),storageType:raw.storage_type||'',valueScope:raw.value_scope||''};})};
             }),
             materials:item.materials||[]
           });
