@@ -1,11 +1,11 @@
 ﻿file_name,family_name,category,type_count,family_parameter_count,material_count,metadata_match,glb_file,metadata_status,validation_passed
-1.rfa,1,Generic Models,1,14,7,True,,SUCCESS,True
-2.rfa,2,Generic Models,1,14,7,True,,SUCCESS,True
-3.rfa,3,Generic Models,1,14,7,True,,SUCCESS,True
+1.rfa,Reinforced Earth (RE) wall (1),Generic Models,1,14,7,True,,SUCCESS,True
+2.rfa,Reinforced Earth (RE) wall (2),Generic Models,1,14,7,True,,SUCCESS,True
+3.rfa,Reinforced Earth (RE) wall (3),Generic Models,1,14,7,True,,SUCCESS,True
 4-Pane_Sliding_Windows_w_Double_and_Quadruple_Awning_Transom_4527rfa_5505.rfa,4-Pane_Sliding_Windows_w_Double_and_Quadruple_Awning_Transom_4527rfa_5505,Windows,4,56,14,True,,SUCCESS,True
 4_Panel_Door_with_overhead_window_6176.rfa,4_Panel_Door_with_overhead_window_6176,Doors,3,49,11,True,,SUCCESS,True
-5.rfa,5,Generic Models,1,14,9,True,,SUCCESS,True
-6.rfa,6,Generic Models,1,14,8,True,,SUCCESS,True
+5.rfa,Reinforced Earth (RE) wall (5),Generic Models,1,14,9,True,,SUCCESS,True
+6.rfa,Reinforced Earth (RE) wall (6),Generic Models,1,14,8,True,,SUCCESS,True
 Aluprof_MB-78EI-DPA_E_Alu_Automatic-Fireproof-Door-Dbl-with-Sidelights_ENG_R-00263.rfa,Aluprof_MB-78EI-DPA_E_Alu_Automatic-Fireproof-Door-Dbl-with-Sidelights_ENG_R-00263,Doors,2,83,13,True,,SUCCESS,True
 Aluprof_MB-86-SI_E_Alu_Door-Sgl-Outward-Opening_ENG_R-00451.rfa,Aluprof_MB-86-SI_E_Alu_Door-Sgl-Outward-Opening_ENG_R-00451,Doors,1,90,14,True,,SUCCESS,True
 Aluprof_MB-86N_PIVOT-SI-Alu_Door-Sgl-Outward-Opening_EN_R-00619.rfa,Aluprof_MB-86N_PIVOT-SI-Alu_Door-Sgl-Outward-Opening_EN_R-00619,Doors,2,77,9,True,,SUCCESS,True
