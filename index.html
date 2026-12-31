@@ -1498,6 +1498,12 @@ header .auth-trigger:hover{
     else{
       const note=document.createElement('p');note.className='property-empty-note';note.textContent='Family parameter definitions are available, but no saved Family Type values were extracted yet.';props.append(note);
     }
+  }
+  if(extracted){
+    const familyRows=(extracted.familyParameters||[]).map(p=>[p.name||'Parameter',[p.group,p.storage_type||p.storageType,p.is_instance?'Instance':'Type'].filter(Boolean).join(' · ')||'Defined']);
+    if(familyRows.length)props.append(group('Family Parameters',familyRows));
+    const materialRows=(extracted.materials||[]).map(m=>[m.name||'Material',m.appearance_asset_name||m.appearanceAssetName||((m.rgb||m.color)?JSON.stringify(m.rgb||m.color):'Defined')]);
+    if(materialRows.length)props.append(group('Materials',materialRows));
   }else{
     const note=document.createElement('p');note.className='property-empty-note';note.textContent='Detailed Revit properties have not been extracted for this family yet.';props.append(note);
   }
