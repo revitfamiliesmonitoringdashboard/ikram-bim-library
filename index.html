@@ -1520,6 +1520,11 @@ header .auth-trigger:hover{
   }
   props.append(group('File Information',[['Family File',f.name||'Not specified'],['Preview File',file?'Available':'Not available']]));
 
+  // Final display-level safeguard: remove Type Image rows regardless of which metadata renderer produced them.
+  props.querySelectorAll('.property-row').forEach(row=>{
+    const key=row.querySelector('span');
+    if(key&&key.textContent.toLowerCase().replace(/[^a-z0-9]/g,'')==='typeimage')row.remove();
+  });
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');close.focus();
  }
  function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
