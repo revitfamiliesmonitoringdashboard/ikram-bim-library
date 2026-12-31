@@ -13,18 +13,27 @@
       return normalize(old.sourceFile||old.file_name||old.name||old.family_name)===key
         ||normalize(old.name||old.family_name)===normalize(record.name||record.familyName);
     });
-    if(index>=0)merged[index]=Object.assign({},merged[index],record);
-    else merged.push(record);
+    if(index>=0){
+      const previous=merged[index];
+      const combined=Object.assign({},previous,record);
+      ['familyParameters','types','typeParameters','dimensions','materials'].forEach(function(field){
+        const incoming=Array.isArray(record[field])?record[field]:[];
+        const prior=Array.isArray(previous[field])?previous[field]:[];
+        combined[field]=incoming.length?incoming:prior;
+      });
+      merged[index]=combined;
+    }else merged.push(record);
   }
   function fromProperties(data,family){
     return {
       name:data.familyName||data.name||String(family.name||'').replace(/\.rfa$/i,''),
       sourceFile:data.sourceFile||family.name||'',
       category:data.category||family.originalRevitCategory||'',
-      familyParameters:data.familyParameters||[],
-      types:(Array.isArray(data.types)&&data.types.length)?data.types:(Array.isArray(data.typeParameters)&&data.typeParameters.length?[{name:'Default Type',parameters:data.typeParameters.map(function(parameter){return {name:parameter.name||'Parameter',value:parameter.displayValue!==undefined&&parameter.displayValue!==null&&parameter.displayValue!==''?String(parameter.displayValue):(parameter.value===undefined||parameter.value===null?'':String(parameter.value)),dataType:parameter.dataType||'',storageType:parameter.storageType||'',isInstance:parameter.isInstance===true,readStatus:parameter.empty?'EMPTY_OR_NOT_SET':'OK'};})}]:[]),
-      typeParameters:data.typeParameters||[],
-      materials:data.materials||[]
+      familyParameters:Array.isArray(data.familyParameters)?data.familyParameters:[],
+      types:Array.isArray(data.types)?data.types:[],
+      typeParameters:Array.isArray(data.typeParameters)?data.typeParameters:[],
+      dimensions:Array.isArray(data.dimensions)?data.dimensions:[],
+      materials:Array.isArray(data.materials)?data.materials:[]
     };
   }
   async function load(){
