@@ -1491,18 +1491,24 @@ header .auth-trigger:hover{
     }
   }
   if(extracted){
-    if(extracted.types?.length>1){
-      const wrap=document.createElement('div');wrap.className='family-type-picker';
-      const label=document.createElement('label');label.textContent='Family Type';
-      const select=document.createElement('select');select.setAttribute('aria-label','Select Revit family type');
-      extracted.types.forEach((t,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=t.name||('Type '+(i+1));select.appendChild(option);});
-      wrap.append(label,select);props.appendChild(wrap);
-      const typeHost=document.createElement('div');props.appendChild(typeHost);
-      const renderSelected=()=>{typeHost.innerHTML='';const rows=(extracted.types[Number(select.value)]?.parameters||[]).map(p=>[p.name||'Parameter',displayParameterValue(p.value)]);const filled=rows.filter(r=>r[1]!=='Not set');typeHost.append(group('Revit Type Properties',filled.length?filled:rows));};
-      select.addEventListener('change',renderSelected);renderSelected();
-    }else if(extracted.types?.length===1){renderType(extracted.types[0]);}
-    else{
-      const note=document.createElement('p');note.className='property-empty-note';note.textContent='Family parameter definitions are available, but no saved Family Type values were extracted yet.';props.append(note);
+    if(Array.isArray(extracted.types)&&extracted.types.length){
+      extracted.types.forEach((type,index)=>{
+        const rows=(type.parameters||[]).map(parameter=>[
+          parameter.name||'Parameter',
+          displayParameterValue(parameter.value)
+        ]);
+        const heading='Revit Type Properties · '+(type.name||('Type '+(index+1)));
+        if(rows.length)props.append(group(heading,rows));
+        else{
+          const note=document.createElement('p');note.className='property-empty-note';
+          note.textContent='No parameter values were extracted for '+(type.name||('Type '+(index+1)))+'.';
+          props.append(note);
+        }
+      });
+    }else{
+      const note=document.createElement('p');note.className='property-empty-note';
+      note.textContent='No Family Type values were extracted. Family parameter definitions and materials are shown below when available.';
+      props.append(note);
     }
   }
   if(extracted){
