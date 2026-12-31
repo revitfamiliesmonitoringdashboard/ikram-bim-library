@@ -633,7 +633,7 @@ body.category-page .library-feature-row{display:none!important;}
   if(extracted){
     if(Array.isArray(extracted.types)&&extracted.types.length){
       extracted.types.forEach((type,index)=>{
-        const rows=(type.parameters||[]).map(parameter=>[
+        const rows=(type.parameters||[]).filter(parameter=>String(parameter.name||'').trim().toLowerCase()!=='type image').map(parameter=>[
           parameter.name||'Parameter',
           displayParameterValue(parameter.value)
         ]);
